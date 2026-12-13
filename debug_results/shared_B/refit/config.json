@@ -1,0 +1,16 @@
+{
+  "name": "shared_B/refit",
+  "context": 30,
+  "horizon": 10,
+  "kind": "shared",
+  "width": 64,
+  "seed": 42,
+  "epochs": 19,
+  "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "split": [
+    "train",
+    "val"
+  ],
+  "windows": 569888,
+  "rate": 0.001
+}

@@ -1,0 +1,21 @@
+{
+  "name": "shared_B",
+  "kind": "shared",
+  "i": 30,
+  "h": 10,
+  "width": 64,
+  "lr": 0.001,
+  "seed": 42,
+  "epochs": 100,
+  "alt": false,
+  "mode": "fit",
+  "partner": null,
+  "source_manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "split_sha": "066e4afdb2fa3ae17ba2119f2f7177d3031c97c0f93c81965e3021255cffec6b",
+  "train": 547655,
+  "val": 22233,
+  "batch": 256,
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 5090",
+  "params": 7020
+}

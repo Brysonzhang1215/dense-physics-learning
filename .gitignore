@@ -10,3 +10,7 @@ __pycache__/
 results/*/ready
 results/legacy/
 results/linear.json
+debug_results/gpu.csv
+debug_results/*/ready
+!models/shared_A.npz
+!models/shared_B.npz

@@ -1,0 +1,32 @@
+{
+  "train": {
+    "energy": 0.9999999994263751,
+    "within": 0.04421154299066667,
+    "between": 0.9557884570093333
+  },
+  "val": {
+    "energy": 1.6346625141025481,
+    "within": 0.09040360265907615,
+    "between": 0.9095963973409238
+  },
+  "A": {
+    "max_abs_trial_difference": 6.726046937788333e-05,
+    "max_relative_trial_difference": 0.00040040140247479,
+    "gru_mse": 0.13845280351014858,
+    "persistence_mse": 0.022835299725245516,
+    "fraction_gru_error_from_trial_channel_bias": 0.872798864324548,
+    "persistence_top10_trial_error_share": 0.8847687751902613,
+    "gru_better_trials": 8,
+    "validation_trials": 130
+  },
+  "B": {
+    "max_abs_trial_difference": 3.205338674604208e-05,
+    "max_relative_trial_difference": 0.0009467597249878587,
+    "gru_mse": 0.1167292567760671,
+    "persistence_mse": 0.0059227279424908024,
+    "fraction_gru_error_from_trial_channel_bias": 0.7315722109311306,
+    "persistence_top10_trial_error_share": 0.8379554839282328,
+    "gru_better_trials": 0,
+    "validation_trials": 130
+  }
+}
