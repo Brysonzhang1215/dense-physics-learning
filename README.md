@@ -38,12 +38,25 @@ Target the entire original dataset: approximately 2,100 recorded grasp trials, 2
 
 The held-out metal bar is an unseen object, not necessarily an entirely unseen material class (other objects may also contain metal). Report both test sets separately and treat the seven held-out spatial configurations as a small evaluation sample. The allocation is conditional on verifying the dataset inventory. An expanded leave-one-surface/object-out evaluation can follow, including matched wooden bars with distinct coatings; do not claim broad material generalisation from a single held-out object.
 
-## Experiment A: full-scale GRU baseline
+## First two full-scale runs
+
+Run these configurations first, using the same frozen split manifests, inner-validation procedure, preprocessing, architecture, optimiser, seed and evaluation code.
+
+| Run | Context | Forecast | Stride | Hidden | Development windows (estimated) |
+|---|---:|---:|---:|---:|---:|
+| A: GRU-128-50x25 | 50 | 25 | 1 | 128 | 238,140 |
+| B: GRU-128-30x10 | 30 | 10 | 1 | 128 | 304,290 |
+
+Both runs cover all eligible windows in their respective training partitions. Use 90% of all trials for the development pool and final refit; keep the 10% outer evaluation untouched during debugging and model selection. The counts assume 1,890 development trials of 200 frames each, before inner validation.
+
+These two configurations change both context and horizon, so treat their comparison as an initial configuration screen, not an isolated causal ablation. Later add 50→10 or 30→25 to isolate either variable. At matched forecast origins compare leads 1–10; report Run A's leads 11–25 separately. Report each run's full native coverage separately as well.
+
+### Shared training settings
 
 | Setting | Value |
 |---|---|
-| Input | 50 consecutive frames, 72 channels |
-| Forecast | Next 10 consecutive frames, 72 channels |
+| Input | A: 50 frames; B: 30 frames; 72 channels |
+| Forecast | A: next 25 frames; B: next 10 frames; 72 channels |
 | Stride | 1 frame |
 | Encoder | GRU(72, 128), single layer, batch_first=True |
 | Latent | Final hidden state, 128 dimensions |
@@ -61,9 +74,9 @@ The held-out metal bar is an unseen object, not necessarily an entirely unseen m
 | Initial seed | 42 |
 | Hardware | Single RTX 4090 |
 
-The decoder receives the final GRU hidden state concatenated with a normalised forecast step k/50, with k = 1,...,10 for Experiment A. Decode all ten steps in parallel using shared weights. Keep the divisor fixed across forecast-horizon ablations. Output shape is [B, 10, 72]. Verify the parameter count programmatically.
+The decoder receives the final GRU hidden state concatenated with a normalised forecast step k/50, where k = 1,...,25 for Run A and k = 1,...,10 for Run B. Decode all future steps in parallel with shared weights. Keep the divisor fixed across forecast-horizon ablations. Input shapes are [batch,50,72] and [batch,30,72]; output shapes are [batch,25,72] and [batch,10,72]. Verify the identical parameter count of 103,496 programmatically.
 
-For a trial containing T frames, the number of windows is `max(0, floor((T - I - H) / S) + 1)`, where I is context, H is horizon and S is stride. If every trial has 200 frames, the baseline produces 296,100 windows before splitting, approximately 266,490 windows in the 90% development pool before inner validation, 9,870 windows in Test A and 19,740 windows in Test B. Report actual counts from the manifest. Use lazy indexed windows rather than storing redundant copies; shuffle training windows each epoch. No object identity, slip labels, mass, friction or grasp-position inputs during pretraining. No explicit physical constraints or classification loss in V1.
+For a trial containing T frames, the number of windows is `max(0, floor((T - I - H) / S) + 1)`, where I is context, H is horizon and S is stride. If every trial has 200 frames, Run A produces 264,600 windows overall (238,140 development, 8,820 unseen-position test, 17,640 unseen-object test). Run B produces 338,100 windows overall (304,290 development, 11,270 unseen-position test, 22,540 unseen-object test). Counts are estimates before inner validation. Report actual counts from the manifest. Use lazy indexed windows rather than storing redundant copies; shuffle training windows each epoch. No object identity, slip labels, mass, friction or grasp-position inputs during pretraining. No explicit physical constraints or classification loss in V1.
 
 ## Baselines and metrics
 
@@ -71,13 +84,14 @@ Compare with last-frame persistence, constant-velocity extrapolation, regularise
 
 Report normalised MSE/MAE, forecast error by lead, per-axis and per-object errors, improvement over persistence, high- versus low-dynamics errors, learning curves, example trajectories and spatial taxel plots. Define dynamics strata from training-only thresholds. When persistence MSE is nonzero, report skill = 1 - MSE_model/MSE_persistence.
 
-A 50-frame context starts forecasting after the nominal early lifting phase. Use shorter contexts to examine early dynamics, and compare matched target timestamps and common forecast leads. Grasp-level slip labels are not slip-onset timestamps.
+Both the 50- and 30-frame contexts start forecasting after the nominal early lifting phase if lifting starts at recording onset. Use shorter contexts in later experiments to examine early dynamics, and compare matched target timestamps and common forecast leads. Grasp-level slip labels are not slip-onset timestamps.
 
 ## Controlled experiment sequence
 
 | ID | Variable | Configurations |
 |---|---|---|
-| A | Baseline | 50 -> 10, GRU-128, stride 1 |
+| A | First two runs | 50 -> 25 and 30 -> 10, GRU-128, stride 1 |
+| A-control | Isolate context/horizon | 50 -> 10 or 30 -> 25, GRU-128, stride 1 |
 | B | Hidden dimension | 32, 64, 128, 256, 512 |
 | C | Input length | 4, 10, 20, 50, 100 frames |
 | D | Prediction horizon | 5, 10, 25, 50 frames |
@@ -87,7 +101,7 @@ A 50-frame context starts forecasting after the nominal early lifting phase. Use
 | H | Representations | Frozen encoder probes and controls |
 | I | Generalisation | Leave-one-object-out evaluation |
 
-Keep remaining variables fixed within each ablation. Use all eligible training windows at the designated stride. For stride comparisons, report equal-epoch and equal-optimisation-step results. Screen configurations with one seed, then repeat finalists with at least three seeds. Keep test data untouched during model selection. Report grouped trial-level uncertainty, not confidence intervals treating overlapping windows as independent.
+After the initial two-run configuration screen, keep remaining variables fixed within each controlled ablation. Use all eligible training windows at the designated stride. For stride comparisons, report equal-epoch and equal-optimisation-step results. Screen configurations with one seed, then repeat finalists with at least three seeds. Keep test data untouched during model selection. Report grouped trial-level uncertainty, not confidence intervals treating overlapping windows as independent.
 
 ## Physical representation investigation
 
@@ -95,13 +109,45 @@ Freeze each trained encoder. Evaluate simple downstream probes for grasp-level s
 
 Mass and friction probes are exploratory: only seven objects are available, and physical properties may be confounded with object identity. Good forecasting or a successful probe does not by itself establish discovery of a physical law. Assess whether the learned representation predicts meaningful dynamics beyond persistence and transfers to new physical conditions.
 
+## Mandatory debug guardrails and launch gates
+
+### Gate 1 — Dataset integrity (fail closed)
+
+- Audit actual unique trials, frames, sequence lengths, channels, finite values, timestamps and object/position/repetition IDs. Flag discrepancies from the expected inventory; do not silently substitute a subset or invent metadata. If the full archive cannot be reconstructed or holdouts cannot be verified, stop and report the blocker.
+- Assert all input/target windows remain within one trial; targets begin exactly one frame after the last input and contain exactly H frames. Use synthetic increasing integer sequences and boundary tests to expose off-by-one bugs for both configurations.
+- Assert no trial or complete grasp configuration overlaps development and either outer test; verify the held-out object is absent from development, including preprocessing, statistics and feature fitting. Also assert grouped inner validation is disjoint from inner training.
+- Fit and save the scaler using only inner training for selection, then only full development for final refit; assert finite statistics and explicitly handle near-constant channels. Test reversible scaling and check channel order. Save dataset hash, split IDs and window counts.
+
+### Gate 2 — Model and training sanity (before expensive runs)
+
+- Run automated unit tests and one forward/backward step for each configuration. Assert exact shapes, finite outputs/loss/gradients, parameter count 103,496, and that at least one trainable weight changes after an optimiser step. Check loss against an independently computed MSE; do not accidentally broadcast target shapes.
+- Use a tiny fixed batch of training windows for a deliberate overfit test with weight decay disabled. Require substantial loss reduction (initial diagnostic target: at least 90% relative to the starting loss, or explain why this target is unsuitable and verify learning with a synthetic predictable sequence). Do not use tiny-batch results as research results.
+- Independently verify persistence predictions equal the last observed frame repeated H times, and that a synthetic constant-velocity sequence has near-zero extrapolation error. Test forecast alignment, loss averaging and metric aggregation.
+- Test checkpoint save/reload and resume: prediction consistency in eval mode, model/optimiser state, epoch/global step, RNG state, scaler, split identity and config. Ensure runs have distinct IDs and output directories.
+
+### Gate 3 — Full-data launch and runtime protections
+
+- Benchmark a representative set of batches for each model separately and then together, logging VRAM, throughput, estimated epoch cost and dataloader utilisation. Launch the two full-data jobs concurrently only if GPU memory and combined throughput support it; otherwise run sequentially or use separately budgeted GPUs. Never silently reduce data coverage. A change in batch size must be recorded; use gradient accumulation if needed to preserve effective batch size.
+- Log training/inner-validation MSE and MAE, per-lead errors, learning rate, pre-clipping gradient norm, clipping frequency, throughput, VRAM, epoch duration and cumulative estimated rental cost. Track number of consumed examples and updates per epoch; the full-data train loader must not drop the final incomplete batch.
+- Abort on NaN/Inf in inputs, predictions, loss, parameters or gradients, unrecoverable OOM, corrupted checkpoints, leakage or incorrect target alignment. Save diagnostic context (run ID, step, trial/window indices) before exiting when possible. Do not conceal errors by skipping batches.
+- Use gradient clipping at norm 1.0. Flag repeated clipping, sustained loss explosions, stagnant training and validation deterioration for investigation. Check training/validation against persistence after the first epoch and regularly thereafter. Poor baseline-relative performance is a scientific warning, not automatically a code failure; negative findings must be retained.
+- Apply early stopping on inner validation with patience 10 and a maximum of 100 epochs. If the model cannot beat persistence, investigate dynamics-specific errors and inspect predictions before expanding the sweep. Do not use outer test data for diagnosis or selecting configurations.
+- Keep all experiments within the total $100 rental budget. Calculate cost from measured throughput and the actual rental rate; checkpoint and stop before exceeding the cap. Save checkpoints atomically and keep logs on persistent storage.
+
+### Gate 4 — Evaluation and reporting
+
+- For both runs, report separate inner-validation and locked outer test results after model settings are fixed. Use the same trial-level held-out sets; compare leads 1–10 on identical forecast origins and report all native-horizon metrics separately. Include persistence and linear baselines for each input/horizon configuration.
+- Report normalised and raw-unit errors, per-axis/per-lead metrics, persistence skill, high-dynamics errors, static-contact errors, and representative prediction plots with correct timestamps. Log target and prediction variance so a nearly constant-output model is easy to detect. Never count overlapping windows as independent evidence; aggregate trial/configuration metrics.
+- Report split and dataset audit summaries, exact config, actual parameter count, seed, optimisation steps, runtime, cost, failures and limitations. Do not equate accurate predictions with discovery of physical laws.
+
 ## Implementation and budget
 
 Suggested layout:
 
 ```text
 configs/
-  gru128_full.yaml
+  gru128_50x25.yaml
+  gru128_30x10.yaml
 src/
   data.py
   models.py
@@ -130,4 +176,4 @@ Benchmark epoch duration, GPU utilisation and VRAM. Total compute cap: $100; pri
 
 ## Codex first task
 
-Implement the dataset audit and reproducible splits, then Experiment A and persistence/linear baselines. Report dataset audit findings, actual window counts, model parameter count, validation performance, throughput and observed training costs before expanding the ablations. Keep this project independent of DexSkills and SUSD.
+Implement the dataset audit, reproducible splits and all launch guardrails, then Run A (50→25) and Run B (30→10) with persistence/linear baselines. Run unit tests and tiny-batch sanity checks first; benchmark both jobs before launching full training concurrently if feasible. Report actual window counts, model parameter counts, inner-validation performance, throughput, costs and diagnostic results before expanding the ablations. Refit selected settings on the complete development pool and evaluate the locked tests. Keep this project independent of DexSkills and SUSD.
