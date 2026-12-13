@@ -1,0 +1,12 @@
+data/
+*.pt
+*.npz
+*.npy
+__pycache__/
+.pytest_cache/
+.env
+*.pem
+
+results/*/ready
+results/legacy/
+results/linear.json

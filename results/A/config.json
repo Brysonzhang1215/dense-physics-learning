@@ -1,0 +1,17 @@
+{
+  "key": "A",
+  "stage": "gru_inner",
+  "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "context": 50,
+  "horizon": 25,
+  "seed": 42,
+  "batch": 256,
+  "params": 103496,
+  "precision": "fp32",
+  "windows": {
+    "train": 435305,
+    "val": 17683,
+    "A": 10168,
+    "B": 45922
+  }
+}
