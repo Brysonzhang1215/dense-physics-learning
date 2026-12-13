@@ -18,10 +18,25 @@ Target the entire original dataset: approximately 2,100 recorded grasp trials, 2
 
 1. Verify archive structure, trial identities, sensor/channel ordering, timestamps, sampling intervals, actual sequence lengths, labels, metadata and missing data.
 2. Report unique trial and frame counts, duplicates and exclusions; do not silently discard records.
-3. Split by complete grasp configuration, approximately 70/15/15 train/validation/test, keeping all repetitions together. Use every eligible training trial. Reserve validation and test exclusively for their intended purposes.
+3. Use a 90/10 outer development/evaluation split, holding out the entire metal bar (140 trials, Test B: unseen object) and seven complete grasp configurations from the six remaining objects (70 trials, Test A: unseen positions). Proposed counts below are contingent on confirming the archive. Preserve all repetitions and avoid splitting physically equivalent positions across groups. Select spatial holdouts deterministically using actual position metadata, with contiguous regions where possible. Freeze both test manifests before training. Within the 90% development pool, use a small grouped inner validation split for early stopping and hyperparameter selection; after fixing the training schedule, refit on all 1,890 development trials. Never use either outer test set to tune the model.
 4. Fit per-channel normalisation on training trials only. Preserve raw measurements and compare raw normalisation with initial-grasp subtraction in a later ablation.
 5. Compute training-only autocorrelation, spectral density, tactile change magnitude and persistence errors. Analyse axes and grasp phases separately.
 6. Generate windows after splitting. Never cross trial boundaries. Save split manifests and reproducible seeds.
+
+### Outer evaluation split (proposed)
+
+| Object | Development pool | Test A: unseen positions | Test B: unseen object |
+|---|---:|---:|---:|
+| Brush | 310 | 10 | 0 |
+| Soda can | 130 | 10 | 0 |
+| Metal bar | 0 | 0 | 140 |
+| Cardboard can | 490 | 20 | 0 |
+| Bare wood | 320 | 10 | 0 |
+| Wood + baking paper | 320 | 10 | 0 |
+| Wood + duct tape | 320 | 10 | 0 |
+| Total | 1,890 (90%) | 70 (3.33%) | 140 (6.67%) |
+
+The held-out metal bar is an unseen object, not necessarily an entirely unseen material class (other objects may also contain metal). Report both test sets separately and treat the seven held-out spatial configurations as a small evaluation sample. The allocation is conditional on verifying the dataset inventory. An expanded leave-one-surface/object-out evaluation can follow, including matched wooden bars with distinct coatings; do not claim broad material generalisation from a single held-out object.
 
 ## Experiment A: full-scale GRU baseline
 
@@ -48,7 +63,7 @@ Target the entire original dataset: approximately 2,100 recorded grasp trials, 2
 
 The decoder receives the final GRU hidden state concatenated with a normalised forecast step k/50, with k = 1,...,10 for Experiment A. Decode all ten steps in parallel using shared weights. Keep the divisor fixed across forecast-horizon ablations. Output shape is [B, 10, 72]. Verify the parameter count programmatically.
 
-For a trial containing T frames, the number of windows is `max(0, floor((T - I - H) / S) + 1)`, where I is context, H is horizon and S is stride. If every trial has 200 frames, the baseline produces 296,100 windows before splitting, approximately 207,270 training windows with a 70% split. Report actual counts from the manifest. Use lazy indexed windows rather than storing redundant copies; shuffle training windows each epoch. No object identity, slip labels, mass, friction or grasp-position inputs during pretraining. No explicit physical constraints or classification loss in V1.
+For a trial containing T frames, the number of windows is `max(0, floor((T - I - H) / S) + 1)`, where I is context, H is horizon and S is stride. If every trial has 200 frames, the baseline produces 296,100 windows before splitting, approximately 266,490 windows in the 90% development pool before inner validation, 9,870 windows in Test A and 19,740 windows in Test B. Report actual counts from the manifest. Use lazy indexed windows rather than storing redundant copies; shuffle training windows each epoch. No object identity, slip labels, mass, friction or grasp-position inputs during pretraining. No explicit physical constraints or classification loss in V1.
 
 ## Baselines and metrics
 
@@ -104,7 +119,7 @@ README.md
 
 Keep raw data, large checkpoints and credentials out of version control. Document downloading and preprocessing, dependencies, seeds and commands. Write tests for channel ordering, decoder shape, parameter count, sequence boundaries, splits and normalisation leakage. Conduct a short sanity check before the first full-scale run; do not use subset runs as research results.
 
-Benchmark epoch duration, GPU utilisation and VRAM. Total compute cap: $100; prioritise full-scale baseline and comparisons before expanding the sweep. Save the best validation checkpoint and machine-readable logs for every run. Do not claim a measured runtime before benchmarking.
+Benchmark epoch duration, GPU utilisation and VRAM. Total compute cap: $100; prioritise full-scale baseline and comparisons before expanding the sweep. Save the best inner-validation checkpoint and machine-readable logs for every run. After selecting the final settings using inner validation, refit on the complete 90% development pool for the selected training duration and evaluate the locked outer tests. Do not claim a measured runtime before benchmarking.
 
 ## References for model selection
 
