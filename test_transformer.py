@@ -4,6 +4,19 @@ from tactile_transformer import TactileTransformer
 
 
 class TransformerTests(unittest.TestCase):
+    def test_long_horizon(self):
+        for width, h in [(24, 30), (48, 30), (24, 50), (48, 50)]:
+            with self.subTest(width=width, horizon=h):
+                model = TactileTransformer(horizon=h, width=width)
+                raw = torch.randn(2, 30 + h, 72, requires_grad=True)
+                target = raw[:, 30:].detach()
+                pred = model(raw[:, :30])
+                self.assertEqual(pred.shape, target.shape)
+                torch.testing.assert_close(pred, raw[:, 29:30].expand_as(pred))
+                (pred - target).square().mean().backward()
+                self.assertEqual(raw.grad[:, 30:].abs().max().item(), 0)
+                self.assertTrue((model.readout.weight.grad.norm(dim=1) > 0).all())
+
     def test_learning(self):
         torch.manual_seed(42)
         m = TactileTransformer()

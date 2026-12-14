@@ -1,0 +1,16 @@
+{
+  "name": "long30/w24/refit",
+  "context": 30,
+  "horizon": 30,
+  "kind": "transformer",
+  "width": 24,
+  "seed": 42,
+  "epochs": 23,
+  "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "split": [
+    "train",
+    "val"
+  ],
+  "windows": 503088,
+  "rate": 0.001
+}

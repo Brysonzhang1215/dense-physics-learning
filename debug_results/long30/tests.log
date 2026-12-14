@@ -1,0 +1,8 @@
+test_eval_chunking (test_transformer.TransformerTests.test_eval_chunking) ... ok
+test_learning (test_transformer.TransformerTests.test_learning) ... ok
+test_long_horizon (test_transformer.TransformerTests.test_long_horizon) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.939s
+
+OK

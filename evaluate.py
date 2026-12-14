@@ -112,7 +112,7 @@ def report(folder, label, rows, data, idx, i, h, sd, mu, models, cut):
             target_var=ysq - ym**2,
         )
         if h > 10:
-            d["lead11_25_mse"] = tab[:, 3].mean()
+            d[f"lead11_{h}_mse"] = tab[:, 3].mean()
         for prefix, acc in [("normal", sums), ("raw", raw)]:
             for key, z in zip(["mse", "mae"], (acc / (len(idx) * 24)).cpu().numpy()):
                 d[prefix + "_" + key] = dict(

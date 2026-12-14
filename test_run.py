@@ -12,7 +12,7 @@ class Tests(unittest.TestCase):
         changed = raw.clone()
         changed[r.starts(rows, ["A", "B", "val"], 1, 0)] += 10000
         self.assertTrue(torch.equal(mu, r.scale(changed, rows, ["train"])[1]))
-        for i, h in r.CONFIG.values():
+        for i, h in [*r.CONFIG.values(), (30, 30), (30, 50)]:
             ends = torch.tensor([q["start"] + q["n"] for q in rows], device=r.D)
             for split in ("train", "val", "A", "B"):
                 a = r.starts(rows, [split], i, h)
@@ -24,9 +24,9 @@ class Tests(unittest.TestCase):
                 )
 
     def test_alignment(self):
-        data = torch.arange(150.0).view(-1, 1).expand(-1, 72)
-        for i, h in r.CONFIG.values():
-            x, y = r.batch(data, torch.tensor([0, 75, 150 - i - h]), i, h)
+        data = torch.arange(180.0).view(-1, 1).expand(-1, 72)
+        for i, h in [*r.CONFIG.values(), (30, 30), (30, 50)]:
+            x, y = r.batch(data, torch.tensor([0, 75, len(data) - i - h]), i, h)
             self.assertTrue(torch.equal(y[:, 0], x[:, -1] + 1))
             self.assertTrue(torch.equal(r.persistence(x, h), x[:, -1:].repeat(1, h, 1)))
             self.assertTrue(torch.equal(r.velocity(x, h), y))

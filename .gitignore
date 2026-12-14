@@ -15,3 +15,7 @@ debug_results/*/ready
 !models/shared_A.npz
 !models/shared_B.npz
 !models/transformer_B.npz
+!models/transformer_30x30.npz
+!models/transformer_30x50.npz
+!models/wood_30x30.npz
+!models/wood_30x50.npz
