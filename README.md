@@ -4,7 +4,7 @@
 
 Investigate whether self-supervised prediction of future tactile observations produces representations of contact dynamics, friction-related behaviour and grasp stability. Start with a small recurrent forecasting model, then conduct controlled experiments on temporal context, forecast horizon, stride, network capacity and physical generalisation.
 
-**Latest results** · [Learning curves, debugging and trained models](LEARNING.md) · [Original GRU screen](RUNS.md)
+**Latest results** · [Transformer vs shared MLP](TRANSFORMER.md) · [Learning curves, debugging and trained models](LEARNING.md) · [Original GRU screen](RUNS.md)
 
 ## Dataset
 

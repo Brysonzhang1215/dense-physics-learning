@@ -81,6 +81,10 @@ class TraceGRU(nn.Module):
 
 
 def build(kind, i, h, width=None):
+    if kind == "transformer":
+        from tactile_transformer import TactileTransformer
+
+        return TactileTransformer(i, h, width or 24)
     if kind == "tracegru":
         return TraceGRU(i, h, width or 16)
     if kind in ("gru", "level"):

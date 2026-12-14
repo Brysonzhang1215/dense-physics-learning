@@ -14,3 +14,4 @@ debug_results/gpu.csv
 debug_results/*/ready
 !models/shared_A.npz
 !models/shared_B.npz
+!models/transformer_B.npz

@@ -30,6 +30,16 @@ def refit(key):
         == (i, h, 42, 64, "shared", 19),
         "selection changed",
     )
+    refit_selected(folder, selection, epoch, raw, rows, sha)
+
+
+def refit_selected(folder, selection, epoch, raw, rows, sha):
+    """Refit an already locked configuration on the original development split."""
+    check(
+        selection["source_manifest"] == sha and not selection["alt"], "split mismatch"
+    )
+    check(0 < epoch <= selection["epochs"], "no trained checkpoint selected")
+    i, h = selection["i"], selection["h"]
     out = folder / "refit"
     out.mkdir(exist_ok=False)
     args = argparse.Namespace(**selection)
@@ -64,7 +74,9 @@ def refit(key):
             step = r["step"]
             r.update(epoch=ep)
             print(json.dumps(r, allow_nan=False), file=f, flush=True)
-            print(key, ep, round(r["seconds"], 3), r["online"]["mse"], flush=True)
+            print(
+                folder.name, ep, round(r["seconds"], 3), r["online"]["mse"], flush=True
+            )
             save(out / "final.pt", m, opt, ep, step, meta, mu, sd)
     check(
         resume(out / "final.pt", m, opt, meta, mu, sd) == (epoch, step), "refit state"
