@@ -19,3 +19,6 @@ debug_results/*/ready
 !models/transformer_30x50.npz
 !models/wood_30x30.npz
 !models/wood_30x50.npz
+
+axis_results/*/ready
+!axis_results/models/*.npz

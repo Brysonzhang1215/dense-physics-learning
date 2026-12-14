@@ -1,0 +1,22 @@
+{
+  "name": "t2_42",
+  "kind": "t2",
+  "seed": 42,
+  "i": 30,
+  "h": 30,
+  "width": 24,
+  "lr": 0.001,
+  "epochs": 30,
+  "trace": false,
+  "alt": false,
+  "partner": null,
+  "mode": "fit",
+  "source_manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "split_sha": "066e4afdb2fa3ae17ba2119f2f7177d3031c97c0f93c81965e3021255cffec6b",
+  "train": 483455,
+  "val": 19633,
+  "batch": 256,
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 4090",
+  "params": 12828
+}

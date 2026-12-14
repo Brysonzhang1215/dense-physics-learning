@@ -1,0 +1,1830 @@
+{
+  "excluded_in_sensitivity": "pringlesCan/0/45",
+  "historical_without_top": 0.0027845824614404647,
+  "persistence_without_top": 0.005999962168928623,
+  "individual": {
+    "shared_42": {
+      "vs_historical": {
+        "skill": -0.020497476527765457,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 80,
+        "bootstrap_position_95": [
+          -0.029535404173493606,
+          0.09782968243945658
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": -0.012664663357195405,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 86,
+        "bootstrap_position_95": [
+          -0.0181421800122556,
+          0.0685635352237665
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.45826439251160467,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.4271811257594228,
+          0.6482524185010354
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t13_42": {
+      "vs_historical": {
+        "skill": 0.38985311771369713,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 36,
+        "bootstrap_position_95": [
+          -0.23816955680596652,
+          0.455359023229821
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.394536291014444,
+        "positions": 8,
+        "position_wins": 2,
+        "trials": 130,
+        "trial_wins": 35,
+        "bootstrap_position_95": [
+          -0.2650438059338358,
+          0.4611817670672361
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.6761008238284187,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 107,
+        "bootstrap_position_95": [
+          0.2767122481152848,
+          0.7075373831604697
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t13_43": {
+      "vs_historical": {
+        "skill": 0.21016199834904004,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 55,
+        "bootstrap_position_95": [
+          -0.014401915895652762,
+          0.23463340686602588
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.26751657744963975,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 47,
+        "bootstrap_position_95": [
+          -0.04698090207322697,
+          0.2972811293269494
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.5807109968584413,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.39790221557121447,
+          0.6393000560644977
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t13_44": {
+      "vs_historical": {
+        "skill": 0.45059242575417946,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 73,
+        "bootstrap_position_95": [
+          -0.17198415932478897,
+          0.5003873282538899
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.499149985724225,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 73,
+        "bootstrap_position_95": [
+          -0.17092771448476027,
+          0.5489417010241051
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.7083445546524217,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.31248559069703313,
+          0.733141192045292
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t1_42": {
+      "vs_historical": {
+        "skill": 0.3329282795649582,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 99,
+        "bootstrap_position_95": [
+          -0.07521642413441576,
+          0.36036105143248254
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.33804837861245085,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 91,
+        "bootstrap_position_95": [
+          -0.11827890874821359,
+          0.3675446591124699
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.645882021249296,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 115,
+        "bootstrap_position_95": [
+          0.37176803306355044,
+          0.6733534889163977
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t1_43": {
+      "vs_historical": {
+        "skill": 0.23927268578968375,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.04221112601102707,
+          0.2526427474685815
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.2945133741658599,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 97,
+        "bootstrap_position_95": [
+          0.0056626025779108625,
+          0.31403767423996376
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.596164534282875,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 115,
+        "bootstrap_position_95": [
+          0.4414850314926421,
+          0.6776646887228132
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t1_44": {
+      "vs_historical": {
+        "skill": 0.30573408591221574,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 83,
+        "bootstrap_position_95": [
+          -0.0312103120391448,
+          0.326745464089726
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.36709446814712166,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 72,
+        "bootstrap_position_95": [
+          -0.031715909226348336,
+          0.39203768008071005
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.6314458630446218,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.4073943879407615,
+          0.6716441123885533
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t2_42": {
+      "vs_historical": {
+        "skill": -0.004302622878415985,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 40,
+        "bootstrap_position_95": [
+          -0.02581580934794203,
+          0.2170784654699754
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.003405886934352953,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 44,
+        "bootstrap_position_95": [
+          -0.01514122816102657,
+          0.18641084568630906
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4668615023347149,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 121,
+        "bootstrap_position_95": [
+          0.4444016353159819,
+          0.6403665508097215
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t2_43": {
+      "vs_historical": {
+        "skill": -0.1126967855088068,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 61,
+        "bootstrap_position_95": [
+          -0.14503487828954215,
+          0.2456202892935595
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": -0.0318976144559433,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 50,
+        "bootstrap_position_95": [
+          -0.05100621844019499,
+          0.21743760663567158
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.409319980781356,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 121,
+        "bootstrap_position_95": [
+          0.3785874718950243,
+          0.6589573782731402
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t2_44": {
+      "vs_historical": {
+        "skill": -0.031173115573466692,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 69,
+        "bootstrap_position_95": [
+          -0.06796831475369186,
+          0.28872740849647927
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.05996368840614852,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 73,
+        "bootstrap_position_95": [
+          0.03514894349440195,
+          0.29719134149735127
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4525971822178294,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 118,
+        "bootstrap_position_95": [
+          0.4186934909776836,
+          0.7019582296637549
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t3_42": {
+      "vs_historical": {
+        "skill": 0.26273052439721123,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 52,
+        "bootstrap_position_95": [
+          -0.2963233900008649,
+          0.30909182164065996
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.2683894252681961,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 55,
+        "bootstrap_position_95": [
+          -0.34099514495052474,
+          0.3166831190061088
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.6086172318550946,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.24260424849285223,
+          0.6341676517598096
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t3_43": {
+      "vs_historical": {
+        "skill": 0.0925639219153116,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 45,
+        "bootstrap_position_95": [
+          -0.2633478941403442,
+          0.122046131873341
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.15845795868039225,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 41,
+        "bootstrap_position_95": [
+          -0.30598206501984215,
+          0.19395100677696722
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.51828353687779,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.26061077024482443,
+          0.5947197829393881
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t3_44": {
+      "vs_historical": {
+        "skill": 0.1876596742473592,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 48,
+        "bootstrap_position_95": [
+          -0.2672465464270142,
+          0.22848755264753562
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.25945567039460415,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 48,
+        "bootstrap_position_95": [
+          -0.2753799408352178,
+          0.30338347416940925
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.5687655383957685,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 118,
+        "bootstrap_position_95": [
+          0.26663746629930934,
+          0.5985966375346164
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t4_42": {
+      "vs_historical": {
+        "skill": 0.04390539045473785,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 67,
+        "bootstrap_position_95": [
+          -0.018539306807047077,
+          0.05682065145756776
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.05124388037970873,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 66,
+        "bootstrap_position_95": [
+          -0.03638981447605206,
+          0.05554802941658863
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4924529398341041,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.42696372137908045,
+          0.6236166688220734
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t4_43": {
+      "vs_historical": {
+        "skill": 0.04444009901661938,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 79,
+        "bootstrap_position_95": [
+          -0.004845807266031203,
+          0.07316836570343055
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.11382867719563172,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 59,
+        "bootstrap_position_95": [
+          -0.005633057879083747,
+          0.12236751554298507
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4927367922436032,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 115,
+        "bootstrap_position_95": [
+          0.4395512441534011,
+          0.6273040971392709
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t4_44": {
+      "vs_historical": {
+        "skill": 0.020905350247355958,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 73,
+        "bootstrap_position_95": [
+          0.016990069432990744,
+          0.057512853084004945
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.10743937234739143,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 94,
+        "bootstrap_position_95": [
+          0.03376286264221595,
+          0.11370190669389058
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4802432665712183,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.4297779072761727,
+          0.6360966584150881
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t5_42": {
+      "vs_historical": {
+        "skill": 0.015679064498813178,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 70,
+        "bootstrap_position_95": [
+          -0.04312696945367412,
+          0.06823716872244388
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.023234205167945277,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 65,
+        "bootstrap_position_95": [
+          -0.05333739987103999,
+          0.034525454280212704
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.47746886962265533,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 112,
+        "bootstrap_position_95": [
+          0.4332701367193481,
+          0.6125567745310296
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t5_43": {
+      "vs_historical": {
+        "skill": -0.015602631479809448,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 56,
+        "bootstrap_position_95": [
+          -0.0528908333418937,
+          0.06862281077767551
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.058145987021997025,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 55,
+        "bootstrap_position_95": [
+          -0.048387532220296174,
+          0.0640130774232015
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4608628426955663,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 111,
+        "bootstrap_position_95": [
+          0.431088551074151,
+          0.6111052500183156
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t5_44": {
+      "vs_historical": {
+        "skill": -0.03534677961519517,
+        "positions": 8,
+        "position_wins": 2,
+        "trials": 130,
+        "trial_wins": 48,
+        "bootstrap_position_95": [
+          -0.04444513765572775,
+          0.01805055925936017
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.05615889977040478,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 75,
+        "bootstrap_position_95": [
+          -0.010748152698099256,
+          0.062415294824964225
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.45038157416675284,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 111,
+        "bootstrap_position_95": [
+          0.40682405475969596,
+          0.6097649558542065
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "transformer_42": {
+      "vs_historical": {
+        "skill": -0.007734853850437151,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 54,
+        "bootstrap_position_95": [
+          -0.01163687364564761,
+          0.03953501415182259
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.0,
+        "positions": 8,
+        "position_wins": 0,
+        "trials": 130,
+        "trial_wins": 0,
+        "bootstrap_position_95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.46503948731416345,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 115,
+        "bootstrap_position_95": [
+          0.41773922658055906,
+          0.6273018834991935
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "transformer_43": {
+      "vs_historical": {
+        "skill": -0.07830153875824597,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 76,
+        "bootstrap_position_95": [
+          -0.08978983578566829,
+          0.04267601268063992
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.0,
+        "positions": 8,
+        "position_wins": 0,
+        "trials": 130,
+        "trial_wins": 0,
+        "bootstrap_position_95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4275788499326325,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 117,
+        "bootstrap_position_95": [
+          0.39686689440268186,
+          0.6141644666857499
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "transformer_44": {
+      "vs_historical": {
+        "skill": -0.09695030165918883,
+        "positions": 8,
+        "position_wins": 3,
+        "trials": 130,
+        "trial_wins": 64,
+        "bootstrap_position_95": [
+          -0.10788495445176668,
+          0.014071792483323018
+        ],
+        "valid_draws": 4000
+      },
+      "vs_matched": {
+        "skill": 0.0,
+        "positions": 8,
+        "position_wins": 0,
+        "trials": 130,
+        "trial_wins": 0,
+        "bootstrap_position_95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4176790715094426,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.38437405748613473,
+          0.6072205790922284
+        ],
+        "valid_draws": 4000
+      }
+    }
+  },
+  "across_seeds": {
+    "shared": {
+      "seeds": [
+        42
+      ],
+      "mse": [
+        0.020429081894602616
+      ],
+      "mean": 0.020429081894602616,
+      "sample_sd": null,
+      "seed_wins": 0,
+      "repeatable": false,
+      "gain_persistence": 0.4582643925116058,
+      "gain_historical": -0.020497476527765235,
+      "gain_matched": -0.012664663357193406,
+      "without_top": 0.0026329811594937645,
+      "gain_without_top": 0.03514575599355785,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0006678936270688927,
+          "mae": 0.005995945330224104,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.12967538085778418,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.004371817240518175,
+          "mae": 0.012097522097116694,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -0.6626748239962932,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.0039713055847116025,
+          "mae": 0.012176550002068324,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.7031762808005602,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.0016455087736695236,
+          "mae": 0.010650813501614216,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.7932790970502068,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.017028283201171335,
+          "mae": 0.017004812401108262,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.553541112461476,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.23264670448562438,
+          "mae": 0.05339923249313759,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.4405596956214928,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.0003114624751410719,
+          "mae": 0.0059782202912948374,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.4220744477031163,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0007003047397237501,
+          "mae": 0.007524824705147927,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6428301426505845,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": -0.012664663357195405,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 86,
+        "bootstrap_position_95": [
+          -0.0181421800122556,
+          0.0685635352237665
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": -0.020497476527765457,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 80,
+        "bootstrap_position_95": [
+          -0.029535404173493606,
+          0.09782968243945658
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.45826439251160467,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.4271811257594228,
+          0.6482524185010354
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t13": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.012214376725726481,
+        0.015811567975746715,
+        0.010998451819765432
+      ],
+      "mean": 0.013008132173746209,
+      "sample_sd": 0.002502809934091632,
+      "seed_wins": 3,
+      "repeatable": true,
+      "gain_persistence": 0.6550521251130945,
+      "gain_historical": 0.35020251393897217,
+      "gain_matched": 0.3875587159400722,
+      "without_top": 0.0028495438716403545,
+      "gain_without_top": -0.028097222929234222,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0007042345095348343,
+          "mae": 0.006151590338250385,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.14814281460907885,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.006360952410433849,
+          "mae": 0.012920069139047611,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -1.4316025008910707,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.003402625822151746,
+          "mae": 0.012569437320824814,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.7202839947491078,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.002292988030713939,
+          "mae": 0.012607945693257589,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.6211132301771185,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.017200490750100602,
+          "mae": 0.020085454838407887,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.48755942440243316,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.134148796100241,
+          "mae": 0.04647859642595386,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.7111415469115623,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.0003887253083604324,
+          "mae": 0.006790865609218921,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.17268654598262423,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0006962929875572036,
+          "mae": 0.007838868137504503,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6259546745333324,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.3875587159400711,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 47,
+        "bootstrap_position_95": [
+          -0.15384127727867056,
+          0.43543383502089505
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": 0.35020251393897217,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 40,
+        "bootstrap_position_95": [
+          -0.1328282364987672,
+          0.3963123762960827
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.6550521251130939,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.32671180853824844,
+          0.6781527043444721
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t1": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.013353940719881987,
+        0.015228808457559025,
+        0.013898334431740848
+      ],
+      "mean": 0.01416036120306062,
+      "sample_sd": 0.0009645080508278569,
+      "seed_wins": 3,
+      "repeatable": true,
+      "gain_persistence": 0.6244974728589313,
+      "gain_historical": 0.29264501708895196,
+      "gain_matched": 0.3333101415237796,
+      "without_top": 0.002451459843801499,
+      "gain_without_top": 0.11552895092504423,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0006679812796716955,
+          "mae": 0.005662926726615847,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.05601060079765818,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.00561630147161033,
+          "mae": 0.012584520926542227,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -1.3616051760184966,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.004297640111034079,
+          "mae": 0.011975937135298287,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.6772577726183734,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.0014139342873116937,
+          "mae": 0.009623607621936554,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.8234316118668956,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.013626658740614396,
+          "mae": 0.014882263307331042,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.6479045433939508,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.15378843179003868,
+          "mae": 0.04767113381393199,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.6564909193387514,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.0003232166650214467,
+          "mae": 0.006030672553491634,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.40124857060709584,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0006711933554787118,
+          "mae": 0.007387311645586044,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6359623140468936,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.3333101415237788,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 91,
+        "bootstrap_position_95": [
+          -0.0465465529925182,
+          0.35779911596237074
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": 0.2926450170889525,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 103,
+        "bootstrap_position_95": [
+          -0.020622531258877332,
+          0.313178308525113
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.6244974728589309,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.404886533398376,
+          0.6735404893069428
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t2": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.020104881199271826,
+        0.022274796633857293,
+        0.020642794823206724
+      ],
+      "mean": 0.02100749088544528,
+      "sample_sd": 0.0011299936555893976,
+      "seed_wins": 2,
+      "repeatable": true,
+      "gain_persistence": 0.44292622177796726,
+      "gain_historical": -0.04939084132023108,
+      "gain_matched": 0.01093757959148245,
+      "without_top": 0.002316645654889563,
+      "gain_without_top": 0.16416904894607642,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0004463792933658351,
+          "mae": 0.0056007535009543015,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": 0.24141281869310693,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.002899593224039322,
+          "mae": 0.010925080709367194,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -0.02939611947350862,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.0038546933425546454,
+          "mae": 0.013558294270267682,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.6924352855575509,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.001610018717349528,
+          "mae": 0.013052714988311833,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.7641584651488031,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.014558251881024189,
+          "mae": 0.018407118945734484,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.5939692395121057,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.24389489740702924,
+          "mae": 0.052595458558826885,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.445497440009496,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.0003776512079754626,
+          "mae": 0.006694679451016514,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.17761178849677084,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0008086596864551251,
+          "mae": 0.008485132799611944,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.566865378991961,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.010937579591481783,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 57,
+        "bootstrap_position_95": [
+          -0.008722110936871585,
+          0.22399764438754674
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": -0.04939084132022975,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 47,
+        "bootstrap_position_95": [
+          -0.07869478905570146,
+          0.24372151121706093
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4429262217779668,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 119,
+        "bootstrap_position_95": [
+          0.41426192187157934,
+          0.6659722251146664
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t3": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.014759211896072072,
+        0.018165734242072632,
+        0.01626203633305836
+      ],
+      "mean": 0.016395660823734354,
+      "sample_sd": 0.0017071878197291604,
+      "seed_wins": 3,
+      "repeatable": true,
+      "gain_persistence": 0.565222102376218,
+      "gain_historical": 0.18098470685329282,
+      "gain_matched": 0.2280690698880632,
+      "without_top": 0.003124556116456647,
+      "gain_without_top": -0.12731988378421688,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0005766998097824029,
+          "mae": 0.005827888220897414,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": 0.02702886840366925,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.007566669909245961,
+          "mae": 0.01338217232190905,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -2.0217247325817382,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.0037831715683837946,
+          "mae": 0.012073852605006891,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.736609904390803,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.002833455859997295,
+          "mae": 0.013002450417394904,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.6506511622094759,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.018671631148407673,
+          "mae": 0.020509054849776612,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.5300378465155002,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.17465292920268635,
+          "mae": 0.049500849054757365,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.6292744750555891,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.00038751404556004536,
+          "mae": 0.006555201410104451,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.26328602698292725,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.000633626848540286,
+          "mae": 0.007450676566655637,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6798982452707224,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.22806906988806297,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 54,
+        "bootstrap_position_95": [
+          -0.3069587991112219,
+          0.27030998620279445
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": 0.18098470685329404,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 48,
+        "bootstrap_position_95": [
+          -0.27800199295980055,
+          0.21982970548447078
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.5652221023762178,
+        "positions": 8,
+        "position_wins": 7,
+        "trials": 130,
+        "trial_wins": 116,
+        "bootstrap_position_95": [
+          0.25714162663413476,
+          0.6005757330238042
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t4": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.01913981712512041,
+        0.019129112929126117,
+        0.019600249135765357
+      ],
+      "mean": 0.019289726396670627,
+      "sample_sd": 0.00026897383436710166,
+      "seed_wins": 3,
+      "repeatable": true,
+      "gain_persistence": 0.48847766621630917,
+      "gain_historical": 0.03641694657290373,
+      "gain_matched": 0.09181236431583839,
+      "without_top": 0.0026712549494506163,
+      "gain_without_top": 0.03622828109495879,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0006681952328246621,
+          "mae": 0.006008971503801356,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.16874611740104006,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.004496006528621747,
+          "mae": 0.012212120713516003,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -0.7111049258983764,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.004375895851972469,
+          "mae": 0.012983939733201432,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.6706475522093817,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.0019281971611519288,
+          "mae": 0.011919349193547174,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.7483451245395756,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.01653908680413887,
+          "mae": 0.01764654097653823,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.5664408583587921,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.21746417787457928,
+          "mae": 0.052120392167622744,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.4823114457961103,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.00031461763919024246,
+          "mae": 0.006014701488583464,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.4197870172103789,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0007414181527715051,
+          "mae": 0.00772689706581185,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6038786169251124,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.0918123643158375,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 87,
+        "bootstrap_position_95": [
+          0.009803393509271325,
+          0.09802036309030912
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": 0.03641694657290462,
+        "positions": 8,
+        "position_wins": 5,
+        "trials": 130,
+        "trial_wins": 71,
+        "bootstrap_position_95": [
+          0.0018828642195018797,
+          0.060263099365369444
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.4884776662163086,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 113,
+        "bootstrap_position_95": [
+          0.4333365515570298,
+          0.6278772457474703
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "t5": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.01970487283353761,
+        0.020331093224717527,
+        0.020726346352211142
+      ],
+      "mean": 0.020254104136822094,
+      "sample_sd": 0.0005150704098267055,
+      "seed_wins": 3,
+      "repeatable": true,
+      "gain_persistence": 0.46290442882832505,
+      "gain_historical": -0.011756782198732108,
+      "gain_matched": 0.046408094616825823,
+      "without_top": 0.0027789594442615816,
+      "gain_without_top": -0.0026308125003986493,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.0007197660949141314,
+          "mae": 0.005924398721617824,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.0944387949992116,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.00424966511108102,
+          "mae": 0.011926916583074635,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -0.5457567725103105,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.004695613390544865,
+          "mae": 0.012744343598724376,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.6681711926764764,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.002004910153910144,
+          "mae": 0.011859849336357052,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.7371057075324616,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.0175363603002567,
+          "mae": 0.01821858911755401,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.5256638424068567,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.22864434176752702,
+          "mae": 0.05289896317975146,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.4675860666165954,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.00031747486580700686,
+          "mae": 0.005903499198240759,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.4221091230758145,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0007628023044037039,
+          "mae": 0.00760347073049427,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6084891467170562,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.04640809461682549,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 69,
+        "bootstrap_position_95": [
+          -0.027285818837371783,
+          0.05264565787948905
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": -0.011756782198730553,
+        "positions": 8,
+        "position_wins": 2,
+        "trials": 130,
+        "trial_wins": 55,
+        "bootstrap_position_95": [
+          -0.04122783553057974,
+          0.048351263302101946
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.46290442882832483,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 111,
+        "bootstrap_position_95": [
+          0.42759129583974875,
+          0.6115425864489966
+        ],
+        "valid_draws": 4000
+      }
+    },
+    "transformer": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "mse": [
+        0.020173590166438684,
+        0.021586246854152717,
+        0.02195957174059208
+      ],
+      "mean": 0.021239802920394495,
+      "sample_sd": 0.0009420456969979035,
+      "seed_wins": 0,
+      "repeatable": false,
+      "gain_persistence": 0.43676580291874634,
+      "gain_historical": -0.06099556475595924,
+      "gain_matched": 0.0,
+      "without_top": 0.002771667706213125,
+      "gain_without_top": 0.0,
+      "positions": {
+        "brush/0/45": {
+          "windows": 1523,
+          "mse": 0.000607484322873865,
+          "mae": 0.005909023874843748,
+          "persistence_mse": 0.0005912261507918747,
+          "skill": -0.024026700056488437,
+          "trials": 10
+        },
+        "brush/0/60": {
+          "windows": 1544,
+          "mse": 0.004609699397570933,
+          "mae": 0.012033984740231842,
+          "persistence_mse": 0.0026293880062551074,
+          "skill": -0.7788073699062441,
+          "trials": 10
+        },
+        "cokeCan/0/0": {
+          "windows": 1472,
+          "mse": 0.004421873916248455,
+          "mae": 0.012614304253852805,
+          "persistence_mse": 0.013379340422734982,
+          "skill": 0.6881102498872025,
+          "trials": 10
+        },
+        "pringlesCan/0/15": {
+          "windows": 1515,
+          "mse": 0.0020861289981385154,
+          "mae": 0.01133082600307655,
+          "persistence_mse": 0.00796005024256871,
+          "skill": 0.7606642526960982,
+          "trials": 10
+        },
+        "pringlesCan/0/30": {
+          "windows": 1543,
+          "mse": 0.017468134792238823,
+          "mae": 0.017573794679583706,
+          "persistence_mse": 0.038140764304310106,
+          "skill": 0.5477994029992486,
+          "trials": 10
+        },
+        "pringlesCan/0/45": {
+          "windows": 1519,
+          "mse": 0.24147140349292964,
+          "mae": 0.052585442253673016,
+          "persistence_mse": 0.4158561738666219,
+          "skill": 0.45125071621855795,
+          "trials": 10
+        },
+        "wood/0/0": {
+          "windows": 5277,
+          "mse": 0.00033232438952264103,
+          "mae": 0.006272852734277581,
+          "persistence_mse": 0.0005389318293735381,
+          "skill": 0.3597269642742894,
+          "trials": 35
+        },
+        "wood/0/15": {
+          "windows": 5240,
+          "mse": 0.0007226951740315015,
+          "mae": 0.007604114645654395,
+          "persistence_mse": 0.0019607050407914163,
+          "skill": 0.6276756685215027,
+          "trials": 35
+        }
+      },
+      "vs_matched": {
+        "skill": 0.0,
+        "positions": 8,
+        "position_wins": 0,
+        "trials": 130,
+        "trial_wins": 0,
+        "bootstrap_position_95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 4000
+      },
+      "vs_historical": {
+        "skill": -0.06099556475595724,
+        "positions": 8,
+        "position_wins": 4,
+        "trials": 130,
+        "trial_wins": 60,
+        "bootstrap_position_95": [
+          -0.06967923832748686,
+          0.030791407488954887
+        ],
+        "valid_draws": 4000
+      },
+      "vs_persistence": {
+        "skill": 0.43676580291874634,
+        "positions": 8,
+        "position_wins": 6,
+        "trials": 130,
+        "trial_wins": 114,
+        "bootstrap_position_95": [
+          0.4034326901475843,
+          0.6162138614622221
+        ],
+        "valid_draws": 4000
+      }
+    }
+  },
+  "interaction_mse": {
+    "42": 0.004274814276211108,
+    "43": 0.004003272130267774,
+    "44": 0.002797652795558308
+  }
+}

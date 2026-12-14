@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "as_of_utc": "18:45:45",
+  "units": "USD",
+  "rates_note": "Estimate uses elapsed time through deletion verification, one 30 GB disk per 4090 at $0.10/GB/month, shared 10 GB volume at $0.90/month and the posted 5090 bill. Estimates include partial posted amounts. Per-process elapsed_usd values overlap and must not be summed.",
+  "resources": [
+    {
+      "name": "RTX 5090 (unreachable)",
+      "start_utc": "15:19:57.686",
+      "deleted_by_utc": "15:22:57",
+      "elapsed_s": 179,
+      "deleted_verified_http": 404,
+      "rate_per_hour_usd": 1.39,
+      "posted_usd": 0.06935212016105652,
+      "posted_hours": 0.04989361111111111,
+      "estimated_total_usd": 0.06935212016105652
+    },
+    {
+      "name": "RTX 4090 A",
+      "start_utc": "15:23:11.137",
+      "deleted_by_utc": "18:45:18",
+      "elapsed_s": 12127,
+      "deleted_verified_http": 404,
+      "rate_per_hour_usd": 0.89,
+      "posted_usd": 2.169081011787057,
+      "posted_hours": 2.4254655555555558,
+      "estimated_total_usd": 3.012065740488415
+    },
+    {
+      "name": "RTX 4090 B",
+      "start_utc": "15:27:56.052",
+      "deleted_by_utc": "18:45:07",
+      "elapsed_s": 11831,
+      "deleted_verified_http": 404,
+      "rate_per_hour_usd": 0.89,
+      "posted_usd": 2.0982954800128937,
+      "posted_hours": 2.3463213888888887,
+      "estimated_total_usd": 2.9385664823960376
+    },
+    {
+      "name": "10 GB network volume",
+      "start_utc": "15:18:12",
+      "deleted_by_utc": "18:45:23",
+      "elapsed_s": 12431,
+      "deleted_verified_http": 404,
+      "rate_per_hour_usd": 0.00125,
+      "posted_usd": 0.0024999999441206455,
+      "posted_hours": 2,
+      "estimated_total_usd": 0.004316319444444445
+    }
+  ],
+  "train_last_complete_utc": "17:48:45",
+  "post_training_gpu_estimate": 1.6749305555555556,
+  "monitoring_note": "A requested five-minute monitoring wait spanned about 65 minutes on the rental clock. Post-training rental includes archive transfer, verification and cleanup.",
+  "issue_posted": 4.339228611905128,
+  "issue_estimate": 6.024300662489954,
+  "prior_conservative_allocation": 1.6559924457222224,
+  "investigation_estimate": 7.680293108212176,
+  "cap": 10
+}

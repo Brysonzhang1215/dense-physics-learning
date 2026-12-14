@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/workspace/i3/extended/debug_train.py", line 125, in sanity
+    diagnostic(out, model, x, y, opt, meta, mu, sd)
+  File "/workspace/i3/extended/run.py", line 184, in diagnostic
+    check(
+  File "/workspace/i3/extended/run.py", line 17, in check
+    raise ValueError(msg)
+ValueError: overfit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/i3/extended/axis_train.py", line 157, in <module>
+    main()
+  File "/workspace/i3/extended/axis_train.py", line 153, in main
+    trainer.train(a, epoch_hook=LogEpoch())
+  File "/workspace/i3/extended/debug_train.py", line 272, in train
+    sanity(a, data, idx, out, meta, mu, sd)
+  File "/workspace/i3/extended/debug_train.py", line 139, in sanity
+    diagnostic(out, model, z[:, : a.i], z[:, a.i :], opt, meta, mu, sd)
+  File "/workspace/i3/extended/run.py", line 184, in diagnostic
+    check(
+  File "/workspace/i3/extended/run.py", line 17, in check
+    raise ValueError(msg)
+ValueError: overfit

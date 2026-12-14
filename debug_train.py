@@ -121,8 +121,11 @@ def sanity(a, data, idx, out, meta, mu, sd):
     ids = (y - x[:, -1:]).square().mean((1, 2)).topk(2).indices
     x, y = x[ids], y[ids]
     check(torch.equal(model(x), persistence(x, a.h)), "zero step")
+    # The bounded recurrent head starts at zero. Give the tiny check more
+    # steps for T5 only. Discard its weights before the actual fit.
+    limit = 4000 if a.kind == "t5" else 400
     try:
-        diagnostic(out, model, x, y, opt, meta, mu, sd)
+        diagnostic(out, model, x, y, opt, meta, mu, sd, max_steps=limit)
     except ValueError as err:
         if str(err) != "overfit":
             raise
@@ -136,7 +139,9 @@ def sanity(a, data, idx, out, meta, mu, sd):
         s = torch.linspace(-1, 1, 72, device=D)[None, None, :]
         ts = torch.arange(a.i + a.h, device=D)[None, :, None] / a.i
         z = ts * s
-        diagnostic(out, model, z[:, : a.i], z[:, a.i :], opt, meta, mu, sd)
+        diagnostic(
+            out, model, z[:, : a.i], z[:, a.i :], opt, meta, mu, sd, max_steps=limit
+        )
     (out / "check.pt").unlink()
 
 
@@ -264,7 +269,7 @@ def flags(history, r):
     return issues
 
 
-def train(a):
+def train(a, *, epoch_hook=None):
     deadline()
     rows, data, mu, sd, idx, val, out, meta = context(a)
     if a.mode in ("solo", "pair"):
@@ -310,6 +315,8 @@ def train(a):
                 r[name + "_skill"] = (
                     1 - r[name]["mse"] / (history[0] if epoch else r)[name]["mse"]
                 )
+            if epoch_hook is not None:
+                epoch_hook(r, m, data, idx, val)
             if epoch == 0 or r["val"]["mse"] < history[best]["val"]["mse"]:
                 best = epoch
                 save(out / "best.pt", m, opt, epoch, step, meta, mu, sd)

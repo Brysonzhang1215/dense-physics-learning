@@ -162,9 +162,9 @@ def sync():
         torch.cuda.synchronize()
 
 
-def diagnostic(folder, m, x, y, opt, meta, mu, sd):
+def diagnostic(folder, m, x, y, opt, meta, mu, sd, *, max_steps=400):
     initial = next(m.parameters()).detach().clone()
-    for j in range(400):
+    for j in range(max_steps):
         opt.zero_grad()
         pred = m(x)
         check(pred.shape == y.shape and torch.isfinite(pred).all(), "prediction")
