@@ -17,7 +17,13 @@
       "removed_utc": "2026-12-15T18:12:18.000Z",
       "hours": 0.2369475,
       "deletion_verified_http": 404,
-      "posted_usd": 0
+      "posted_usd": 0.212078963406384,
+      "posted_breakdown_usd": {
+        "cpuAmount": 0,
+        "diskAmount": 0.001041666604578495,
+        "gpuAmount": 0.2110372968018055,
+        "totalAmount": 0.212078963406384
+      }
     },
     {
       "worker": "joint2",
@@ -25,7 +31,13 @@
       "removed_utc": "2026-12-15T18:09:43.000Z",
       "hours": 0.17207611111111112,
       "deletion_verified_http": 404,
-      "posted_usd": 0
+      "posted_usd": 0.15386122092604637,
+      "posted_breakdown_usd": {
+        "cpuAmount": 0,
+        "diskAmount": 0.00069444440305233,
+        "gpuAmount": 0.15316677652299404,
+        "totalAmount": 0.15386122092604637
+      }
     }
   ],
   "shared_volume": {
@@ -33,12 +45,17 @@
     "removed_utc": "2026-12-15T18:12:24.000Z",
     "hours": 0.24444444444444444,
     "deletion_verified_http": 404,
-    "posted_usd": 0
+    "posted_usd": 0.0012499999720603228,
+    "posted_breakdown_usd": {
+      "highPerformanceAmount": 0,
+      "standardAmount": 0.0012499999720603228,
+      "totalAmount": 0.0012499999720603228
+    }
   },
-  "checked_utc": "2026-12-15 18:12:35 UTC",
+  "checked_utc": "2026-12-15 19:47:12 UTC",
   "issue_5_estimated_usd": 0.36604083449074076,
-  "posted_issue_5_usd": 0,
-  "note": "The estimate uses rental wall time through removal including setup and retrieval. Billing entries may post later. T1 + T3 seed 42 was reused.",
+  "posted_issue_5_usd": 0.3671901843044907,
+  "note": "The estimate uses rental wall time through removal including setup and retrieval. Posted amounts come from the two pod records and one network volume record. T1 + T3 seed 42 was reused.",
   "archive_sha256": "b769160bff18f631e268b0421fa4798ed64299b02bfc35eec9aaa5b1513c6e0d",
   "verified_remote_files": 29
 }
