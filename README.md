@@ -4,7 +4,9 @@
 
 Investigate whether self-supervised prediction of future tactile observations produces representations of contact dynamics, friction-related behaviour and grasp stability. Start with a small recurrent forecasting model, then conduct controlled experiments on temporal context, forecast horizon, stride, network capacity and physical generalisation.
 
-**Latest results** · [30→50 comparison across 22 fits](AXIS50.md) · [30→50 T1 + T3 on five objects and unseen duct tape](MATERIAL_AXIS.md) · [30→30 cross-axis attention and tactile state](AXIS.md) · [30→30 and 30→50 Transformers](LONG30.md) · [Earlier material tests](MATERIALS.md) · [Transformer vs shared MLP](TRANSFORMER.md) · [Learning curves, debugging and trained models](LEARNING.md) · [Original GRU screen](RUNS.md)
+**30→50 joint tactile Transformer** · [Results and learning curves](VIDEO.md) · [12 XYZ charts at unseen positions](video_results/positions/README.md) · [12 XYZ charts on unseen duct tape](video_results/tape/README.md)
+
+**Earlier results** · [30→50 comparison across 22 fits](AXIS50.md) · [30→50 T1 + T3 on five objects and unseen duct tape](MATERIAL_AXIS.md) · [30→30 cross-axis attention and tactile state](AXIS.md) · [30→30 and 30→50 Transformers](LONG30.md) · [Earlier material tests](MATERIALS.md) · [Transformer vs shared MLP](TRANSFORMER.md) · [Learning curves, debugging and trained models](LEARNING.md) · [Original GRU screen](RUNS.md)
 
 ## Dataset
 

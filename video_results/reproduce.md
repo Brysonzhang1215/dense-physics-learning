@@ -4,7 +4,7 @@ Use the original [data preparation](../RUNS.md) to rebuild the two arrays in `da
 
 ## Replay on CPU
 
-Run from the project root with PyTorch, NumPy and Matplotlib. The reference replay uses PyTorch 2.5.1 on CPU. No GPU is required for the analysis. Rebuilding plots alone needs only the last two commands with the saved CSVs and JSON.
+Run from the project root with PyTorch, NumPy and Matplotlib. The reference replay uses PyTorch 2.5.1 on CPU. No GPU is required for the analysis. The last three commands rebuild the reports and figures from the saved tables, JSON and training histories. Check the downloaded artifacts from the repository root with `shasum -a 256 -c video_results/artifacts.sha256` before regenerating any files.
 
 ```bash
 export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4
@@ -15,7 +15,10 @@ python3 video_score.py persistence t13_42 video_42 t13_43 video_43 t13_44 video_
 python3 video_compare.py
 python3 video_plots.py
 python3 video_report.py
+python3 video_learning.py
 ```
+
+For an independent check, run `python3 video_verify.py` after rebuilding. It recomputes all reported metrics from the saved error sums, checks the paired trajectories and gallery PNGs, and replays persistence from the raw arrays when both are present.
 
 Every selected checkpoint must have matching split, hyperparameters, training-only channel statistics, and a complete training history. CPU inference must also reproduce all 50 validation MSEs within relative tolerance 0.0002 before scoring. The original checkpoint has an additional SHA-256 check. The scorer selects the same model for both reports and records both accuracy thresholds in a single pass. Trial sums, window counts and lead scores are cross-checked before generating tables.
 

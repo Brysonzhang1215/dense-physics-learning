@@ -1,0 +1,11 @@
+test_cross_taxel_and_cross_time_dependence (test_video_model.VideoTests.test_cross_taxel_and_cross_time_dependence) ... ok
+test_end_to_end_updates (test_video_model.VideoTests.test_end_to_end_updates) ... ok
+test_patch_order (test_video_model.VideoTests.test_patch_order) ... ok
+test_readout_regroups_taxels_and_patches (test_video_model.VideoTests.test_readout_regroups_taxels_and_patches) ... ok
+test_residual_scaling_and_lead_order (test_video_model.VideoTests.test_residual_scaling_and_lead_order) ... ok
+test_shapes_count_and_persistence (test_video_model.VideoTests.test_shapes_count_and_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.165s
+
+OK

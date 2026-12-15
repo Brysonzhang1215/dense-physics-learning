@@ -1,0 +1,6292 @@
+{
+  "checkpoint": {
+    "name": "video_44",
+    "epoch": 1,
+    "sha256": "d296680970ca449f72be294453c15fbcc56a798caa408dbd74bd0e01d97178a3",
+    "params": 129344,
+    "epochs": 11,
+    "validation_mse": 0.037529105964878136,
+    "validation_log_mse": 0.03752911149140484,
+    "max_abs_lead_difference": 2.2583657097174914e-08,
+    "device": "NVIDIA GeForce RTX 4090",
+    "seconds": 115.41059637069702,
+    "peak_bytes": 697681408,
+    "updates": 13684,
+    "windows_per_s": 40884.53678960756
+  },
+  "split": "87d20d405a3ed0639bd52658a077d70dc4f1c729b406a23a0181098a7690788c",
+  "tolerances_sd": [
+    0.05,
+    0.1
+  ],
+  "examples_sha256": "7cd83484ccd814ba396ad552a41f741c183a6ce9f9341c4c7eaad74b978efa26",
+  "torch": "2.5.1",
+  "positions": {
+    "windows": 44246,
+    "median_ms": [
+      9.92727279663086,
+      19.92511749267578,
+      29.9074649810791,
+      39.88981246948242,
+      49.88229274749756,
+      59.87668037414551,
+      69.86331939697266,
+      79.85949516296387,
+      89.84625339508057,
+      99.8389720916748,
+      109.8325252532959,
+      119.83108520507812,
+      129.82380390167236,
+      139.82033729553223,
+      149.8112678527832,
+      159.81411933898926,
+      169.8019504547119,
+      179.7935962677002,
+      189.7904872894287,
+      199.77831840515137,
+      209.76638793945312,
+      219.7706699371338,
+      229.76088523864746,
+      239.75670337677002,
+      249.7580051422119,
+      259.7513198852539,
+      269.73533630371094,
+      279.73926067352295,
+      289.73257541656494,
+      299.7267246246338,
+      309.7273111343384,
+      319.72694396972656,
+      329.7159671783447,
+      339.7209644317627,
+      349.7124910354614,
+      359.7050905227661,
+      369.7021007537842,
+      379.6820640563965,
+      389.68515396118164,
+      399.6856212615967,
+      409.68167781829834,
+      419.67761516571045,
+      429.68952655792236,
+      439.6815299987793,
+      449.67401027679443,
+      459.6879482269287,
+      469.6958065032959,
+      479.7114133834839,
+      489.7056818008423,
+      499.7138977050781
+    ],
+    "sse": [
+      3344.4654341449504,
+      4289.18889169914,
+      4851.606324927079,
+      6233.028714132695,
+      9191.509102531898,
+      12033.749375597135,
+      14258.644080098817,
+      16647.776974862416,
+      20510.58389509656,
+      24321.054021636966,
+      27964.454813453514,
+      31088.610596346243,
+      34592.710255640544,
+      39168.01019020553,
+      43300.217357240195,
+      47385.82696080229,
+      51011.13645131909,
+      55112.43620946875,
+      59674.55013818401,
+      64625.00165364766,
+      68751.58204234745,
+      73268.85637915372,
+      78441.80564591139,
+      83753.88259735427,
+      87994.09001489083,
+      92668.45058179092,
+      98414.50330151488,
+      103189.13098482456,
+      108300.24381677312,
+      113447.97238671771,
+      118729.57612451936,
+      124047.1304653794,
+      129229.62545089002,
+      134497.25324822686,
+      138889.14560243682,
+      143941.26362010202,
+      148214.0523365105,
+      153248.02208780657,
+      157832.1788259195,
+      162662.39006955715,
+      166505.8492619342,
+      170175.51633513562,
+      174717.51632617836,
+      178935.7905283784,
+      183304.57010127546,
+      187302.96227820532,
+      191221.4941399022,
+      195307.18575169172,
+      199751.4789640972,
+      204001.04497026617
+    ],
+    "hits005": [
+      3067523,
+      3059925,
+      3061259,
+      3056972,
+      3034451,
+      3025756,
+      3024520,
+      3024196,
+      3013047,
+      3004277,
+      3001301,
+      3003037,
+      2997583,
+      2988250,
+      2986379,
+      2984115,
+      2980413,
+      2975778,
+      2974049,
+      2970058,
+      2967300,
+      2964396,
+      2959406,
+      2955940,
+      2955051,
+      2951132,
+      2945167,
+      2943165,
+      2942831,
+      2937482,
+      2932884,
+      2929985,
+      2927660,
+      2923501,
+      2921608,
+      2917746,
+      2916114,
+      2913131,
+      2908218,
+      2905868,
+      2904996,
+      2901633,
+      2899130,
+      2895395,
+      2892141,
+      2890466,
+      2887672,
+      2885781,
+      2881180,
+      2879039
+    ],
+    "hits010": [
+      3136573,
+      3131878,
+      3131986,
+      3128037,
+      3115171,
+      3109938,
+      3108271,
+      3107490,
+      3100402,
+      3094391,
+      3091939,
+      3092418,
+      3089001,
+      3082591,
+      3081467,
+      3079262,
+      3076815,
+      3074572,
+      3073875,
+      3070507,
+      3068864,
+      3067515,
+      3064188,
+      3061875,
+      3061464,
+      3058782,
+      3054755,
+      3054398,
+      3054231,
+      3050300,
+      3047653,
+      3045509,
+      3044530,
+      3041503,
+      3040736,
+      3038098,
+      3037736,
+      3036062,
+      3032297,
+      3031107,
+      3031384,
+      3029072,
+      3028057,
+      3025528,
+      3023426,
+      3023411,
+      3021870,
+      3020802,
+      3017702,
+      3017079
+    ],
+    "trials": [
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp0",
+        "windows": 130,
+        "sse": 8264.596610051693,
+        "sse50": 422.9145327829938,
+        "hits005": 455281,
+        "hits010": 461435
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp1",
+        "windows": 137,
+        "sse": 16689.66232883943,
+        "sse50": 778.6709082848739,
+        "hits005": 477859,
+        "hits010": 484639
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp2",
+        "windows": 131,
+        "sse": 8509.177791245127,
+        "sse50": 408.2709939124517,
+        "hits005": 446003,
+        "hits010": 454407
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp3",
+        "windows": 125,
+        "sse": 5796.526790369501,
+        "sse50": 281.9341611982343,
+        "hits005": 428359,
+        "hits010": 435722
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp4",
+        "windows": 132,
+        "sse": 2457.413723702812,
+        "sse50": 120.36296644025478,
+        "hits005": 460240,
+        "hits010": 467085
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp5",
+        "windows": 105,
+        "sse": 3526.9977213885377,
+        "sse50": 179.7381160274345,
+        "hits005": 364598,
+        "hits010": 368500
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp6",
+        "windows": 130,
+        "sse": 52611.39147101379,
+        "sse50": 2500.963899497007,
+        "hits005": 443972,
+        "hits010": 451538
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp7",
+        "windows": 130,
+        "sse": 77972.06739181654,
+        "sse50": 3697.994033073457,
+        "hits005": 449223,
+        "hits010": 457994
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp8",
+        "windows": 130,
+        "sse": 751.3420945554905,
+        "sse50": 33.92457680504793,
+        "hits005": 458834,
+        "hits010": 463124
+      },
+      {
+        "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp9",
+        "windows": 135,
+        "sse": 43487.15529777538,
+        "sse50": 1972.5919938142893,
+        "hits005": 452361,
+        "hits010": 462853
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp0",
+        "windows": 126,
+        "sse": 614549.9066121377,
+        "sse50": 22307.083969019128,
+        "hits005": 325786,
+        "hits010": 371509
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp1",
+        "windows": 137,
+        "sse": 42774.18684586547,
+        "sse50": 1935.7917781018468,
+        "hits005": 446131,
+        "hits010": 456009
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp2",
+        "windows": 132,
+        "sse": 46374.647391756225,
+        "sse50": 1625.8148688342117,
+        "hits005": 428723,
+        "hits010": 438055
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp3",
+        "windows": 131,
+        "sse": 22046.85799971157,
+        "sse50": 786.2359171283064,
+        "hits005": 428030,
+        "hits010": 440220
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp4",
+        "windows": 130,
+        "sse": 50245.85957209994,
+        "sse50": 1591.0794284959388,
+        "hits005": 417273,
+        "hits010": 429462
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp5",
+        "windows": 138,
+        "sse": 70798.25978369018,
+        "sse50": 2526.5028298200614,
+        "hits005": 441601,
+        "hits010": 454999
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp6",
+        "windows": 131,
+        "sse": 47630.87672950688,
+        "sse50": 2001.5163332396805,
+        "hits005": 428040,
+        "hits010": 437109
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp7",
+        "windows": 132,
+        "sse": 98134.7002630392,
+        "sse50": 3062.0031845262997,
+        "hits005": 418774,
+        "hits010": 433243
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp8",
+        "windows": 128,
+        "sse": 47214.37904481884,
+        "sse50": 1684.3900136103293,
+        "hits005": 414293,
+        "hits010": 424362
+      },
+      {
+        "trial": "/cokeCan/Pose_90_15_90/Slip_counterclock/Exp9",
+        "windows": 126,
+        "sse": 28732.807552094273,
+        "sse50": 1225.5734247455416,
+        "hits005": 405944,
+        "hits010": 419951
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp0",
+        "windows": 116,
+        "sse": 478.683768877591,
+        "sse50": 18.511335116291193,
+        "hits005": 407254,
+        "hits010": 411556
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp1",
+        "windows": 137,
+        "sse": 633.4213619765246,
+        "sse50": 18.457470796329872,
+        "hits005": 477738,
+        "hits010": 484289
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp2",
+        "windows": 132,
+        "sse": 618.9811572336481,
+        "sse50": 19.3874558328782,
+        "hits005": 460075,
+        "hits010": 466770
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp3",
+        "windows": 136,
+        "sse": 921.2081165004009,
+        "sse50": 24.72672881097004,
+        "hits005": 471538,
+        "hits010": 479491
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp4",
+        "windows": 136,
+        "sse": 1280.917732180141,
+        "sse50": 45.612087493962335,
+        "hits005": 473178,
+        "hits010": 481757
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp5",
+        "windows": 135,
+        "sse": 1729.8680242656844,
+        "sse50": 57.174652195321926,
+        "hits005": 467013,
+        "hits010": 475043
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp6",
+        "windows": 135,
+        "sse": 1011.6066653923862,
+        "sse50": 37.406438294911986,
+        "hits005": 470774,
+        "hits010": 478268
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp7",
+        "windows": 108,
+        "sse": 596.7482599416389,
+        "sse50": 18.299401314066102,
+        "hits005": 379469,
+        "hits010": 383397
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp8",
+        "windows": 137,
+        "sse": 1780.711283930373,
+        "sse50": 54.32838024979591,
+        "hits005": 475201,
+        "hits010": 482519
+      },
+      {
+        "trial": "/pringlesCan/Pose_225_45_90/Slip_counterclock/Exp9",
+        "windows": 137,
+        "sse": 1364.1126129298168,
+        "sse50": 43.559840578876134,
+        "hits005": 474580,
+        "hits010": 482249
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp0",
+        "windows": 132,
+        "sse": 112043.33454283749,
+        "sse50": 6541.818200309093,
+        "hits005": 384672,
+        "hits010": 424603
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp1",
+        "windows": 135,
+        "sse": 70928.19225578096,
+        "sse50": 3335.099182746483,
+        "hits005": 391284,
+        "hits010": 432061
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp2",
+        "windows": 107,
+        "sse": 48469.01948959597,
+        "sse50": 2201.7740654923327,
+        "hits005": 307049,
+        "hits010": 344936
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp3",
+        "windows": 133,
+        "sse": 18107.21278994881,
+        "sse50": 852.5100927884383,
+        "hits005": 385975,
+        "hits010": 428975
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp4",
+        "windows": 133,
+        "sse": 55336.43295277886,
+        "sse50": 2924.746434163673,
+        "hits005": 385437,
+        "hits010": 426679
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp5",
+        "windows": 137,
+        "sse": 138713.30914831033,
+        "sse50": 7916.814227794855,
+        "hits005": 418323,
+        "hits010": 448624
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp6",
+        "windows": 131,
+        "sse": 34880.278445937925,
+        "sse50": 2162.1591320602015,
+        "hits005": 377698,
+        "hits010": 420835
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp7",
+        "windows": 140,
+        "sse": 172285.34679067106,
+        "sse50": 9420.420532873555,
+        "hits005": 409328,
+        "hits010": 450322
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp8",
+        "windows": 136,
+        "sse": 51808.2296007747,
+        "sse50": 2457.8244688136892,
+        "hits005": 396450,
+        "hits010": 437328
+      },
+      {
+        "trial": "/pringlesCan/Pose_240_45_90/Slip_counterclock/Exp9",
+        "windows": 136,
+        "sse": 132980.29800862342,
+        "sse50": 7503.952617675248,
+        "hits005": 412772,
+        "hits010": 442614
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp0",
+        "windows": 136,
+        "sse": 53977.12644844421,
+        "sse50": 2466.5283895944062,
+        "hits005": 434472,
+        "hits010": 453763
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp1",
+        "windows": 131,
+        "sse": 47599.31731111548,
+        "sse50": 2175.1045592549713,
+        "hits005": 415740,
+        "hits010": 436797
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp2",
+        "windows": 131,
+        "sse": 58986.59843802047,
+        "sse50": 2637.5717429898345,
+        "hits005": 411278,
+        "hits010": 433422
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp3",
+        "windows": 136,
+        "sse": 66798.89621084818,
+        "sse50": 2901.5630980545,
+        "hits005": 424260,
+        "hits010": 446726
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp4",
+        "windows": 133,
+        "sse": 88642.2206538604,
+        "sse50": 3815.966582563924,
+        "hits005": 412801,
+        "hits010": 435573
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp5",
+        "windows": 128,
+        "sse": 53417.79629701677,
+        "sse50": 2442.4856021635824,
+        "hits005": 400776,
+        "hits010": 421333
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp6",
+        "windows": 131,
+        "sse": 37400.262820359116,
+        "sse50": 1558.2949054866651,
+        "hits005": 419462,
+        "hits010": 436528
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp7",
+        "windows": 137,
+        "sse": 101896.33015721488,
+        "sse50": 4402.399778952953,
+        "hits005": 425933,
+        "hits010": 449071
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp8",
+        "windows": 134,
+        "sse": 107064.72019404666,
+        "sse50": 4708.544736319827,
+        "hits005": 416973,
+        "hits010": 438763
+      },
+      {
+        "trial": "/woodBarPaper/Pose_0_30_90/Slip_clock/Exp9",
+        "windows": 131,
+        "sse": 116863.42430172673,
+        "sse50": 5157.039095957459,
+        "hits005": 405544,
+        "hits010": 427924
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 1192.6663696122105,
+        "sse50": 42.875102683493466,
+        "hits005": 435052,
+        "hits010": 455013
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp1",
+        "windows": 127,
+        "sse": 1004.1104399832694,
+        "sse50": 32.57525160976347,
+        "hits005": 422806,
+        "hits010": 442307
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp2",
+        "windows": 137,
+        "sse": 1042.6678766091884,
+        "sse50": 31.839385174238878,
+        "hits005": 455495,
+        "hits010": 477091
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp3",
+        "windows": 130,
+        "sse": 694.8874391168856,
+        "sse50": 22.87241131123578,
+        "hits005": 441576,
+        "hits010": 457749
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp4",
+        "windows": 132,
+        "sse": 632.6003644831895,
+        "sse50": 22.063962158614736,
+        "hits005": 450983,
+        "hits010": 465910
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp5",
+        "windows": 135,
+        "sse": 633.9582923308083,
+        "sse50": 20.595059391299852,
+        "hits005": 460044,
+        "hits010": 476132
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp6",
+        "windows": 137,
+        "sse": 959.6344659365569,
+        "sse50": 28.466556465751637,
+        "hits005": 456779,
+        "hits010": 477978
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp7",
+        "windows": 118,
+        "sse": 934.4441304042851,
+        "sse50": 26.927352433428524,
+        "hits005": 394244,
+        "hits010": 411255
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp8",
+        "windows": 133,
+        "sse": 1059.6316382416162,
+        "sse50": 34.34643732927468,
+        "hits005": 442375,
+        "hits010": 462727
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_125/NoSlip/Exp9",
+        "windows": 132,
+        "sse": 1119.9841110868535,
+        "sse50": 34.874682355977214,
+        "hits005": 438015,
+        "hits010": 458864
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp0",
+        "windows": 129,
+        "sse": 1030.3096504197524,
+        "sse50": 22.40894658716183,
+        "hits005": 427480,
+        "hits010": 448662
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp1",
+        "windows": 135,
+        "sse": 1143.0155101296,
+        "sse50": 25.51406919850576,
+        "hits005": 445795,
+        "hits010": 468047
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp2",
+        "windows": 124,
+        "sse": 2250.9502811769944,
+        "sse50": 50.23716135285957,
+        "hits005": 398957,
+        "hits010": 422215
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp3",
+        "windows": 125,
+        "sse": 867.1464081110047,
+        "sse50": 19.52580978509976,
+        "hits005": 415952,
+        "hits010": 435179
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp4",
+        "windows": 131,
+        "sse": 660.5713335036517,
+        "sse50": 14.8182636678167,
+        "hits005": 440879,
+        "hits010": 459929
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 706.6301535243019,
+        "sse50": 12.69509197921511,
+        "hits005": 446404,
+        "hits010": 463703
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp6",
+        "windows": 95,
+        "sse": 362.91189938684016,
+        "sse50": 9.385010471549242,
+        "hits005": 323653,
+        "hits010": 334942
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp7",
+        "windows": 128,
+        "sse": 479.71224652885604,
+        "sse50": 13.108169839519114,
+        "hits005": 437159,
+        "hits010": 451547
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp8",
+        "windows": 125,
+        "sse": 821.6957803036001,
+        "sse50": 18.27570326637133,
+        "hits005": 415690,
+        "hits010": 435706
+      },
+      {
+        "trial": "/woodBarPaper/Pose_100_0_55/NoSlip/Exp9",
+        "windows": 136,
+        "sse": 604.4768796014283,
+        "sse50": 14.607843989199527,
+        "hits005": 460081,
+        "hits010": 478155
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp0",
+        "windows": 126,
+        "sse": 667.5503408942978,
+        "sse50": 16.426560650827117,
+        "hits005": 424229,
+        "hits010": 440536
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp1",
+        "windows": 106,
+        "sse": 535.0174488388601,
+        "sse50": 10.91158191659856,
+        "hits005": 358896,
+        "hits010": 371656
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp2",
+        "windows": 132,
+        "sse": 574.0046011126859,
+        "sse50": 14.193512645179121,
+        "hits005": 448748,
+        "hits010": 464108
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp3",
+        "windows": 135,
+        "sse": 607.7135861844655,
+        "sse50": 13.815166853806872,
+        "hits005": 457627,
+        "hits010": 473579
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp4",
+        "windows": 137,
+        "sse": 616.7120621928234,
+        "sse50": 13.784939142702264,
+        "hits005": 464626,
+        "hits010": 480893
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp5",
+        "windows": 101,
+        "sse": 511.3512312062526,
+        "sse50": 10.109178561698206,
+        "hits005": 343547,
+        "hits010": 354112
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 614.4038282096817,
+        "sse50": 14.907565619767137,
+        "hits005": 458351,
+        "hits010": 474330
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp7",
+        "windows": 130,
+        "sse": 549.6220875104868,
+        "sse50": 12.989547077375533,
+        "hits005": 440005,
+        "hits010": 455771
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp8",
+        "windows": 137,
+        "sse": 646.7670900830252,
+        "sse50": 15.16897609534492,
+        "hits005": 463811,
+        "hits010": 480668
+      },
+      {
+        "trial": "/woodBarPaper/Pose_120_0_90/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 135.39604430623373,
+        "sse50": 3.848485855073232,
+        "hits005": 471110,
+        "hits010": 476056
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp0",
+        "windows": 134,
+        "sse": 5432.0666946084475,
+        "sse50": 358.4839411601594,
+        "hits005": 434476,
+        "hits010": 448240
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp1",
+        "windows": 134,
+        "sse": 12595.777118503878,
+        "sse50": 692.608085778036,
+        "hits005": 431057,
+        "hits010": 444585
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp2",
+        "windows": 135,
+        "sse": 4243.218824748767,
+        "sse50": 262.10605143721756,
+        "hits005": 440508,
+        "hits010": 453499
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp3",
+        "windows": 133,
+        "sse": 4558.4812548593245,
+        "sse50": 279.61573887501106,
+        "hits005": 431295,
+        "hits010": 445109
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp4",
+        "windows": 132,
+        "sse": 5012.163126502893,
+        "sse50": 330.19715837627734,
+        "hits005": 429533,
+        "hits010": 442204
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp5",
+        "windows": 136,
+        "sse": 5696.9778028067185,
+        "sse50": 344.4725415445203,
+        "hits005": 443356,
+        "hits010": 457509
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp6",
+        "windows": 136,
+        "sse": 5337.715501069804,
+        "sse50": 333.26849387498373,
+        "hits005": 441462,
+        "hits010": 456125
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp7",
+        "windows": 120,
+        "sse": 5484.882575950883,
+        "sse50": 348.39318383887047,
+        "hits005": 388478,
+        "hits010": 400995
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp8",
+        "windows": 110,
+        "sse": 4998.248528977723,
+        "sse50": 321.2538163627059,
+        "hits005": 355828,
+        "hits010": 366976
+      },
+      {
+        "trial": "/woodBarPaper/Pose_145_20_90/Slip_counterclock/Exp9",
+        "windows": 139,
+        "sse": 5470.141175243032,
+        "sse50": 338.00952300912155,
+        "hits005": 453211,
+        "hits010": 466144
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp0",
+        "windows": 131,
+        "sse": 11574.495466924438,
+        "sse50": 461.240983143945,
+        "hits005": 423136,
+        "hits010": 437451
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp1",
+        "windows": 137,
+        "sse": 10412.580071277349,
+        "sse50": 401.58574460941827,
+        "hits005": 454176,
+        "hits010": 466521
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp2",
+        "windows": 114,
+        "sse": 8021.922645267349,
+        "sse50": 350.70955740228914,
+        "hits005": 357158,
+        "hits010": 369521
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp3",
+        "windows": 120,
+        "sse": 6172.143126569606,
+        "sse50": 248.64442515205593,
+        "hits005": 389950,
+        "hits010": 401784
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp4",
+        "windows": 135,
+        "sse": 12949.66286341595,
+        "sse50": 499.7188129162852,
+        "hits005": 436485,
+        "hits010": 449562
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp5",
+        "windows": 134,
+        "sse": 12782.426396893468,
+        "sse50": 543.0202122671142,
+        "hits005": 438638,
+        "hits010": 453273
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp6",
+        "windows": 134,
+        "sse": 11643.56562383068,
+        "sse50": 459.72283403012,
+        "hits005": 443771,
+        "hits010": 456434
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp7",
+        "windows": 139,
+        "sse": 34712.3230692538,
+        "sse50": 1462.5304803811805,
+        "hits005": 442481,
+        "hits010": 457048
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp8",
+        "windows": 136,
+        "sse": 11682.017990646043,
+        "sse50": 493.67135072389476,
+        "hits005": 425742,
+        "hits010": 440812
+      },
+      {
+        "trial": "/woodBarPaper/Pose_150_30_90/Slip_counterclock/Exp9",
+        "windows": 139,
+        "sse": 7320.208985154139,
+        "sse50": 345.97749660226697,
+        "hits005": 443996,
+        "hits010": 457064
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 544.0543245086219,
+        "sse50": 13.23613792340545,
+        "hits005": 448880,
+        "hits010": 464482
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp1",
+        "windows": 131,
+        "sse": 469.0960304351685,
+        "sse50": 11.886812215873107,
+        "hits005": 447154,
+        "hits010": 462154
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp2",
+        "windows": 136,
+        "sse": 627.1894990888308,
+        "sse50": 14.538976985513893,
+        "hits005": 462505,
+        "hits010": 478463
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp3",
+        "windows": 127,
+        "sse": 580.701484128154,
+        "sse50": 14.640507563346082,
+        "hits005": 431751,
+        "hits010": 447084
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp4",
+        "windows": 130,
+        "sse": 761.000938913252,
+        "sse50": 17.085371831954674,
+        "hits005": 435942,
+        "hits010": 453654
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp5",
+        "windows": 134,
+        "sse": 503.7069519195665,
+        "sse50": 13.978007604607747,
+        "hits005": 462741,
+        "hits010": 473983
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 772.0275640671176,
+        "sse50": 19.81633270887916,
+        "hits005": 455544,
+        "hits010": 473020
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp7",
+        "windows": 131,
+        "sse": 526.0734226496411,
+        "sse50": 12.818258316890361,
+        "hits005": 445487,
+        "hits010": 461205
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp8",
+        "windows": 133,
+        "sse": 566.3511156802575,
+        "sse50": 14.230188869745312,
+        "hits005": 452801,
+        "hits010": 467865
+      },
+      {
+        "trial": "/woodBarPaper/Pose_30_0_90/NoSlip/Exp9",
+        "windows": 138,
+        "sse": 681.741152340397,
+        "sse50": 17.03863192543128,
+        "hits005": 468574,
+        "hits010": 484960
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp0",
+        "windows": 133,
+        "sse": 392.4594146525729,
+        "sse50": 10.987247970976512,
+        "hits005": 449815,
+        "hits010": 469859
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp1",
+        "windows": 131,
+        "sse": 394.9667610446241,
+        "sse50": 11.169852657991798,
+        "hits005": 444019,
+        "hits010": 462261
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp2",
+        "windows": 124,
+        "sse": 409.6133193446569,
+        "sse50": 12.423030954133306,
+        "hits005": 421922,
+        "hits010": 437457
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp3",
+        "windows": 96,
+        "sse": 242.98126877534202,
+        "sse50": 7.413051594043378,
+        "hits005": 327974,
+        "hits010": 340248
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp4",
+        "windows": 136,
+        "sse": 486.338892261108,
+        "sse50": 15.268066678314604,
+        "hits005": 455084,
+        "hits010": 478330
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 437.41997166707097,
+        "sse50": 15.154005722602225,
+        "hits005": 444872,
+        "hits010": 465911
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp6",
+        "windows": 130,
+        "sse": 439.3734022540894,
+        "sse50": 13.007637816787204,
+        "hits005": 438329,
+        "hits010": 457882
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp7",
+        "windows": 134,
+        "sse": 452.34254407703236,
+        "sse50": 13.320661340521713,
+        "hits005": 454164,
+        "hits010": 472196
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp8",
+        "windows": 141,
+        "sse": 772.4027835565562,
+        "sse50": 24.949034555408996,
+        "hits005": 466664,
+        "hits010": 491703
+      },
+      {
+        "trial": "/woodBarPaper/Pose_50_5_90/NoSlip/Exp9",
+        "windows": 138,
+        "sse": 592.5982292782146,
+        "sse50": 18.040173114032196,
+        "hits005": 461346,
+        "hits010": 483386
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp0",
+        "windows": 137,
+        "sse": 434.7083731802402,
+        "sse50": 18.98021691601126,
+        "hits005": 471439,
+        "hits010": 484681
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp1",
+        "windows": 129,
+        "sse": 470.4288663542134,
+        "sse50": 20.26716800746714,
+        "hits005": 443115,
+        "hits010": 454943
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp2",
+        "windows": 131,
+        "sse": 204.47297411792357,
+        "sse50": 10.255373219144175,
+        "hits005": 455280,
+        "hits010": 467138
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp3",
+        "windows": 131,
+        "sse": 444.17875075853186,
+        "sse50": 19.036801565366325,
+        "hits005": 449318,
+        "hits010": 462069
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp4",
+        "windows": 131,
+        "sse": 487.1221355943754,
+        "sse50": 22.229857403645806,
+        "hits005": 448952,
+        "hits010": 461617
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp5",
+        "windows": 133,
+        "sse": 278.50808527540306,
+        "sse50": 13.59315329123666,
+        "hits005": 461590,
+        "hits010": 472958
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp6",
+        "windows": 135,
+        "sse": 477.8254553944442,
+        "sse50": 19.709517262712897,
+        "hits005": 461235,
+        "hits010": 476631
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp7",
+        "windows": 136,
+        "sse": 396.6852037387111,
+        "sse50": 16.551053801835607,
+        "hits005": 467421,
+        "hits010": 481605
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp8",
+        "windows": 136,
+        "sse": 481.1722276132531,
+        "sse50": 20.492458652117783,
+        "hits005": 466379,
+        "hits010": 479509
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_125/Slip_clock/Exp9",
+        "windows": 136,
+        "sse": 488.09573271326235,
+        "sse50": 20.74920450328959,
+        "hits005": 465484,
+        "hits010": 478676
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp0",
+        "windows": 116,
+        "sse": 4852.197467906039,
+        "sse50": 220.44652876600435,
+        "hits005": 366991,
+        "hits010": 389447
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp1",
+        "windows": 130,
+        "sse": 7417.4986454450745,
+        "sse50": 368.4683031532031,
+        "hits005": 408520,
+        "hits010": 432620
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp2",
+        "windows": 131,
+        "sse": 6713.442803105572,
+        "sse50": 314.70224608476485,
+        "hits005": 414174,
+        "hits010": 438200
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp3",
+        "windows": 129,
+        "sse": 5973.8108140558315,
+        "sse50": 273.8875431386715,
+        "hits005": 408132,
+        "hits010": 431811
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp4",
+        "windows": 132,
+        "sse": 6773.5282715006515,
+        "sse50": 327.7973739209659,
+        "hits005": 414775,
+        "hits010": 440092
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp5",
+        "windows": 129,
+        "sse": 5889.834345715328,
+        "sse50": 276.85731920146225,
+        "hits005": 408361,
+        "hits010": 432962
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp6",
+        "windows": 129,
+        "sse": 5412.753791835042,
+        "sse50": 266.4928032968521,
+        "hits005": 412476,
+        "hits010": 435311
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp7",
+        "windows": 129,
+        "sse": 6609.605247232825,
+        "sse50": 313.4193249649815,
+        "hits005": 406701,
+        "hits010": 431362
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp8",
+        "windows": 134,
+        "sse": 6031.90989215082,
+        "sse50": 288.86201289182213,
+        "hits005": 428525,
+        "hits010": 450890
+      },
+      {
+        "trial": "/woodBarPaper/Pose_55_30_55/Slip_clock/Exp9",
+        "windows": 132,
+        "sse": 5536.018455468945,
+        "sse50": 261.630284565012,
+        "hits005": 418238,
+        "hits010": 442538
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 889.3595180792563,
+        "sse50": 22.65543847475488,
+        "hits005": 442313,
+        "hits010": 453844
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp1",
+        "windows": 121,
+        "sse": 609.4240170210201,
+        "sse50": 15.970804644027247,
+        "hits005": 414706,
+        "hits010": 422909
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp2",
+        "windows": 134,
+        "sse": 702.8392163890564,
+        "sse50": 16.962147380917237,
+        "hits005": 458977,
+        "hits010": 468510
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp3",
+        "windows": 135,
+        "sse": 914.0669357832609,
+        "sse50": 22.95846521015922,
+        "hits005": 456364,
+        "hits010": 468272
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp4",
+        "windows": 133,
+        "sse": 1071.0367906849933,
+        "sse50": 28.378598971472897,
+        "hits005": 446979,
+        "hits010": 458669
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp5",
+        "windows": 137,
+        "sse": 997.8845775117376,
+        "sse50": 24.98938461047848,
+        "hits005": 467889,
+        "hits010": 476483
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 1023.2512447646055,
+        "sse50": 24.136655498731542,
+        "hits005": 446313,
+        "hits010": 457791
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp7",
+        "windows": 134,
+        "sse": 865.1504020618916,
+        "sse50": 19.301986851093393,
+        "hits005": 453112,
+        "hits010": 464514
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 1052.164559757567,
+        "sse50": 26.723309968225514,
+        "hits005": 450970,
+        "hits010": 463156
+      },
+      {
+        "trial": "/woodBarPaper/Pose_75_30_90/NoSlip/Exp9",
+        "windows": 140,
+        "sse": 1086.273921409295,
+        "sse50": 30.44443101101129,
+        "hits005": 471530,
+        "hits010": 483998
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 843.4145203743806,
+        "sse50": 21.07421411653062,
+        "hits005": 447051,
+        "hits010": 456152
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp1",
+        "windows": 132,
+        "sse": 1084.5304287500455,
+        "sse50": 27.675389768289477,
+        "hits005": 445329,
+        "hits010": 456946
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp2",
+        "windows": 132,
+        "sse": 1089.495021936209,
+        "sse50": 27.34149772344108,
+        "hits005": 444946,
+        "hits010": 456807
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp3",
+        "windows": 115,
+        "sse": 761.9502608704983,
+        "sse50": 16.876119540155603,
+        "hits005": 393601,
+        "hits010": 400814
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp4",
+        "windows": 137,
+        "sse": 1302.6604920056122,
+        "sse50": 35.105311474758906,
+        "hits005": 460751,
+        "hits010": 472474
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 1070.6669867616497,
+        "sse50": 26.581784235317983,
+        "hits005": 444861,
+        "hits010": 456350
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp6",
+        "windows": 139,
+        "sse": 1095.4584645577377,
+        "sse50": 28.854606311253967,
+        "hits005": 468625,
+        "hits010": 480680
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp7",
+        "windows": 129,
+        "sse": 901.9726716625355,
+        "sse50": 21.934182516939146,
+        "hits005": 436621,
+        "hits010": 447329
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp8",
+        "windows": 135,
+        "sse": 965.1544383468404,
+        "sse50": 26.27660984340342,
+        "hits005": 455263,
+        "hits010": 467322
+      },
+      {
+        "trial": "/woodBarPaper/Pose_90_30_90/NoSlip/Exp9",
+        "windows": 140,
+        "sse": 1240.0061184796557,
+        "sse50": 33.47686527703097,
+        "hits005": 471668,
+        "hits010": 484664
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp0",
+        "windows": 133,
+        "sse": 10731.522009980663,
+        "sse50": 426.2756903467669,
+        "hits005": 430426,
+        "hits010": 444219
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp1",
+        "windows": 137,
+        "sse": 12805.554473958358,
+        "sse50": 468.9748739446312,
+        "hits005": 453667,
+        "hits010": 464529
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp10",
+        "windows": 96,
+        "sse": 2416.5320898751775,
+        "sse50": 111.610552318621,
+        "hits005": 318966,
+        "hits010": 328782
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp11",
+        "windows": 136,
+        "sse": 16510.234710750105,
+        "sse50": 682.1016552069111,
+        "hits005": 449310,
+        "hits010": 459373
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp12",
+        "windows": 135,
+        "sse": 10722.872125532776,
+        "sse50": 434.3069605922311,
+        "hits005": 445199,
+        "hits010": 456861
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp13",
+        "windows": 133,
+        "sse": 11123.374980019045,
+        "sse50": 465.00290469719755,
+        "hits005": 440090,
+        "hits010": 450873
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp14",
+        "windows": 136,
+        "sse": 13321.633733812068,
+        "sse50": 552.7522443303401,
+        "hits005": 448453,
+        "hits010": 459126
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp2",
+        "windows": 130,
+        "sse": 8187.354372163674,
+        "sse50": 330.2655154019435,
+        "hits005": 436761,
+        "hits010": 445523
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp3",
+        "windows": 100,
+        "sse": 2812.81819186457,
+        "sse50": 132.82717967682163,
+        "hits005": 335496,
+        "hits010": 342517
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp4",
+        "windows": 128,
+        "sse": 9138.297882828863,
+        "sse50": 358.28138369251184,
+        "hits005": 420987,
+        "hits010": 434026
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp5",
+        "windows": 135,
+        "sse": 9419.790015668263,
+        "sse50": 386.19842916767425,
+        "hits005": 456384,
+        "hits010": 464800
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp6",
+        "windows": 128,
+        "sse": 8474.524851640197,
+        "sse50": 343.0163214005887,
+        "hits005": 417640,
+        "hits010": 431005
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp7",
+        "windows": 138,
+        "sse": 13562.836287442475,
+        "sse50": 574.8973539474114,
+        "hits005": 457488,
+        "hits010": 467780
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp8",
+        "windows": 136,
+        "sse": 10907.694158319298,
+        "sse50": 419.5968212505994,
+        "hits005": 457601,
+        "hits010": 466850
+      },
+      {
+        "trial": "/woodBar/Pose_0_30_90/Slip_clock/Exp9",
+        "windows": 134,
+        "sse": 11589.92846041117,
+        "sse50": 492.7822386635709,
+        "hits005": 439347,
+        "hits010": 452698
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp0",
+        "windows": 133,
+        "sse": 556.0296491759138,
+        "sse50": 23.447721215396985,
+        "hits005": 460246,
+        "hits010": 471354
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp1",
+        "windows": 127,
+        "sse": 759.5176748576292,
+        "sse50": 27.717716063512427,
+        "hits005": 430936,
+        "hits010": 446703
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp10",
+        "windows": 135,
+        "sse": 630.5054927301286,
+        "sse50": 25.112141054096277,
+        "hits005": 460274,
+        "hits010": 476211
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp11",
+        "windows": 132,
+        "sse": 1097.1429800654414,
+        "sse50": 38.09096108222831,
+        "hits005": 437188,
+        "hits010": 458237
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp12",
+        "windows": 136,
+        "sse": 1286.601317173461,
+        "sse50": 44.74502103051462,
+        "hits005": 449147,
+        "hits010": 470999
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp13",
+        "windows": 137,
+        "sse": 1461.1691704620098,
+        "sse50": 56.35132635867571,
+        "hits005": 450632,
+        "hits010": 473573
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp14",
+        "windows": 132,
+        "sse": 1437.9974765692377,
+        "sse50": 49.248510196046084,
+        "hits005": 433486,
+        "hits010": 455955
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp2",
+        "windows": 129,
+        "sse": 574.1454494905638,
+        "sse50": 22.31910453153896,
+        "hits005": 440863,
+        "hits010": 455651
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp3",
+        "windows": 130,
+        "sse": 997.6246229759385,
+        "sse50": 34.09624949742861,
+        "hits005": 431081,
+        "hits010": 452250
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp4",
+        "windows": 133,
+        "sse": 1039.7898026339108,
+        "sse50": 36.032465473394176,
+        "hits005": 441326,
+        "hits010": 462515
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp5",
+        "windows": 133,
+        "sse": 1006.6724299808525,
+        "sse50": 35.2734587423368,
+        "hits005": 442375,
+        "hits010": 463368
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 704.2606489744494,
+        "sse50": 26.97110780585501,
+        "hits005": 459421,
+        "hits010": 475610
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp7",
+        "windows": 132,
+        "sse": 1055.104791043094,
+        "sse50": 38.11826293650005,
+        "hits005": 439367,
+        "hits010": 459283
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 1068.4369314098,
+        "sse50": 38.77998660367864,
+        "hits005": 445142,
+        "hits010": 465710
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 1419.4286843956781,
+        "sse50": 51.69114398687809,
+        "hits005": 438910,
+        "hits010": 460301
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp0",
+        "windows": 134,
+        "sse": 689.1154721329077,
+        "sse50": 14.443144408665827,
+        "hits005": 448690,
+        "hits010": 469039
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp1",
+        "windows": 136,
+        "sse": 526.5146636534878,
+        "sse50": 10.422299187171031,
+        "hits005": 463337,
+        "hits010": 478850
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp10",
+        "windows": 134,
+        "sse": 285.2144176920896,
+        "sse50": 6.324883778464278,
+        "hits005": 469692,
+        "hits010": 477779
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp11",
+        "windows": 132,
+        "sse": 498.9148932722389,
+        "sse50": 11.158438958535145,
+        "hits005": 451814,
+        "hits010": 464902
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp12",
+        "windows": 138,
+        "sse": 626.3605940981712,
+        "sse50": 12.158384094438397,
+        "hits005": 466614,
+        "hits010": 484978
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp13",
+        "windows": 133,
+        "sse": 668.3077189457115,
+        "sse50": 13.172378868507872,
+        "hits005": 450923,
+        "hits010": 467484
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp14",
+        "windows": 133,
+        "sse": 389.49282824520776,
+        "sse50": 8.000775166167609,
+        "hits005": 457538,
+        "hits010": 472488
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp2",
+        "windows": 128,
+        "sse": 596.2903221765083,
+        "sse50": 12.870069733577145,
+        "hits005": 431938,
+        "hits010": 449244
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp3",
+        "windows": 136,
+        "sse": 676.4237936500051,
+        "sse50": 13.268274983707679,
+        "hits005": 459375,
+        "hits010": 477790
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp4",
+        "windows": 134,
+        "sse": 639.7589928811793,
+        "sse50": 12.941839534269544,
+        "hits005": 453485,
+        "hits010": 470144
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp5",
+        "windows": 130,
+        "sse": 524.9380691879827,
+        "sse50": 10.036740455481366,
+        "hits005": 441009,
+        "hits010": 457314
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 461.6136232050278,
+        "sse50": 9.555232277799302,
+        "hits005": 464613,
+        "hits010": 478819
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp7",
+        "windows": 137,
+        "sse": 605.5208409370645,
+        "sse50": 12.21636515764292,
+        "hits005": 462460,
+        "hits010": 481358
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp8",
+        "windows": 133,
+        "sse": 543.970478173117,
+        "sse50": 11.574296069727097,
+        "hits005": 454633,
+        "hits010": 468171
+      },
+      {
+        "trial": "/woodBar/Pose_100_0_55/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 566.7538627964246,
+        "sse50": 11.451894619560527,
+        "hits005": 450701,
+        "hits010": 467237
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 836.1519115678865,
+        "sse50": 22.970064524913532,
+        "hits005": 443111,
+        "hits010": 461045
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp1",
+        "windows": 107,
+        "sse": 756.6316671025496,
+        "sse50": 18.668897313753583,
+        "hits005": 359019,
+        "hits010": 372912
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp10",
+        "windows": 137,
+        "sse": 1146.2185838499367,
+        "sse50": 32.65495937547031,
+        "hits005": 456235,
+        "hits010": 476066
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp11",
+        "windows": 139,
+        "sse": 480.4947641583825,
+        "sse50": 14.890518593884,
+        "hits005": 478623,
+        "hits010": 491936
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp12",
+        "windows": 135,
+        "sse": 916.6337058106535,
+        "sse50": 23.838987112269052,
+        "hits005": 451518,
+        "hits010": 470643
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp13",
+        "windows": 115,
+        "sse": 312.2373197327186,
+        "sse50": 9.082708445323473,
+        "hits005": 397216,
+        "hits010": 407273
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp14",
+        "windows": 129,
+        "sse": 981.801517552964,
+        "sse50": 26.226949645845238,
+        "hits005": 431331,
+        "hits010": 449145
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp2",
+        "windows": 132,
+        "sse": 907.1969819457424,
+        "sse50": 24.22318331522336,
+        "hits005": 441780,
+        "hits010": 459618
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp3",
+        "windows": 137,
+        "sse": 937.7447608239071,
+        "sse50": 26.888797064757856,
+        "hits005": 457505,
+        "hits010": 477168
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp4",
+        "windows": 134,
+        "sse": 559.6610534047588,
+        "sse50": 16.985263510851585,
+        "hits005": 457985,
+        "hits010": 471872
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp5",
+        "windows": 111,
+        "sse": 717.790111376273,
+        "sse50": 17.336044620139326,
+        "hits005": 373385,
+        "hits010": 387623
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp6",
+        "windows": 131,
+        "sse": 740.8100730823835,
+        "sse50": 21.50051443296802,
+        "hits005": 446419,
+        "hits010": 459573
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp7",
+        "windows": 133,
+        "sse": 1086.8226713656386,
+        "sse50": 28.856261001763347,
+        "hits005": 442957,
+        "hits010": 461914
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp8",
+        "windows": 131,
+        "sse": 1052.1716548451209,
+        "sse50": 27.494400323622806,
+        "hits005": 436736,
+        "hits010": 455080
+      },
+      {
+        "trial": "/woodBar/Pose_120_0_90/NoSlip/Exp9",
+        "windows": 107,
+        "sse": 737.766060002718,
+        "sse50": 18.356019220570488,
+        "hits005": 358098,
+        "hits010": 372826
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp0",
+        "windows": 107,
+        "sse": 392.8860043587931,
+        "sse50": 13.726244249128248,
+        "hits005": 365595,
+        "hits010": 377740
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp1",
+        "windows": 138,
+        "sse": 10522.437546927553,
+        "sse50": 374.8537769021644,
+        "hits005": 460242,
+        "hits010": 478505
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp10",
+        "windows": 114,
+        "sse": 482.17190641565287,
+        "sse50": 17.794740576013595,
+        "hits005": 396298,
+        "hits010": 403945
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp11",
+        "windows": 130,
+        "sse": 1839.7632391978245,
+        "sse50": 72.53386465030634,
+        "hits005": 442322,
+        "hits010": 457505
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp12",
+        "windows": 132,
+        "sse": 7546.6423493308475,
+        "sse50": 275.0684141905688,
+        "hits005": 435940,
+        "hits010": 455200
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp13",
+        "windows": 133,
+        "sse": 11087.75556771058,
+        "sse50": 392.8324497187284,
+        "hits005": 441342,
+        "hits010": 459956
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp14",
+        "windows": 134,
+        "sse": 11304.143612240168,
+        "sse50": 397.0293224945415,
+        "hits005": 455818,
+        "hits010": 467711
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp2",
+        "windows": 131,
+        "sse": 1699.6389175935199,
+        "sse50": 64.58912679534193,
+        "hits005": 444367,
+        "hits010": 459961
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp3",
+        "windows": 136,
+        "sse": 7766.837346947653,
+        "sse50": 290.389475254553,
+        "hits005": 454141,
+        "hits010": 473146
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp4",
+        "windows": 130,
+        "sse": 2419.716453785872,
+        "sse50": 91.29422511837512,
+        "hits005": 438030,
+        "hits010": 454961
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp5",
+        "windows": 132,
+        "sse": 2418.905126424997,
+        "sse50": 90.56598127898096,
+        "hits005": 451893,
+        "hits010": 463852
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp6",
+        "windows": 134,
+        "sse": 10995.30241037843,
+        "sse50": 354.0250857073716,
+        "hits005": 443151,
+        "hits010": 462537
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp7",
+        "windows": 132,
+        "sse": 2176.571476408823,
+        "sse50": 81.03368435859328,
+        "hits005": 446052,
+        "hits010": 462930
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp8",
+        "windows": 134,
+        "sse": 4502.249879099971,
+        "sse50": 162.8179896734123,
+        "hits005": 457178,
+        "hits010": 469916
+      },
+      {
+        "trial": "/woodBar/Pose_145_20_90/Slip_counterclock/Exp9",
+        "windows": 126,
+        "sse": 6369.39299674558,
+        "sse50": 233.02112434240973,
+        "hits005": 422578,
+        "hits010": 439333
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp0",
+        "windows": 126,
+        "sse": 9889.03360649009,
+        "sse50": 398.8144403654188,
+        "hits005": 426447,
+        "hits010": 433664
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp1",
+        "windows": 116,
+        "sse": 48083.32124698903,
+        "sse50": 1757.7688209683652,
+        "hits005": 376370,
+        "hits010": 386948
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp10",
+        "windows": 128,
+        "sse": 69166.68156300909,
+        "sse50": 2567.8022556430533,
+        "hits005": 413982,
+        "hits010": 425414
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp11",
+        "windows": 133,
+        "sse": 77141.16179710125,
+        "sse50": 2913.0535798299916,
+        "hits005": 429982,
+        "hits010": 441540
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp12",
+        "windows": 130,
+        "sse": 109861.75905237615,
+        "sse50": 4474.294789996378,
+        "hits005": 426396,
+        "hits010": 437132
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp13",
+        "windows": 126,
+        "sse": 67034.84195291752,
+        "sse50": 2496.8041582339292,
+        "hits005": 408780,
+        "hits010": 420097
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp14",
+        "windows": 131,
+        "sse": 74966.2193175405,
+        "sse50": 2843.129841928858,
+        "hits005": 424467,
+        "hits010": 435396
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp2",
+        "windows": 137,
+        "sse": 246824.23859909823,
+        "sse50": 10698.524760292505,
+        "hits005": 438809,
+        "hits010": 449726
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp3",
+        "windows": 129,
+        "sse": 73130.5879764614,
+        "sse50": 2772.6971902148352,
+        "hits005": 416200,
+        "hits010": 426950
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp4",
+        "windows": 125,
+        "sse": 34349.464576775514,
+        "sse50": 1681.6811046738671,
+        "hits005": 414891,
+        "hits010": 423386
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp5",
+        "windows": 135,
+        "sse": 51528.84942861672,
+        "sse50": 2447.507104098235,
+        "hits005": 449613,
+        "hits010": 459724
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp6",
+        "windows": 133,
+        "sse": 63380.909486969744,
+        "sse50": 3177.9590383928366,
+        "hits005": 446520,
+        "hits010": 455217
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp7",
+        "windows": 136,
+        "sse": 79315.18445167161,
+        "sse50": 3054.339530063018,
+        "hits005": 440079,
+        "hits010": 452363
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp8",
+        "windows": 135,
+        "sse": 234197.47815844012,
+        "sse50": 9842.88967881493,
+        "hits005": 432959,
+        "hits010": 444061
+      },
+      {
+        "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp9",
+        "windows": 99,
+        "sse": 8379.058667853222,
+        "sse50": 438.3565903857518,
+        "hits005": 332336,
+        "hits010": 338769
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 612.5809052426924,
+        "sse50": 17.089318179259568,
+        "hits005": 445829,
+        "hits010": 463898
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp1",
+        "windows": 101,
+        "sse": 360.2916567694211,
+        "sse50": 8.220733557570888,
+        "hits005": 343007,
+        "hits010": 355481
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp10",
+        "windows": 129,
+        "sse": 660.9003958653692,
+        "sse50": 18.965148493536496,
+        "hits005": 436723,
+        "hits010": 452765
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp11",
+        "windows": 134,
+        "sse": 788.2755979264967,
+        "sse50": 21.634303047401907,
+        "hits005": 451724,
+        "hits010": 469359
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp12",
+        "windows": 138,
+        "sse": 813.4935271510303,
+        "sse50": 25.215162015073272,
+        "hits005": 465108,
+        "hits010": 483311
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp13",
+        "windows": 133,
+        "sse": 498.7739297298193,
+        "sse50": 16.604729350280152,
+        "hits005": 461688,
+        "hits010": 471248
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp14",
+        "windows": 121,
+        "sse": 650.8182877566752,
+        "sse50": 18.057773480761437,
+        "hits005": 408348,
+        "hits010": 424006
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp2",
+        "windows": 131,
+        "sse": 382.9038639335946,
+        "sse50": 10.153803194119341,
+        "hits005": 453471,
+        "hits010": 464323
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp3",
+        "windows": 124,
+        "sse": 507.5901091738013,
+        "sse50": 12.28044838263834,
+        "hits005": 421102,
+        "hits010": 436314
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp4",
+        "windows": 128,
+        "sse": 555.4561522194348,
+        "sse50": 13.131874238087313,
+        "hits005": 433397,
+        "hits010": 449972
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp5",
+        "windows": 119,
+        "sse": 525.5351342573409,
+        "sse50": 12.773095127938147,
+        "hits005": 402361,
+        "hits010": 418270
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp6",
+        "windows": 129,
+        "sse": 704.0657657440628,
+        "sse50": 18.702300955551443,
+        "hits005": 435560,
+        "hits010": 452239
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp7",
+        "windows": 125,
+        "sse": 721.9898250665739,
+        "sse50": 18.465466986890874,
+        "hits005": 420235,
+        "hits010": 437385
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 424.2920368423019,
+        "sse50": 11.438323141820096,
+        "hits005": 463908,
+        "hits010": 474982
+      },
+      {
+        "trial": "/woodBar/Pose_30_0_90/NoSlip/Exp9",
+        "windows": 134,
+        "sse": 747.5966313404329,
+        "sse50": 21.298744779853873,
+        "hits005": 450965,
+        "hits010": 469592
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp0",
+        "windows": 129,
+        "sse": 176.66127722397323,
+        "sse50": 4.423838710706836,
+        "hits005": 450835,
+        "hits010": 459631
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp1",
+        "windows": 124,
+        "sse": 217.7190580175788,
+        "sse50": 4.820241733754059,
+        "hits005": 431686,
+        "hits010": 440423
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp10",
+        "windows": 138,
+        "sse": 167.3872171634855,
+        "sse50": 3.4356157773513907,
+        "hits005": 486414,
+        "hits010": 492696
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp11",
+        "windows": 98,
+        "sse": 99.313171194448,
+        "sse50": 2.08576873074563,
+        "hits005": 344866,
+        "hits010": 350399
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp12",
+        "windows": 134,
+        "sse": 235.1122379221375,
+        "sse50": 4.824227078032175,
+        "hits005": 466440,
+        "hits010": 476105
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp13",
+        "windows": 137,
+        "sse": 246.4307425708377,
+        "sse50": 5.762816937005905,
+        "hits005": 476582,
+        "hits010": 486873
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp14",
+        "windows": 132,
+        "sse": 188.07090025862382,
+        "sse50": 3.980780318089901,
+        "hits005": 461814,
+        "hits010": 470414
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp2",
+        "windows": 131,
+        "sse": 216.04194620914612,
+        "sse50": 4.665546132574697,
+        "hits005": 457413,
+        "hits010": 466122
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp3",
+        "windows": 131,
+        "sse": 238.62280199485537,
+        "sse50": 5.260729005686766,
+        "hits005": 456506,
+        "hits010": 465429
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp4",
+        "windows": 130,
+        "sse": 203.71411420468073,
+        "sse50": 4.324756727982988,
+        "hits005": 454427,
+        "hits010": 462768
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp5",
+        "windows": 134,
+        "sse": 207.65958405913042,
+        "sse50": 5.334477899169288,
+        "hits005": 468382,
+        "hits010": 477035
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp6",
+        "windows": 134,
+        "sse": 223.8876387871816,
+        "sse50": 4.860778464375871,
+        "hits005": 468501,
+        "hits010": 476763
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp7",
+        "windows": 128,
+        "sse": 191.46438861653047,
+        "sse50": 3.8863934211188274,
+        "hits005": 448347,
+        "hits010": 455887
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp8",
+        "windows": 135,
+        "sse": 189.73443085454366,
+        "sse50": 4.215604232193671,
+        "hits005": 473754,
+        "hits010": 481440
+      },
+      {
+        "trial": "/woodBar/Pose_50_5_90/NoSlip/Exp9",
+        "windows": 130,
+        "sse": 184.45925470168703,
+        "sse50": 4.09637799693488,
+        "hits005": 454059,
+        "hits010": 463204
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp0",
+        "windows": 127,
+        "sse": 1440.03513590259,
+        "sse50": 70.79002943976745,
+        "hits005": 436364,
+        "hits010": 447428
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp1",
+        "windows": 131,
+        "sse": 1349.0676700897582,
+        "sse50": 62.65536196525391,
+        "hits005": 451738,
+        "hits010": 462335
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp10",
+        "windows": 133,
+        "sse": 978.4209562062479,
+        "sse50": 42.106652521596246,
+        "hits005": 458535,
+        "hits010": 469460
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp11",
+        "windows": 133,
+        "sse": 928.0055082146637,
+        "sse50": 39.783692984100234,
+        "hits005": 460470,
+        "hits010": 470528
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp12",
+        "windows": 135,
+        "sse": 1000.2759131986679,
+        "sse50": 42.40758702716463,
+        "hits005": 466415,
+        "hits010": 477117
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp13",
+        "windows": 131,
+        "sse": 555.0767167419937,
+        "sse50": 27.162316218626955,
+        "hits005": 458547,
+        "hits010": 464904
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp14",
+        "windows": 132,
+        "sse": 1241.4401780220085,
+        "sse50": 56.21724247998388,
+        "hits005": 455879,
+        "hits010": 466440
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp2",
+        "windows": 137,
+        "sse": 1486.0651994950967,
+        "sse50": 74.06153400148877,
+        "hits005": 472003,
+        "hits010": 482908
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp3",
+        "windows": 131,
+        "sse": 1221.2445121375922,
+        "sse50": 58.56131775066166,
+        "hits005": 454830,
+        "hits010": 463405
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp4",
+        "windows": 135,
+        "sse": 1299.1836433360897,
+        "sse50": 58.555545573838046,
+        "hits005": 466087,
+        "hits010": 476605
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp5",
+        "windows": 133,
+        "sse": 1144.6449375207335,
+        "sse50": 50.09424101226557,
+        "hits005": 459801,
+        "hits010": 470153
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp6",
+        "windows": 129,
+        "sse": 950.1862456536426,
+        "sse50": 40.25727948352699,
+        "hits005": 446244,
+        "hits010": 456292
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp7",
+        "windows": 136,
+        "sse": 1339.8447540005402,
+        "sse50": 59.0946228983584,
+        "hits005": 468047,
+        "hits010": 479728
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp8",
+        "windows": 124,
+        "sse": 866.2701918843613,
+        "sse50": 37.09231304455047,
+        "hits005": 432112,
+        "hits010": 439054
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_125/Slip_clock/Exp9",
+        "windows": 133,
+        "sse": 1304.6535048356807,
+        "sse50": 57.888522208715614,
+        "hits005": 458430,
+        "hits010": 469132
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp0",
+        "windows": 126,
+        "sse": 403.3624207733699,
+        "sse50": 14.790589404753108,
+        "hits005": 422646,
+        "hits010": 444719
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp1",
+        "windows": 133,
+        "sse": 487.8977079484731,
+        "sse50": 17.798936586534115,
+        "hits005": 446296,
+        "hits010": 468861
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp10",
+        "windows": 131,
+        "sse": 508.01132707146127,
+        "sse50": 18.547156872715917,
+        "hits005": 436874,
+        "hits010": 460769
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp11",
+        "windows": 132,
+        "sse": 479.2858486090187,
+        "sse50": 17.960791342989957,
+        "hits005": 439957,
+        "hits010": 464198
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp12",
+        "windows": 134,
+        "sse": 520.9172572727853,
+        "sse50": 18.92484582172269,
+        "hits005": 447208,
+        "hits010": 471297
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp13",
+        "windows": 134,
+        "sse": 478.6872917864135,
+        "sse50": 17.503316666840963,
+        "hits005": 446609,
+        "hits010": 471174
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp14",
+        "windows": 130,
+        "sse": 454.3124473711554,
+        "sse50": 16.35123836590426,
+        "hits005": 434263,
+        "hits010": 457644
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp2",
+        "windows": 128,
+        "sse": 523.0324775611105,
+        "sse50": 20.15826101552815,
+        "hits005": 427323,
+        "hits010": 450499
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp3",
+        "windows": 128,
+        "sse": 444.0395246799343,
+        "sse50": 16.268668014267526,
+        "hits005": 427852,
+        "hits010": 450759
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp4",
+        "windows": 135,
+        "sse": 526.2982725027019,
+        "sse50": 19.41644288927175,
+        "hits005": 451332,
+        "hits010": 474103
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 569.856201068879,
+        "sse50": 21.644394376442257,
+        "hits005": 438781,
+        "hits010": 462892
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp6",
+        "windows": 126,
+        "sse": 391.20795408463835,
+        "sse50": 14.347358147786787,
+        "hits005": 423288,
+        "hits010": 445127
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp7",
+        "windows": 131,
+        "sse": 422.28814810846546,
+        "sse50": 15.518524972899378,
+        "hits005": 439353,
+        "hits010": 462086
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp8",
+        "windows": 123,
+        "sse": 453.2024269216266,
+        "sse50": 16.30236166312924,
+        "hits005": 410456,
+        "hits010": 433380
+      },
+      {
+        "trial": "/woodBar/Pose_55_30_55/NoSlip/Exp9",
+        "windows": 131,
+        "sse": 442.8321390449843,
+        "sse50": 15.466587923045743,
+        "hits005": 440609,
+        "hits010": 463027
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp0",
+        "windows": 129,
+        "sse": 316.69775211805444,
+        "sse50": 8.589286360264246,
+        "hits005": 438215,
+        "hits010": 457296
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp1",
+        "windows": 134,
+        "sse": 432.4297015452642,
+        "sse50": 12.493003596200543,
+        "hits005": 451089,
+        "hits010": 472438
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp10",
+        "windows": 130,
+        "sse": 407.84259324947215,
+        "sse50": 11.065316717224777,
+        "hits005": 436539,
+        "hits010": 458283
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp11",
+        "windows": 128,
+        "sse": 385.16906259988906,
+        "sse50": 10.722525124554409,
+        "hits005": 431978,
+        "hits010": 451625
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp12",
+        "windows": 104,
+        "sse": 245.6791765298965,
+        "sse50": 6.519607764075231,
+        "hits005": 354921,
+        "hits010": 368591
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp13",
+        "windows": 132,
+        "sse": 437.520896984297,
+        "sse50": 12.788898337897583,
+        "hits005": 444409,
+        "hits010": 464946
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp14",
+        "windows": 127,
+        "sse": 465.99899861881613,
+        "sse50": 13.260349729380325,
+        "hits005": 425527,
+        "hits010": 446604
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp2",
+        "windows": 135,
+        "sse": 429.2536502391971,
+        "sse50": 12.550159249693039,
+        "hits005": 455236,
+        "hits010": 476419
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp3",
+        "windows": 130,
+        "sse": 457.73300181244866,
+        "sse50": 12.407771836760745,
+        "hits005": 434900,
+        "hits010": 457723
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp4",
+        "windows": 114,
+        "sse": 326.2854027682889,
+        "sse50": 9.244497157124535,
+        "hits005": 385522,
+        "hits010": 402799
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp5",
+        "windows": 135,
+        "sse": 422.4170889996453,
+        "sse50": 12.669477921834293,
+        "hits005": 455372,
+        "hits010": 476243
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 274.8881395906943,
+        "sse50": 8.847643877262321,
+        "hits005": 455527,
+        "hits010": 469564
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp7",
+        "windows": 133,
+        "sse": 399.0255305697388,
+        "sse50": 11.623788265269296,
+        "hits005": 449672,
+        "hits010": 469414
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp8",
+        "windows": 133,
+        "sse": 307.4231817973354,
+        "sse50": 9.83113913741332,
+        "hits005": 455890,
+        "hits010": 471350
+      },
+      {
+        "trial": "/woodBar/Pose_75_30_90/NoSlip/Exp9",
+        "windows": 132,
+        "sse": 461.7262896626982,
+        "sse50": 13.13820006737208,
+        "hits005": 443989,
+        "hits010": 464769
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp0",
+        "windows": 109,
+        "sse": 316.82407733768395,
+        "sse50": 12.959429224614832,
+        "hits005": 372838,
+        "hits010": 384982
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp1",
+        "windows": 126,
+        "sse": 417.7369103246592,
+        "sse50": 14.17925812893516,
+        "hits005": 428190,
+        "hits010": 444150
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp10",
+        "windows": 128,
+        "sse": 698.0357112751342,
+        "sse50": 25.866536910146333,
+        "hits005": 428466,
+        "hits010": 446016
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp11",
+        "windows": 127,
+        "sse": 693.1483034366091,
+        "sse50": 23.46870648782908,
+        "hits005": 423880,
+        "hits010": 443632
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp12",
+        "windows": 130,
+        "sse": 578.145154130534,
+        "sse50": 19.964386395257492,
+        "hits005": 435543,
+        "hits010": 454995
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp13",
+        "windows": 135,
+        "sse": 780.8229649143269,
+        "sse50": 26.008279596409714,
+        "hits005": 449098,
+        "hits010": 470306
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp14",
+        "windows": 129,
+        "sse": 668.0903912967792,
+        "sse50": 23.14327473632616,
+        "hits005": 431468,
+        "hits010": 450280
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp2",
+        "windows": 131,
+        "sse": 647.5330005219249,
+        "sse50": 20.708484182578527,
+        "hits005": 438925,
+        "hits010": 457860
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp3",
+        "windows": 130,
+        "sse": 649.4434397302185,
+        "sse50": 22.59669198675676,
+        "hits005": 435108,
+        "hits010": 453974
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp4",
+        "windows": 135,
+        "sse": 552.4451491290104,
+        "sse50": 18.030711139179523,
+        "hits005": 456036,
+        "hits010": 473668
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp5",
+        "windows": 128,
+        "sse": 593.8196098817147,
+        "sse50": 19.533179604637642,
+        "hits005": 428871,
+        "hits010": 447831
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp6",
+        "windows": 124,
+        "sse": 570.7735249078683,
+        "sse50": 20.403353032607882,
+        "hits005": 415170,
+        "hits010": 433742
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp7",
+        "windows": 99,
+        "sse": 421.47702388911927,
+        "sse50": 13.767171858386906,
+        "hits005": 332757,
+        "hits010": 346166
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 1593.2528569658161,
+        "sse50": 54.53030247864456,
+        "hits005": 440953,
+        "hits010": 461574
+      },
+      {
+        "trial": "/woodBar/Pose_90_30_90/NoSlip/Exp9",
+        "windows": 132,
+        "sse": 647.0959241484566,
+        "sse50": 22.75863293195158,
+        "hits005": 441269,
+        "hits010": 461407
+      }
+    ],
+    "traces": {}
+  },
+  "tape": {
+    "windows": 50827,
+    "median_ms": [
+      9.912490844726562,
+      19.921541213989258,
+      29.898643493652344,
+      39.881229400634766,
+      49.87311363220215,
+      59.86905097961426,
+      69.85735893249512,
+      79.85138893127441,
+      89.84041213989258,
+      99.82991218566895,
+      109.82060432434082,
+      119.82107162475586,
+      129.79960441589355,
+      139.79077339172363,
+      149.7936248779297,
+      159.78765487670898,
+      169.77357864379883,
+      179.77142333984375,
+      189.7590160369873,
+      199.76210594177246,
+      209.74421501159668,
+      219.73252296447754,
+      229.72345352172852,
+      239.7136688232422,
+      249.69124794006348,
+      259.6859931945801,
+      269.67430114746094,
+      279.67166900634766,
+      289.64877128601074,
+      299.6351718902588,
+      309.62514877319336,
+      319.61965560913086,
+      329.61130142211914,
+      339.61009979248047,
+      349.6055603027344,
+      359.5998287200928,
+      369.5816993713379,
+      379.5802593231201,
+      389.5740509033203,
+      399.5697498321533,
+      409.5587730407715,
+      419.54755783081055,
+      429.5365810394287,
+      439.5418167114258,
+      449.5372772216797,
+      459.54012870788574,
+      469.54822540283203,
+      479.5572757720947,
+      489.5594120025635,
+      499.56321716308594
+    ],
+    "sse": [
+      2277.028264163739,
+      2341.6208817917595,
+      2273.8908289097512,
+      2504.9035923083725,
+      3215.8138176897883,
+      3483.524910662316,
+      3688.172862336896,
+      3799.3917356496822,
+      4484.276187046139,
+      5147.396400146458,
+      5541.948762299415,
+      5767.186217652236,
+      6499.975940646717,
+      7428.897722806563,
+      7916.402117828184,
+      8750.202780186544,
+      9531.968083990902,
+      10288.993454652573,
+      11095.197261576286,
+      12194.77344697509,
+      13151.139946287381,
+      13987.591411103158,
+      15228.434051124339,
+      16360.38743926177,
+      17410.97597321506,
+      18626.038739459695,
+      20141.064599446236,
+      21320.514587487192,
+      22388.717714681872,
+      24016.088286545648,
+      25588.163035705205,
+      27195.895900644922,
+      28579.503209430117,
+      30234.197937920322,
+      31810.276502664692,
+      33657.733709309025,
+      35154.82085971456,
+      36847.993253391774,
+      39044.02737330365,
+      40918.393935503096,
+      42575.695271545934,
+      44483.309944037006,
+      46334.85170552478,
+      48783.728295136265,
+      50901.23289631624,
+      52798.72366612748,
+      54951.80267433698,
+      57333.37786064641,
+      59947.278486791736,
+      62062.91816510974
+    ],
+    "hits005": [
+      3543567,
+      3536346,
+      3539448,
+      3536469,
+      3516035,
+      3507166,
+      3505644,
+      3506117,
+      3496425,
+      3486598,
+      3482477,
+      3483320,
+      3477782,
+      3469304,
+      3467987,
+      3462846,
+      3458525,
+      3454640,
+      3452386,
+      3446436,
+      3443586,
+      3441311,
+      3435432,
+      3431734,
+      3430279,
+      3426071,
+      3419908,
+      3417702,
+      3417208,
+      3410516,
+      3405668,
+      3403053,
+      3400576,
+      3395294,
+      3392809,
+      3388361,
+      3387566,
+      3384794,
+      3377463,
+      3375337,
+      3374853,
+      3371225,
+      3369149,
+      3363946,
+      3359563,
+      3359078,
+      3356710,
+      3353734,
+      3347365,
+      3346517
+    ],
+    "hits010": [
+      3612484,
+      3609148,
+      3610754,
+      3608572,
+      3596992,
+      3592818,
+      3591867,
+      3592970,
+      3586060,
+      3579441,
+      3576865,
+      3577813,
+      3573460,
+      3567428,
+      3566821,
+      3563478,
+      3560509,
+      3558670,
+      3556972,
+      3552692,
+      3550812,
+      3550155,
+      3545760,
+      3542662,
+      3542120,
+      3539199,
+      3534492,
+      3533086,
+      3532930,
+      3528529,
+      3525018,
+      3522268,
+      3520879,
+      3517479,
+      3515830,
+      3512050,
+      3511742,
+      3509960,
+      3504667,
+      3502895,
+      3502972,
+      3500697,
+      3499312,
+      3494789,
+      3491696,
+      3492094,
+      3490349,
+      3488151,
+      3483515,
+      3483301
+    ],
+    "trials": [
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp0",
+        "windows": 129,
+        "sse": 4011.533757785309,
+        "sse50": 219.35518562207525,
+        "hits005": 440370,
+        "hits010": 451210
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp1",
+        "windows": 130,
+        "sse": 2557.2984598070284,
+        "sse50": 136.39228686046167,
+        "hits005": 445784,
+        "hits010": 455064
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp2",
+        "windows": 125,
+        "sse": 2700.7737542472123,
+        "sse50": 136.05226871801682,
+        "hits005": 413003,
+        "hits010": 429916
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp3",
+        "windows": 140,
+        "sse": 3637.827842718192,
+        "sse50": 182.1796227452503,
+        "hits005": 462332,
+        "hits010": 479038
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp4",
+        "windows": 132,
+        "sse": 2464.7851105473446,
+        "sse50": 121.51392883453178,
+        "hits005": 441183,
+        "hits010": 457041
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp5",
+        "windows": 135,
+        "sse": 1175.3152493853527,
+        "sse50": 56.77901313943178,
+        "hits005": 457604,
+        "hits010": 472065
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp6",
+        "windows": 136,
+        "sse": 2755.3780553603056,
+        "sse50": 140.51811222967092,
+        "hits005": 452549,
+        "hits010": 468969
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp7",
+        "windows": 95,
+        "sse": 1663.5432682821918,
+        "sse50": 81.4013722842556,
+        "hits005": 318706,
+        "hits010": 330434
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp8",
+        "windows": 132,
+        "sse": 3407.6642186217323,
+        "sse50": 179.60816338497398,
+        "hits005": 430538,
+        "hits010": 448875
+      },
+      {
+        "trial": "/woodBarTape/Pose_0_25_90/Slip_clock/Exp9",
+        "windows": 138,
+        "sse": 3472.5755658755384,
+        "sse50": 184.2585904023047,
+        "hits005": 450338,
+        "hits010": 469714
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp0",
+        "windows": 130,
+        "sse": 318.3158327857609,
+        "sse50": 9.116676766145389,
+        "hits005": 448727,
+        "hits010": 460888
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp1",
+        "windows": 118,
+        "sse": 196.60013447596776,
+        "sse50": 5.46592145229695,
+        "hits005": 411904,
+        "hits010": 419850
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp2",
+        "windows": 134,
+        "sse": 279.82698290295355,
+        "sse50": 8.067081978327892,
+        "hits005": 460446,
+        "hits010": 475666
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp3",
+        "windows": 137,
+        "sse": 354.7398116088183,
+        "sse50": 10.581376833504914,
+        "hits005": 470249,
+        "hits010": 485535
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp4",
+        "windows": 131,
+        "sse": 373.25273547614074,
+        "sse50": 10.856206279429161,
+        "hits005": 448528,
+        "hits010": 463552
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 304.53654791012747,
+        "sse50": 9.261262979867197,
+        "hits005": 453457,
+        "hits010": 467924
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp6",
+        "windows": 123,
+        "sse": 285.36167949635075,
+        "sse50": 8.427089943620526,
+        "hits005": 423780,
+        "hits010": 436358
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp7",
+        "windows": 105,
+        "sse": 208.36657819418312,
+        "sse50": 5.650115213286812,
+        "hits005": 363225,
+        "hits010": 372939
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp8",
+        "windows": 138,
+        "sse": 294.3524336512568,
+        "sse50": 8.863253120716815,
+        "hits005": 475604,
+        "hits010": 489936
+      },
+      {
+        "trial": "/woodBarTape/Pose_100_20_90/NoSlip/Exp9",
+        "windows": 135,
+        "sse": 319.8083456945162,
+        "sse50": 9.975030065797108,
+        "hits005": 463221,
+        "hits010": 477866
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp0",
+        "windows": 135,
+        "sse": 1059.23808130466,
+        "sse50": 25.23932723256766,
+        "hits005": 449978,
+        "hits010": 469344
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp1",
+        "windows": 129,
+        "sse": 956.686445224354,
+        "sse50": 22.944028701945236,
+        "hits005": 429400,
+        "hits010": 447883
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp2",
+        "windows": 125,
+        "sse": 825.7422583399681,
+        "sse50": 21.013789624565447,
+        "hits005": 417537,
+        "hits010": 434568
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp3",
+        "windows": 139,
+        "sse": 895.8486041763127,
+        "sse50": 22.7104553331199,
+        "hits005": 466757,
+        "hits010": 484905
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp4",
+        "windows": 133,
+        "sse": 860.232571082482,
+        "sse50": 21.74526107753079,
+        "hits005": 444213,
+        "hits010": 462728
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp5",
+        "windows": 140,
+        "sse": 1032.1311230342567,
+        "sse50": 27.40579158058202,
+        "hits005": 466673,
+        "hits010": 486266
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp6",
+        "windows": 130,
+        "sse": 817.6540618589866,
+        "sse50": 21.02858657326145,
+        "hits005": 436487,
+        "hits010": 453786
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp7",
+        "windows": 135,
+        "sse": 864.0938411599377,
+        "sse50": 23.120233140511367,
+        "hits005": 451772,
+        "hits010": 470461
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 554.2161827841286,
+        "sse50": 13.873782576684714,
+        "hits005": 457414,
+        "hits010": 471095
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_0_90/NoSlip/Exp9",
+        "windows": 107,
+        "sse": 571.98789483467,
+        "sse50": 14.678694597026993,
+        "hits005": 359826,
+        "hits010": 373510
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp0",
+        "windows": 98,
+        "sse": 110.61266401067279,
+        "sse50": 1.9483415872322105,
+        "hits005": 344254,
+        "hits010": 349757
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp1",
+        "windows": 128,
+        "sse": 187.85152120257172,
+        "sse50": 3.9670650840125536,
+        "hits005": 447914,
+        "hits010": 455804
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp2",
+        "windows": 129,
+        "sse": 212.72027451801694,
+        "sse50": 4.610044195086518,
+        "hits005": 451377,
+        "hits010": 459134
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp3",
+        "windows": 133,
+        "sse": 208.3695369868162,
+        "sse50": 4.068429410786898,
+        "hits005": 465483,
+        "hits010": 473583
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp4",
+        "windows": 129,
+        "sse": 189.24232903683915,
+        "sse50": 4.325183770523555,
+        "hits005": 452225,
+        "hits010": 459709
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp5",
+        "windows": 115,
+        "sse": 182.07469837765984,
+        "sse50": 3.5641370491148447,
+        "hits005": 402010,
+        "hits010": 409592
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 162.6675798519226,
+        "sse50": 4.089851747954194,
+        "hits005": 463052,
+        "hits010": 471090
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp7",
+        "windows": 135,
+        "sse": 210.8686000729623,
+        "sse50": 4.140624764785552,
+        "hits005": 473376,
+        "hits010": 480939
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp8",
+        "windows": 130,
+        "sse": 207.9864650141757,
+        "sse50": 4.404444942475685,
+        "hits005": 453758,
+        "hits010": 462206
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_15_90/NoSlip/Exp9",
+        "windows": 137,
+        "sse": 193.21717883214458,
+        "sse50": 4.267482662399745,
+        "hits005": 478480,
+        "hits010": 487920
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp0",
+        "windows": 130,
+        "sse": 1021.2194541390246,
+        "sse50": 24.300286878975093,
+        "hits005": 437631,
+        "hits010": 449483
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp1",
+        "windows": 124,
+        "sse": 953.6558912943059,
+        "sse50": 21.29582954112056,
+        "hits005": 418861,
+        "hits010": 429567
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp2",
+        "windows": 132,
+        "sse": 764.118534797476,
+        "sse50": 18.983246108201133,
+        "hits005": 449035,
+        "hits010": 459678
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp3",
+        "windows": 131,
+        "sse": 881.8529620783484,
+        "sse50": 20.407444112655323,
+        "hits005": 443877,
+        "hits010": 455260
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp4",
+        "windows": 126,
+        "sse": 971.2772825652133,
+        "sse50": 22.73311889670242,
+        "hits005": 425375,
+        "hits010": 436380
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp5",
+        "windows": 131,
+        "sse": 779.9848122048691,
+        "sse50": 20.665903028478933,
+        "hits005": 444633,
+        "hits010": 455819
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp6",
+        "windows": 130,
+        "sse": 459.17906225136704,
+        "sse50": 10.9402188531649,
+        "hits005": 450389,
+        "hits010": 459645
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp7",
+        "windows": 122,
+        "sse": 899.088399947061,
+        "sse50": 21.662576477395273,
+        "hits005": 411337,
+        "hits010": 422598
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp8",
+        "windows": 135,
+        "sse": 860.4842499598027,
+        "sse50": 20.4102402228997,
+        "hits005": 458477,
+        "hits010": 469777
+      },
+      {
+        "trial": "/woodBarTape/Pose_105_30_90/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 898.821106397847,
+        "sse50": 19.825392514295032,
+        "hits005": 451197,
+        "hits010": 462291
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp0",
+        "windows": 130,
+        "sse": 103.76650870025168,
+        "sse50": 4.266797821665779,
+        "hits005": 462791,
+        "hits010": 467483
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp1",
+        "windows": 135,
+        "sse": 381.2679111070103,
+        "sse50": 15.761971589470484,
+        "hits005": 479779,
+        "hits010": 484596
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp2",
+        "windows": 131,
+        "sse": 139.44299546726347,
+        "sse50": 5.630948941225863,
+        "hits005": 465917,
+        "hits010": 470898
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp3",
+        "windows": 114,
+        "sse": 57.53817909126316,
+        "sse50": 2.023790484091638,
+        "hits005": 405625,
+        "hits010": 410027
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp4",
+        "windows": 128,
+        "sse": 231.9537710853936,
+        "sse50": 9.00909315353734,
+        "hits005": 453511,
+        "hits010": 459564
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp5",
+        "windows": 133,
+        "sse": 960.2564372511038,
+        "sse50": 37.74164408179543,
+        "hits005": 469648,
+        "hits010": 476877
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp6",
+        "windows": 132,
+        "sse": 261.2468816281113,
+        "sse50": 10.420840102239845,
+        "hits005": 467545,
+        "hits010": 473855
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp7",
+        "windows": 140,
+        "sse": 373.92260757966955,
+        "sse50": 15.313667096856413,
+        "hits005": 495636,
+        "hits010": 502867
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp8",
+        "windows": 131,
+        "sse": 88.64406869537507,
+        "sse50": 3.703246974755502,
+        "hits005": 465144,
+        "hits010": 470865
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp9",
+        "windows": 123,
+        "sse": 199.6671378595035,
+        "sse50": 7.997119069104769,
+        "hits005": 434809,
+        "hits010": 441620
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp0",
+        "windows": 136,
+        "sse": 11245.484750968784,
+        "sse50": 744.994961537532,
+        "hits005": 422726,
+        "hits010": 450437
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp1",
+        "windows": 118,
+        "sse": 2594.6105148584415,
+        "sse50": 144.14999121310217,
+        "hits005": 366393,
+        "hits010": 393279
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp2",
+        "windows": 103,
+        "sse": 2652.6964505959436,
+        "sse50": 169.8115515000045,
+        "hits005": 321810,
+        "hits010": 346951
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp3",
+        "windows": 132,
+        "sse": 2336.9732764146274,
+        "sse50": 116.98170670342847,
+        "hits005": 418875,
+        "hits010": 447305
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp4",
+        "windows": 136,
+        "sse": 2825.102415924028,
+        "sse50": 136.47568239918206,
+        "hits005": 429336,
+        "hits010": 459690
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp5",
+        "windows": 135,
+        "sse": 5901.525397637737,
+        "sse50": 317.9287443688933,
+        "hits005": 427883,
+        "hits010": 452919
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp6",
+        "windows": 137,
+        "sse": 3329.9857617224125,
+        "sse50": 153.6112613180679,
+        "hits005": 432579,
+        "hits010": 461732
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp7",
+        "windows": 136,
+        "sse": 4094.2642649777445,
+        "sse50": 200.59057863972026,
+        "hits005": 426044,
+        "hits010": 453407
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp8",
+        "windows": 134,
+        "sse": 4276.516013446834,
+        "sse50": 204.11100048235772,
+        "hits005": 419258,
+        "hits010": 445656
+      },
+      {
+        "trial": "/woodBarTape/Pose_10_30_55/Slip_clock/Exp9",
+        "windows": 131,
+        "sse": 53567.43525187071,
+        "sse50": 3205.247587211333,
+        "hits005": 394129,
+        "hits010": 423707
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp0",
+        "windows": 136,
+        "sse": 1029.0703245788852,
+        "sse50": 55.64609791962769,
+        "hits005": 455589,
+        "hits010": 471749
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp1",
+        "windows": 127,
+        "sse": 1675.868816205159,
+        "sse50": 99.27552056684797,
+        "hits005": 420251,
+        "hits010": 437241
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp2",
+        "windows": 106,
+        "sse": 2954.8895422201185,
+        "sse50": 191.15289036671334,
+        "hits005": 342137,
+        "hits010": 361238
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp3",
+        "windows": 132,
+        "sse": 12274.16627202092,
+        "sse50": 774.7425764858267,
+        "hits005": 414917,
+        "hits010": 444189
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp4",
+        "windows": 132,
+        "sse": 13073.198684097164,
+        "sse50": 823.0857207602673,
+        "hits005": 408856,
+        "hits010": 440764
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp5",
+        "windows": 130,
+        "sse": 12448.590676856606,
+        "sse50": 775.7174098227772,
+        "hits005": 404796,
+        "hits010": 435552
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp6",
+        "windows": 136,
+        "sse": 25894.354395363178,
+        "sse50": 1651.1573521480552,
+        "hits005": 411375,
+        "hits010": 445548
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp7",
+        "windows": 130,
+        "sse": 25693.84543978309,
+        "sse50": 1613.0065660269713,
+        "hits005": 393336,
+        "hits010": 425015
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp8",
+        "windows": 135,
+        "sse": 32012.448247400644,
+        "sse50": 2073.3099731879206,
+        "hits005": 403680,
+        "hits010": 436644
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_125/Slip_counterclock/Exp9",
+        "windows": 125,
+        "sse": 44573.01142729831,
+        "sse50": 2726.159917005954,
+        "hits005": 368507,
+        "hits010": 398906
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp0",
+        "windows": 128,
+        "sse": 4889.757651203829,
+        "sse50": 368.6956679653018,
+        "hits005": 426195,
+        "hits010": 435862
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp1",
+        "windows": 136,
+        "sse": 9697.949059462251,
+        "sse50": 657.9457194119624,
+        "hits005": 453147,
+        "hits010": 463442
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp2",
+        "windows": 133,
+        "sse": 3782.662362445235,
+        "sse50": 277.90248011536255,
+        "hits005": 445544,
+        "hits010": 455663
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp3",
+        "windows": 133,
+        "sse": 2145.712879930945,
+        "sse50": 159.10300908698565,
+        "hits005": 444755,
+        "hits010": 456964
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp4",
+        "windows": 132,
+        "sse": 1725.974461005726,
+        "sse50": 126.8645295452675,
+        "hits005": 442735,
+        "hits010": 453837
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp5",
+        "windows": 111,
+        "sse": 2219.808038505906,
+        "sse50": 161.61053666393988,
+        "hits005": 368229,
+        "hits010": 379049
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp6",
+        "windows": 130,
+        "sse": 2023.5479994022035,
+        "sse50": 146.80296829537326,
+        "hits005": 430375,
+        "hits010": 444418
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp7",
+        "windows": 139,
+        "sse": 2346.718594566543,
+        "sse50": 169.14658446349475,
+        "hits005": 460709,
+        "hits010": 474862
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp8",
+        "windows": 134,
+        "sse": 3838.07698258908,
+        "sse50": 276.20527288114556,
+        "hits005": 443433,
+        "hits010": 455362
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_55/Slip_counterclock/Exp9",
+        "windows": 135,
+        "sse": 5046.968127765028,
+        "sse50": 355.45860199982855,
+        "hits005": 443463,
+        "hits010": 456373
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp0",
+        "windows": 127,
+        "sse": 255.44008584336692,
+        "sse50": 5.844904057512465,
+        "hits005": 440420,
+        "hits010": 450168
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp1",
+        "windows": 105,
+        "sse": 178.44508899829557,
+        "sse50": 3.7405640614963236,
+        "hits005": 365091,
+        "hits010": 372860
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp2",
+        "windows": 135,
+        "sse": 232.4797814812711,
+        "sse50": 5.082988021799597,
+        "hits005": 469072,
+        "hits010": 479598
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp3",
+        "windows": 128,
+        "sse": 199.81579090263395,
+        "sse50": 4.002745031539002,
+        "hits005": 445663,
+        "hits010": 455201
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp4",
+        "windows": 136,
+        "sse": 211.08032813492713,
+        "sse50": 5.198637194976435,
+        "hits005": 473057,
+        "hits010": 483725
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp5",
+        "windows": 141,
+        "sse": 240.27642383889713,
+        "sse50": 5.6573325657520055,
+        "hits005": 491392,
+        "hits010": 501091
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp6",
+        "windows": 134,
+        "sse": 227.80849109771444,
+        "sse50": 4.799826306714872,
+        "hits005": 466032,
+        "hits010": 475964
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp7",
+        "windows": 132,
+        "sse": 283.7114110514432,
+        "sse50": 6.112323749522811,
+        "hits005": 457519,
+        "hits010": 467494
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp8",
+        "windows": 136,
+        "sse": 247.48871791393896,
+        "sse50": 5.571951522900959,
+        "hits005": 472630,
+        "hits010": 482938
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_15_90/NoSlip/Exp9",
+        "windows": 136,
+        "sse": 243.24763184940002,
+        "sse50": 5.848624241876791,
+        "hits005": 471991,
+        "hits010": 482598
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp0",
+        "windows": 132,
+        "sse": 34682.92480382856,
+        "sse50": 2018.265097543624,
+        "hits005": 402872,
+        "hits010": 422787
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp1",
+        "windows": 137,
+        "sse": 23220.407401456825,
+        "sse50": 1502.0242659711146,
+        "hits005": 430370,
+        "hits010": 450104
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp2",
+        "windows": 119,
+        "sse": 25705.467737260176,
+        "sse50": 1704.165504256615,
+        "hits005": 374549,
+        "hits010": 391593
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp3",
+        "windows": 136,
+        "sse": 2575.0815071672055,
+        "sse50": 163.97401036281155,
+        "hits005": 454234,
+        "hits010": 466075
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp4",
+        "windows": 136,
+        "sse": 5303.68089479491,
+        "sse50": 389.1446396600239,
+        "hits005": 447770,
+        "hits010": 462746
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp5",
+        "windows": 140,
+        "sse": 5975.868256694342,
+        "sse50": 420.2949531190724,
+        "hits005": 461777,
+        "hits010": 476155
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp6",
+        "windows": 112,
+        "sse": 6814.314249598668,
+        "sse50": 489.4023043592989,
+        "hits005": 365249,
+        "hits010": 378935
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp7",
+        "windows": 136,
+        "sse": 4609.204375438488,
+        "sse50": 321.95925237394715,
+        "hits005": 449853,
+        "hits010": 462998
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp8",
+        "windows": 137,
+        "sse": 6921.8202315666795,
+        "sse50": 465.16414764834974,
+        "hits005": 449023,
+        "hits010": 464307
+      },
+      {
+        "trial": "/woodBarTape/Pose_120_30_90/Slip_counterclock/Exp9",
+        "windows": 127,
+        "sse": 8613.884826839305,
+        "sse50": 594.9932602453991,
+        "hits005": 412967,
+        "hits010": 426831
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp0",
+        "windows": 128,
+        "sse": 716.8393134254778,
+        "sse50": 22.7817062328296,
+        "hits005": 434012,
+        "hits010": 448216
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp1",
+        "windows": 136,
+        "sse": 822.4869277664375,
+        "sse50": 30.22296550685936,
+        "hits005": 460678,
+        "hits010": 475230
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp2",
+        "windows": 111,
+        "sse": 644.5613960134334,
+        "sse50": 21.858392174483164,
+        "hits005": 377543,
+        "hits010": 388543
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp3",
+        "windows": 135,
+        "sse": 1041.448112682281,
+        "sse50": 40.44214834335754,
+        "hits005": 456904,
+        "hits010": 471525
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp4",
+        "windows": 136,
+        "sse": 1405.6882401160758,
+        "sse50": 54.356546308083324,
+        "hits005": 457777,
+        "hits010": 473487
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp5",
+        "windows": 128,
+        "sse": 998.7169897808246,
+        "sse50": 39.44634317726528,
+        "hits005": 433039,
+        "hits010": 446655
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 847.9001400062804,
+        "sse50": 30.514287488912288,
+        "hits005": 458110,
+        "hits010": 472222
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp7",
+        "windows": 134,
+        "sse": 830.0737936529612,
+        "sse50": 26.58239985176248,
+        "hits005": 454676,
+        "hits010": 468751
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp8",
+        "windows": 128,
+        "sse": 675.0983451480279,
+        "sse50": 22.767868959421115,
+        "hits005": 435927,
+        "hits010": 449149
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_0_90/NoSlip/Exp9",
+        "windows": 107,
+        "sse": 463.5570382411856,
+        "sse50": 13.570106052968072,
+        "hits005": 365119,
+        "hits010": 375896
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp0",
+        "windows": 129,
+        "sse": 210.60522219842815,
+        "sse50": 5.280237618716054,
+        "hits005": 449132,
+        "hits010": 458469
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp1",
+        "windows": 135,
+        "sse": 123.4098161058413,
+        "sse50": 3.591414369621656,
+        "hits005": 477007,
+        "hits010": 482969
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp2",
+        "windows": 122,
+        "sse": 218.3097463861668,
+        "sse50": 5.667509504490186,
+        "hits005": 424155,
+        "hits010": 433251
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp3",
+        "windows": 110,
+        "sse": 181.55199144182504,
+        "sse50": 4.3040230374401425,
+        "hits005": 383122,
+        "hits010": 391053
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp4",
+        "windows": 128,
+        "sse": 204.7429822907396,
+        "sse50": 5.153824863166303,
+        "hits005": 445795,
+        "hits010": 455132
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp5",
+        "windows": 129,
+        "sse": 237.5779636388712,
+        "sse50": 6.934663537433782,
+        "hits005": 448909,
+        "hits010": 458210
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp6",
+        "windows": 134,
+        "sse": 233.55360945860974,
+        "sse50": 5.893396248971133,
+        "hits005": 466191,
+        "hits010": 475758
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp7",
+        "windows": 137,
+        "sse": 320.57197011019224,
+        "sse50": 9.319345968385164,
+        "hits005": 474182,
+        "hits010": 484820
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp8",
+        "windows": 126,
+        "sse": 241.05192551440206,
+        "sse50": 6.32889670566769,
+        "hits005": 438701,
+        "hits010": 447492
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_15_90/NoSlip/Exp9",
+        "windows": 129,
+        "sse": 243.83294561379492,
+        "sse50": 5.84485207454195,
+        "hits005": 448687,
+        "hits010": 458016
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp0",
+        "windows": 132,
+        "sse": 65193.283139374704,
+        "sse50": 3519.4297332720575,
+        "hits005": 393407,
+        "hits010": 415072
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp1",
+        "windows": 135,
+        "sse": 42426.34885792949,
+        "sse50": 2226.223000109224,
+        "hits005": 404006,
+        "hits010": 429335
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp2",
+        "windows": 107,
+        "sse": 27383.88482872031,
+        "sse50": 1268.5140762785175,
+        "hits005": 330011,
+        "hits010": 350075
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp3",
+        "windows": 137,
+        "sse": 31815.606877072725,
+        "sse50": 1757.4689776322402,
+        "hits005": 419706,
+        "hits010": 442964
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp4",
+        "windows": 135,
+        "sse": 32669.42342027281,
+        "sse50": 1444.7729923022914,
+        "hits005": 417800,
+        "hits010": 443693
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp5",
+        "windows": 133,
+        "sse": 20293.08470531446,
+        "sse50": 864.6934008737185,
+        "hits005": 407379,
+        "hits010": 433714
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp6",
+        "windows": 113,
+        "sse": 14361.559787662502,
+        "sse50": 741.0466948840206,
+        "hits005": 352065,
+        "hits010": 370831
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp7",
+        "windows": 135,
+        "sse": 33548.89596764452,
+        "sse50": 1461.9674385415653,
+        "hits005": 417548,
+        "hits010": 439340
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp8",
+        "windows": 131,
+        "sse": 19117.756826076755,
+        "sse50": 806.3779924721734,
+        "hits005": 408648,
+        "hits010": 432290
+      },
+      {
+        "trial": "/woodBarTape/Pose_135_30_90/Slip_counterclock/Exp9",
+        "windows": 127,
+        "sse": 24426.921893556395,
+        "sse50": 1138.2810007554472,
+        "hits005": 391129,
+        "hits010": 413218
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp0",
+        "windows": 140,
+        "sse": 17970.31015775436,
+        "sse50": 910.8074666579528,
+        "hits005": 445952,
+        "hits010": 461747
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp1",
+        "windows": 131,
+        "sse": 11468.337346823992,
+        "sse50": 697.7597599453244,
+        "hits005": 405910,
+        "hits010": 424188
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp2",
+        "windows": 133,
+        "sse": 6524.607528370849,
+        "sse50": 427.213311450977,
+        "hits005": 415101,
+        "hits010": 435681
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp3",
+        "windows": 128,
+        "sse": 8113.770608631688,
+        "sse50": 532.1908074332656,
+        "hits005": 402753,
+        "hits010": 419141
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp4",
+        "windows": 126,
+        "sse": 5120.120198426487,
+        "sse50": 338.0598450022735,
+        "hits005": 393589,
+        "hits010": 413741
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp5",
+        "windows": 139,
+        "sse": 4728.2977409268715,
+        "sse50": 300.75707565513915,
+        "hits005": 436245,
+        "hits010": 460459
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp6",
+        "windows": 135,
+        "sse": 4593.557085075117,
+        "sse50": 288.21100171338094,
+        "hits005": 422650,
+        "hits010": 446952
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp7",
+        "windows": 122,
+        "sse": 4956.86890616609,
+        "sse50": 322.1213311198749,
+        "hits005": 382767,
+        "hits010": 401985
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp8",
+        "windows": 137,
+        "sse": 4640.970772819434,
+        "sse50": 309.0004121101901,
+        "hits005": 431320,
+        "hits010": 453705
+      },
+      {
+        "trial": "/woodBarTape/Pose_140_10_90/Slip_counterclock/Exp9",
+        "windows": 140,
+        "sse": 5152.387989123429,
+        "sse50": 337.1646447783807,
+        "hits005": 439411,
+        "hits010": 463028
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 1036.2597936687619,
+        "sse50": 28.535060635107662,
+        "hits005": 457846,
+        "hits010": 467625
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp1",
+        "windows": 137,
+        "sse": 929.876854476895,
+        "sse50": 25.840126864284738,
+        "hits005": 476216,
+        "hits010": 485111
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp2",
+        "windows": 104,
+        "sse": 488.3640732745267,
+        "sse50": 12.190500026671712,
+        "hits005": 363685,
+        "hits010": 369260
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp3",
+        "windows": 133,
+        "sse": 742.8493503644318,
+        "sse50": 21.428132117790238,
+        "hits005": 464222,
+        "hits010": 472069
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp4",
+        "windows": 135,
+        "sse": 674.4156884993729,
+        "sse50": 18.520424398576367,
+        "hits005": 471485,
+        "hits010": 479546
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp5",
+        "windows": 133,
+        "sse": 762.5855076697179,
+        "sse50": 22.104990763204693,
+        "hits005": 464784,
+        "hits010": 472395
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp6",
+        "windows": 108,
+        "sse": 479.66482733991825,
+        "sse50": 13.82846868497314,
+        "hits005": 378659,
+        "hits010": 383981
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp7",
+        "windows": 135,
+        "sse": 758.6456698099609,
+        "sse50": 21.213988769886797,
+        "hits005": 470453,
+        "hits010": 478877
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp8",
+        "windows": 130,
+        "sse": 445.1579046335946,
+        "sse50": 13.509691207674695,
+        "hits005": 458868,
+        "hits010": 463864
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_0_90/NoSlip/Exp9",
+        "windows": 134,
+        "sse": 881.2797579909796,
+        "sse50": 29.161084515539464,
+        "hits005": 467453,
+        "hits010": 475522
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp0",
+        "windows": 134,
+        "sse": 192.25788640562615,
+        "sse50": 7.27385928101574,
+        "hits005": 471120,
+        "hits010": 478531
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp1",
+        "windows": 132,
+        "sse": 555.5720415621571,
+        "sse50": 24.669740191344854,
+        "hits005": 462378,
+        "hits010": 469459
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp2",
+        "windows": 127,
+        "sse": 323.2667260398528,
+        "sse50": 14.243795120130457,
+        "hits005": 446278,
+        "hits010": 452690
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp3",
+        "windows": 134,
+        "sse": 431.82174539629506,
+        "sse50": 19.534599261267367,
+        "hits005": 470364,
+        "hits010": 476849
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp4",
+        "windows": 121,
+        "sse": 188.4129626721486,
+        "sse50": 7.5208574516875215,
+        "hits005": 427479,
+        "hits010": 432335
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp5",
+        "windows": 130,
+        "sse": 310.37890713013184,
+        "sse50": 14.888485393211129,
+        "hits005": 456267,
+        "hits010": 463393
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp6",
+        "windows": 132,
+        "sse": 3186.2561456204558,
+        "sse50": 129.53654389659494,
+        "hits005": 452046,
+        "hits010": 461682
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp7",
+        "windows": 132,
+        "sse": 855.4528540843537,
+        "sse50": 34.9496250739823,
+        "hits005": 458043,
+        "hits010": 466679
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp8",
+        "windows": 139,
+        "sse": 306.85007838851794,
+        "sse50": 13.207468509623132,
+        "hits005": 487591,
+        "hits010": 495039
+      },
+      {
+        "trial": "/woodBarTape/Pose_150_15_90/Slip_counterclock/Exp9",
+        "windows": 132,
+        "sse": 371.75442906767677,
+        "sse50": 17.474793884417707,
+        "hits005": 463386,
+        "hits010": 470291
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 624.2986157316413,
+        "sse50": 16.87748788866142,
+        "hits005": 444066,
+        "hits010": 460162
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp1",
+        "windows": 138,
+        "sse": 702.6937413644523,
+        "sse50": 20.08990527767095,
+        "hits005": 469875,
+        "hits010": 485641
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp2",
+        "windows": 131,
+        "sse": 497.2242495437956,
+        "sse50": 12.314516574824168,
+        "hits005": 446574,
+        "hits010": 461685
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp3",
+        "windows": 140,
+        "sse": 662.5416132495143,
+        "sse50": 18.100498668983157,
+        "hits005": 477062,
+        "hits010": 492817
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp4",
+        "windows": 137,
+        "sse": 618.3256368291611,
+        "sse50": 15.942885341983171,
+        "hits005": 466054,
+        "hits010": 482068
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp5",
+        "windows": 133,
+        "sse": 563.9628054533965,
+        "sse50": 16.171844818244505,
+        "hits005": 453229,
+        "hits010": 468482
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp6",
+        "windows": 133,
+        "sse": 533.8622359828018,
+        "sse50": 14.141206057245931,
+        "hits005": 454316,
+        "hits010": 468919
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp7",
+        "windows": 123,
+        "sse": 467.44402467810545,
+        "sse50": 10.638945463880967,
+        "hits005": 419233,
+        "hits010": 433503
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp8",
+        "windows": 136,
+        "sse": 664.969144688277,
+        "sse50": 17.274531463035164,
+        "hits005": 461355,
+        "hits010": 477500
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_0_90/NoSlip/Exp9",
+        "windows": 137,
+        "sse": 575.2364611967973,
+        "sse50": 14.827026652428264,
+        "hits005": 465939,
+        "hits010": 482624
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 270.1674488756211,
+        "sse50": 6.726316392540287,
+        "hits005": 457688,
+        "hits010": 468513
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp1",
+        "windows": 130,
+        "sse": 228.7565268997545,
+        "sse50": 5.155147397274189,
+        "hits005": 452987,
+        "hits010": 462681
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp2",
+        "windows": 99,
+        "sse": 110.34819312872328,
+        "sse50": 2.4175534357021284,
+        "hits005": 347524,
+        "hits010": 354049
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp3",
+        "windows": 138,
+        "sse": 244.1798355288288,
+        "sse50": 6.296176924016746,
+        "hits005": 480173,
+        "hits010": 491197
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp4",
+        "windows": 123,
+        "sse": 204.13279495718942,
+        "sse50": 4.848083690574169,
+        "hits005": 428101,
+        "hits010": 438068
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp5",
+        "windows": 137,
+        "sse": 182.6874861175732,
+        "sse50": 4.200252236208942,
+        "hits005": 478891,
+        "hits010": 488922
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 190.66939283376774,
+        "sse50": 4.538671769600914,
+        "hits005": 472104,
+        "hits010": 481694
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp7",
+        "windows": 130,
+        "sse": 233.75015725173913,
+        "sse50": 5.948931238150896,
+        "hits005": 451009,
+        "hits010": 462282
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp8",
+        "windows": 130,
+        "sse": 210.46341909336712,
+        "sse50": 4.943331201247903,
+        "hits005": 453028,
+        "hits010": 462923
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_15_90/NoSlip/Exp9",
+        "windows": 139,
+        "sse": 245.31164718327264,
+        "sse50": 6.7754311507186085,
+        "hits005": 483818,
+        "hits010": 494414
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp0",
+        "windows": 136,
+        "sse": 4385.408977763166,
+        "sse50": 241.61915347350526,
+        "hits005": 445233,
+        "hits010": 461992
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp1",
+        "windows": 138,
+        "sse": 5265.9067049350715,
+        "sse50": 250.04013072950644,
+        "hits005": 450744,
+        "hits010": 468080
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp2",
+        "windows": 128,
+        "sse": 3324.0089507150897,
+        "sse50": 180.41485421100796,
+        "hits005": 421101,
+        "hits010": 436638
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp3",
+        "windows": 132,
+        "sse": 2827.0438716804547,
+        "sse50": 155.00160088727966,
+        "hits005": 437816,
+        "hits010": 453217
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp4",
+        "windows": 138,
+        "sse": 2990.0328857230656,
+        "sse50": 166.48381050098521,
+        "hits005": 454569,
+        "hits010": 472136
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp5",
+        "windows": 123,
+        "sse": 2194.7992699608662,
+        "sse50": 106.34583248244435,
+        "hits005": 407599,
+        "hits010": 422076
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp6",
+        "windows": 136,
+        "sse": 2985.7088026528204,
+        "sse50": 165.85415165326089,
+        "hits005": 450213,
+        "hits010": 465830
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp7",
+        "windows": 131,
+        "sse": 2346.0897684339448,
+        "sse50": 120.45721656983471,
+        "hits005": 436060,
+        "hits010": 450048
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp8",
+        "windows": 136,
+        "sse": 1817.3911225452691,
+        "sse50": 82.24338190669818,
+        "hits005": 449866,
+        "hits010": 467893
+      },
+      {
+        "trial": "/woodBarTape/Pose_15_30_90/Slip_clock/Exp9",
+        "windows": 132,
+        "sse": 4139.1885756109195,
+        "sse50": 200.28288025275086,
+        "hits005": 430927,
+        "hits010": 448617
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp0",
+        "windows": 135,
+        "sse": 305.81063786829196,
+        "sse50": 6.952270533633097,
+        "hits005": 466615,
+        "hits010": 478872
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp1",
+        "windows": 131,
+        "sse": 229.14264216255663,
+        "sse50": 4.918742342143323,
+        "hits005": 457750,
+        "hits010": 466365
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp2",
+        "windows": 137,
+        "sse": 274.45253610203275,
+        "sse50": 5.994726080739861,
+        "hits005": 474258,
+        "hits010": 486219
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp3",
+        "windows": 136,
+        "sse": 204.64991592480712,
+        "sse50": 4.504325703564087,
+        "hits005": 474481,
+        "hits010": 484548
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp4",
+        "windows": 105,
+        "sse": 187.3546791871863,
+        "sse50": 3.9134403897606007,
+        "hits005": 364769,
+        "hits010": 373340
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp5",
+        "windows": 133,
+        "sse": 232.8633224858304,
+        "sse50": 5.250959102850234,
+        "hits005": 464794,
+        "hits010": 473377
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp6",
+        "windows": 136,
+        "sse": 299.2883102954604,
+        "sse50": 6.960579949722852,
+        "hits005": 470272,
+        "hits010": 482157
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp7",
+        "windows": 133,
+        "sse": 307.09796989766727,
+        "sse50": 6.700159208044266,
+        "hits005": 459124,
+        "hits010": 471269
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp8",
+        "windows": 127,
+        "sse": 275.5178179835979,
+        "sse50": 6.6335467980461935,
+        "hits005": 438192,
+        "hits010": 450241
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_15_90/NoSlip/Exp9",
+        "windows": 132,
+        "sse": 257.5663094286396,
+        "sse50": 5.694637623873551,
+        "hits005": 457470,
+        "hits010": 468528
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp0",
+        "windows": 136,
+        "sse": 1003.6566795023153,
+        "sse50": 39.78082985443006,
+        "hits005": 457735,
+        "hits010": 472727
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp1",
+        "windows": 140,
+        "sse": 1754.4231567010422,
+        "sse50": 77.16237880870426,
+        "hits005": 470582,
+        "hits010": 484133
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp2",
+        "windows": 136,
+        "sse": 949.6204271617352,
+        "sse50": 27.298421439927576,
+        "hits005": 456736,
+        "hits010": 471943
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp3",
+        "windows": 136,
+        "sse": 905.1795581649162,
+        "sse50": 25.854977276809873,
+        "hits005": 456973,
+        "hits010": 472026
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp4",
+        "windows": 137,
+        "sse": 982.551444103715,
+        "sse50": 45.450248257606454,
+        "hits005": 465838,
+        "hits010": 478548
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp5",
+        "windows": 134,
+        "sse": 688.0045419267146,
+        "sse50": 22.450770839926676,
+        "hits005": 456307,
+        "hits010": 468652
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp6",
+        "windows": 134,
+        "sse": 980.7433281767197,
+        "sse50": 33.60642665312923,
+        "hits005": 452971,
+        "hits010": 465944
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp7",
+        "windows": 125,
+        "sse": 1000.6120395962356,
+        "sse50": 37.985071132186235,
+        "hits005": 421728,
+        "hits010": 433375
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp8",
+        "windows": 138,
+        "sse": 731.7965569717212,
+        "sse50": 21.739194944435035,
+        "hits005": 464174,
+        "hits010": 480519
+      },
+      {
+        "trial": "/woodBarTape/Pose_30_30_90/Slip_clock/Exp9",
+        "windows": 133,
+        "sse": 866.4007597997514,
+        "sse50": 30.426116327804053,
+        "hits005": 442644,
+        "hits010": 459011
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 1146.776483794404,
+        "sse50": 56.947654122617955,
+        "hits005": 442060,
+        "hits010": 453117
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp1",
+        "windows": 131,
+        "sse": 719.3723877312938,
+        "sse50": 27.460060758358146,
+        "hits005": 443971,
+        "hits010": 455784
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp2",
+        "windows": 110,
+        "sse": 1207.9572588233953,
+        "sse50": 52.61257485398711,
+        "hits005": 375662,
+        "hits010": 384618
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp3",
+        "windows": 139,
+        "sse": 589.1802034514214,
+        "sse50": 18.55426213797208,
+        "hits005": 473164,
+        "hits010": 486390
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp4",
+        "windows": 131,
+        "sse": 528.3485936362315,
+        "sse50": 16.829236163131092,
+        "hits005": 446992,
+        "hits010": 458644
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp5",
+        "windows": 130,
+        "sse": 544.7547764963012,
+        "sse50": 16.836546825387376,
+        "hits005": 442516,
+        "hits010": 454679
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp6",
+        "windows": 128,
+        "sse": 386.918855828097,
+        "sse50": 13.707082427741906,
+        "hits005": 439358,
+        "hits010": 451082
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp7",
+        "windows": 130,
+        "sse": 467.5552575061627,
+        "sse50": 14.115418269096526,
+        "hits005": 443159,
+        "hits010": 455353
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp8",
+        "windows": 108,
+        "sse": 882.5464104320923,
+        "sse50": 37.88284280212682,
+        "hits005": 369966,
+        "hits010": 377507
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_10_90/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 803.4091164319885,
+        "sse50": 28.457182714696252,
+        "hits005": 454975,
+        "hits010": 465786
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp0",
+        "windows": 137,
+        "sse": 401.8413482468495,
+        "sse50": 14.600851686561267,
+        "hits005": 460760,
+        "hits010": 484165
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp1",
+        "windows": 127,
+        "sse": 337.375484812357,
+        "sse50": 12.933051167312875,
+        "hits005": 431914,
+        "hits010": 450582
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp2",
+        "windows": 136,
+        "sse": 536.4632610754734,
+        "sse50": 20.41133026617318,
+        "hits005": 459968,
+        "hits010": 480831
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp3",
+        "windows": 134,
+        "sse": 467.15121464855247,
+        "sse50": 19.340246651976003,
+        "hits005": 453340,
+        "hits010": 473495
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp4",
+        "windows": 136,
+        "sse": 400.24632808727875,
+        "sse50": 15.24132778132861,
+        "hits005": 462002,
+        "hits010": 481837
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp5",
+        "windows": 133,
+        "sse": 447.41960867628126,
+        "sse50": 17.787895443555314,
+        "hits005": 451236,
+        "hits010": 471004
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp6",
+        "windows": 132,
+        "sse": 430.5044742394445,
+        "sse50": 16.257173110149544,
+        "hits005": 447660,
+        "hits010": 467257
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp7",
+        "windows": 132,
+        "sse": 446.8211204839964,
+        "sse50": 18.48373690738113,
+        "hits005": 448626,
+        "hits010": 467966
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp8",
+        "windows": 140,
+        "sse": 488.55100946250207,
+        "sse50": 20.069142716139346,
+        "hits005": 476235,
+        "hits010": 496132
+      },
+      {
+        "trial": "/woodBarTape/Pose_40_25_90/Slip_clock/Exp9",
+        "windows": 130,
+        "sse": 381.4217262742538,
+        "sse50": 15.529207046757216,
+        "hits005": 443362,
+        "hits010": 461631
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 844.7893856073835,
+        "sse50": 19.97785233897575,
+        "hits005": 440807,
+        "hits010": 460131
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp1",
+        "windows": 136,
+        "sse": 832.1760766532219,
+        "sse50": 20.105804357183306,
+        "hits005": 452553,
+        "hits010": 473640
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp2",
+        "windows": 136,
+        "sse": 827.5223261654646,
+        "sse50": 17.937483706149465,
+        "hits005": 453314,
+        "hits010": 473507
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp3",
+        "windows": 129,
+        "sse": 798.7494631167684,
+        "sse50": 17.275328222846184,
+        "hits005": 430486,
+        "hits010": 449405
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp4",
+        "windows": 133,
+        "sse": 842.4764949966344,
+        "sse50": 18.21848044534485,
+        "hits005": 444540,
+        "hits010": 463944
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp5",
+        "windows": 135,
+        "sse": 936.6719450805732,
+        "sse50": 23.952976394366296,
+        "hits005": 448156,
+        "hits010": 469288
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp6",
+        "windows": 131,
+        "sse": 778.3627756585814,
+        "sse50": 17.51097841657793,
+        "hits005": 436886,
+        "hits010": 456575
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp7",
+        "windows": 139,
+        "sse": 911.2306073532613,
+        "sse50": 22.111477409357413,
+        "hits005": 462314,
+        "hits010": 483227
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp8",
+        "windows": 135,
+        "sse": 794.5250323697045,
+        "sse50": 18.92568698725558,
+        "hits005": 449594,
+        "hits010": 470356
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp9",
+        "windows": 137,
+        "sse": 860.7395336060022,
+        "sse50": 19.77209493682152,
+        "hits005": 457687,
+        "hits010": 477762
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp0",
+        "windows": 128,
+        "sse": 194.8498565910533,
+        "sse50": 3.309987483380961,
+        "hits005": 447713,
+        "hits010": 456322
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp1",
+        "windows": 130,
+        "sse": 212.8070478100671,
+        "sse50": 3.6707318920464207,
+        "hits005": 454969,
+        "hits010": 463665
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp2",
+        "windows": 138,
+        "sse": 177.38470944455045,
+        "sse50": 3.3303913856811524,
+        "hits005": 482600,
+        "hits010": 492612
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp3",
+        "windows": 129,
+        "sse": 212.64534983766225,
+        "sse50": 3.9320212596527804,
+        "hits005": 451066,
+        "hits010": 459659
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp4",
+        "windows": 136,
+        "sse": 179.5068816056192,
+        "sse50": 3.4131235956643406,
+        "hits005": 475713,
+        "hits010": 485549
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp5",
+        "windows": 136,
+        "sse": 209.7084087953488,
+        "sse50": 4.1991649334957,
+        "hits005": 474797,
+        "hits010": 484558
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 109.15583365684319,
+        "sse50": 1.9789952721802924,
+        "hits005": 478386,
+        "hits010": 483543
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp7",
+        "windows": 137,
+        "sse": 187.29351512676763,
+        "sse50": 3.6361534773342936,
+        "hits005": 480164,
+        "hits010": 488755
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp8",
+        "windows": 90,
+        "sse": 109.83956653737062,
+        "sse50": 1.865452952947479,
+        "hits005": 315946,
+        "hits010": 321357
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_15_90/NoSlip/Exp9",
+        "windows": 138,
+        "sse": 175.9275035930034,
+        "sse50": 3.6934472223081247,
+        "hits005": 483606,
+        "hits010": 492646
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp0",
+        "windows": 136,
+        "sse": 1134.0109003492544,
+        "sse50": 30.788064247468515,
+        "hits005": 456760,
+        "hits010": 470468
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp1",
+        "windows": 127,
+        "sse": 1607.7353467790758,
+        "sse50": 46.517369680157714,
+        "hits005": 425235,
+        "hits010": 437298
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp2",
+        "windows": 131,
+        "sse": 1075.86917622591,
+        "sse50": 28.975068193816362,
+        "hits005": 439609,
+        "hits010": 452297
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp3",
+        "windows": 130,
+        "sse": 995.7746454134749,
+        "sse50": 24.808343518076207,
+        "hits005": 440044,
+        "hits010": 450960
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp4",
+        "windows": 137,
+        "sse": 1176.8788817968255,
+        "sse50": 30.87839320751234,
+        "hits005": 461968,
+        "hits010": 474877
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp5",
+        "windows": 136,
+        "sse": 734.594832950874,
+        "sse50": 21.267795089131962,
+        "hits005": 467866,
+        "hits010": 477880
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 1097.863216607736,
+        "sse50": 31.241153574414152,
+        "hits005": 446797,
+        "hits010": 458631
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp7",
+        "windows": 133,
+        "sse": 1027.6843055754816,
+        "sse50": 27.0162624062748,
+        "hits005": 450571,
+        "hits010": 461936
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp8",
+        "windows": 127,
+        "sse": 1050.2637408219048,
+        "sse50": 26.019762394206403,
+        "hits005": 425679,
+        "hits010": 438218
+      },
+      {
+        "trial": "/woodBarTape/Pose_45_30_90/NoSlip/Exp9",
+        "windows": 135,
+        "sse": 1269.5818746738746,
+        "sse50": 34.89318755568897,
+        "hits005": 453871,
+        "hits010": 466129
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp0",
+        "windows": 122,
+        "sse": 16145.995512039142,
+        "sse50": 818.2879293814713,
+        "hits005": 372602,
+        "hits010": 397648
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp1",
+        "windows": 129,
+        "sse": 18479.059692156905,
+        "sse50": 759.0320064089224,
+        "hits005": 396504,
+        "hits010": 418792
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp2",
+        "windows": 131,
+        "sse": 13549.598970879979,
+        "sse50": 787.0097281605526,
+        "hits005": 399142,
+        "hits010": 424251
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp3",
+        "windows": 134,
+        "sse": 13636.51808502236,
+        "sse50": 925.8640471207568,
+        "hits005": 407979,
+        "hits010": 434462
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp4",
+        "windows": 130,
+        "sse": 10381.041169009526,
+        "sse50": 730.4467090578728,
+        "hits005": 400915,
+        "hits010": 424376
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp5",
+        "windows": 103,
+        "sse": 8655.9493229218,
+        "sse50": 617.6417378210975,
+        "hits005": 316566,
+        "hits010": 335444
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp6",
+        "windows": 133,
+        "sse": 9626.71020142582,
+        "sse50": 681.9993601623919,
+        "hits005": 410529,
+        "hits010": 433430
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp7",
+        "windows": 135,
+        "sse": 10228.416484090223,
+        "sse50": 726.1582347079822,
+        "hits005": 416027,
+        "hits010": 440110
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp8",
+        "windows": 129,
+        "sse": 10092.637530958056,
+        "sse50": 716.5924795970076,
+        "hits005": 400587,
+        "hits010": 421335
+      },
+      {
+        "trial": "/woodBarTape/Pose_5_25_90/Slip_clock/Exp9",
+        "windows": 123,
+        "sse": 8028.707330472491,
+        "sse50": 523.0490529080488,
+        "hits005": 377059,
+        "hits010": 401009
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp0",
+        "windows": 119,
+        "sse": 645.0866887292865,
+        "sse50": 16.422897404112625,
+        "hits005": 399035,
+        "hits010": 414775
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp1",
+        "windows": 135,
+        "sse": 679.4879119655677,
+        "sse50": 16.98364837559067,
+        "hits005": 453723,
+        "hits010": 472447
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp2",
+        "windows": 128,
+        "sse": 620.8310305233207,
+        "sse50": 15.359806707002534,
+        "hits005": 430239,
+        "hits010": 447691
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp3",
+        "windows": 132,
+        "sse": 716.4085739286937,
+        "sse50": 16.023029761562302,
+        "hits005": 443662,
+        "hits010": 460739
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp4",
+        "windows": 131,
+        "sse": 653.0788975428703,
+        "sse50": 15.889593112038973,
+        "hits005": 443094,
+        "hits010": 458541
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp5",
+        "windows": 135,
+        "sse": 635.7513510240558,
+        "sse50": 15.657196390790801,
+        "hits005": 455146,
+        "hits010": 471767
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 777.8970522380606,
+        "sse50": 19.08306784345349,
+        "hits005": 451801,
+        "hits010": 470240
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp7",
+        "windows": 134,
+        "sse": 638.1184533866194,
+        "sse50": 15.6883892968639,
+        "hits005": 451265,
+        "hits010": 467803
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp8",
+        "windows": 135,
+        "sse": 689.3181262563202,
+        "sse50": 16.78640180508623,
+        "hits005": 454682,
+        "hits010": 472001
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_0_90/NoSlip/Exp9",
+        "windows": 136,
+        "sse": 724.6568704194915,
+        "sse50": 18.820971063056348,
+        "hits005": 458545,
+        "hits010": 474953
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp0",
+        "windows": 139,
+        "sse": 159.0406913843696,
+        "sse50": 3.286035427208689,
+        "hits005": 487692,
+        "hits010": 496689
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp1",
+        "windows": 125,
+        "sse": 130.08273976517586,
+        "sse50": 2.722413134573623,
+        "hits005": 438990,
+        "hits010": 446985
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp2",
+        "windows": 128,
+        "sse": 160.5118638120181,
+        "sse50": 3.1621452449661835,
+        "hits005": 448382,
+        "hits010": 457037
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp3",
+        "windows": 108,
+        "sse": 122.6363505773063,
+        "sse50": 2.065516025541134,
+        "hits005": 378894,
+        "hits010": 385749
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp4",
+        "windows": 131,
+        "sse": 168.0911975655024,
+        "sse50": 3.8870113663965684,
+        "hits005": 458759,
+        "hits010": 467241
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp5",
+        "windows": 136,
+        "sse": 154.32448744141104,
+        "sse50": 3.123506236348633,
+        "hits005": 476456,
+        "hits010": 485670
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp6",
+        "windows": 133,
+        "sse": 148.98094486754817,
+        "sse50": 3.057459334895986,
+        "hits005": 466742,
+        "hits010": 475170
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp7",
+        "windows": 130,
+        "sse": 151.41079867744764,
+        "sse50": 2.984782205058733,
+        "hits005": 455746,
+        "hits010": 464268
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp8",
+        "windows": 132,
+        "sse": 161.18469042139137,
+        "sse50": 3.224611900221897,
+        "hits005": 462303,
+        "hits010": 471282
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_15_90/NoSlip/Exp9",
+        "windows": 128,
+        "sse": 129.5000657883135,
+        "sse50": 2.5520423327797213,
+        "hits005": 449792,
+        "hits010": 457886
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp0",
+        "windows": 137,
+        "sse": 1461.0623778387464,
+        "sse50": 37.603189706246454,
+        "hits005": 460968,
+        "hits010": 472219
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp1",
+        "windows": 133,
+        "sse": 1030.0222981740394,
+        "sse50": 26.849221917544327,
+        "hits005": 448413,
+        "hits010": 460274
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp2",
+        "windows": 137,
+        "sse": 810.7599569117542,
+        "sse50": 21.566413473102415,
+        "hits005": 466942,
+        "hits010": 478327
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp3",
+        "windows": 123,
+        "sse": 1016.4506902824698,
+        "sse50": 24.532684211405524,
+        "hits005": 414573,
+        "hits010": 425008
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp4",
+        "windows": 135,
+        "sse": 1493.335287841165,
+        "sse50": 41.68533307797311,
+        "hits005": 454163,
+        "hits010": 465794
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp5",
+        "windows": 136,
+        "sse": 1261.35398334096,
+        "sse50": 34.40201827011293,
+        "hits005": 457140,
+        "hits010": 469633
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp6",
+        "windows": 115,
+        "sse": 880.4424874792672,
+        "sse50": 21.796298934796674,
+        "hits005": 387657,
+        "hits010": 397806
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp7",
+        "windows": 130,
+        "sse": 962.4024159011587,
+        "sse50": 24.3014320274502,
+        "hits005": 437698,
+        "hits010": 449748
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp8",
+        "windows": 134,
+        "sse": 1205.4778218442138,
+        "sse50": 31.275622061073545,
+        "hits005": 451142,
+        "hits010": 462802
+      },
+      {
+        "trial": "/woodBarTape/Pose_60_30_90/NoSlip/Exp9",
+        "windows": 135,
+        "sse": 1246.1290417540865,
+        "sse50": 35.49080064442847,
+        "hits005": 452270,
+        "hits010": 464663
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp0",
+        "windows": 138,
+        "sse": 1322.3014033059362,
+        "sse50": 66.5510089264748,
+        "hits005": 459905,
+        "hits010": 479473
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp1",
+        "windows": 129,
+        "sse": 641.3548431464835,
+        "sse50": 36.12791889512334,
+        "hits005": 439890,
+        "hits010": 453976
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp2",
+        "windows": 138,
+        "sse": 630.5867683059448,
+        "sse50": 30.619565493158127,
+        "hits005": 468387,
+        "hits010": 483232
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp3",
+        "windows": 138,
+        "sse": 815.1822435374032,
+        "sse50": 43.98304082652182,
+        "hits005": 464397,
+        "hits010": 481553
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp4",
+        "windows": 130,
+        "sse": 586.8411818487473,
+        "sse50": 25.056915127699597,
+        "hits005": 436576,
+        "hits010": 453439
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp5",
+        "windows": 132,
+        "sse": 516.8109587439862,
+        "sse50": 21.952549794431537,
+        "hits005": 447870,
+        "hits010": 462988
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 418.04937536070014,
+        "sse50": 16.145047663074457,
+        "hits005": 461080,
+        "hits010": 475731
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp7",
+        "windows": 115,
+        "sse": 219.63645627117174,
+        "sse50": 12.212673902107602,
+        "hits005": 400087,
+        "hits010": 408494
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp8",
+        "windows": 140,
+        "sse": 473.64933352459167,
+        "sse50": 16.108549650751986,
+        "hits005": 477045,
+        "hits010": 491936
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_10_90/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 440.27907592845855,
+        "sse50": 15.610891669499926,
+        "hits005": 451266,
+        "hits010": 467462
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp0",
+        "windows": 132,
+        "sse": 395.53762870638826,
+        "sse50": 20.206861272558463,
+        "hits005": 452134,
+        "hits010": 465196
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp1",
+        "windows": 135,
+        "sse": 498.98915170255884,
+        "sse50": 27.412314626062113,
+        "hits005": 462715,
+        "hits010": 475030
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp2",
+        "windows": 132,
+        "sse": 520.4416886838391,
+        "sse50": 27.16242718990722,
+        "hits005": 451209,
+        "hits010": 463648
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp3",
+        "windows": 131,
+        "sse": 501.408441628591,
+        "sse50": 24.814410770480478,
+        "hits005": 446518,
+        "hits010": 460047
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp4",
+        "windows": 125,
+        "sse": 509.43684030112155,
+        "sse50": 26.543669944587958,
+        "hits005": 425480,
+        "hits010": 438837
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp5",
+        "windows": 134,
+        "sse": 427.00074919170737,
+        "sse50": 22.078914575199487,
+        "hits005": 459741,
+        "hits010": 472344
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp6",
+        "windows": 134,
+        "sse": 477.62126425753627,
+        "sse50": 22.861648449563127,
+        "hits005": 457853,
+        "hits010": 471345
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp7",
+        "windows": 138,
+        "sse": 450.67206605030725,
+        "sse50": 23.42330270207663,
+        "hits005": 471910,
+        "hits010": 486278
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp8",
+        "windows": 136,
+        "sse": 486.355648984671,
+        "sse50": 24.200157389355997,
+        "hits005": 464942,
+        "hits010": 478888
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_125/NoSlip/Exp9",
+        "windows": 133,
+        "sse": 581.313257198287,
+        "sse50": 29.12009199318987,
+        "hits005": 451981,
+        "hits010": 465970
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp0",
+        "windows": 128,
+        "sse": 389.0568441041464,
+        "sse50": 18.98413426776412,
+        "hits005": 435391,
+        "hits010": 450441
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp1",
+        "windows": 102,
+        "sse": 361.98236805391355,
+        "sse50": 20.804195949868802,
+        "hits005": 348495,
+        "hits010": 358722
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp2",
+        "windows": 138,
+        "sse": 519.542893516922,
+        "sse50": 30.68295254990863,
+        "hits005": 471079,
+        "hits010": 485380
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp3",
+        "windows": 134,
+        "sse": 563.3187839209045,
+        "sse50": 31.63152767483732,
+        "hits005": 454959,
+        "hits010": 469961
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp4",
+        "windows": 136,
+        "sse": 556.3758442775036,
+        "sse50": 33.199815790337446,
+        "hits005": 462940,
+        "hits010": 477173
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp5",
+        "windows": 138,
+        "sse": 619.6566763408075,
+        "sse50": 36.950689080478654,
+        "hits005": 469223,
+        "hits010": 483894
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp6",
+        "windows": 134,
+        "sse": 597.9182993006755,
+        "sse50": 33.30480869033064,
+        "hits005": 454193,
+        "hits010": 469176
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp7",
+        "windows": 137,
+        "sse": 685.7591003821436,
+        "sse50": 39.5791351077951,
+        "hits005": 463080,
+        "hits010": 478918
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp8",
+        "windows": 113,
+        "sse": 539.6108979797613,
+        "sse50": 32.134103531991634,
+        "hits005": 384141,
+        "hits010": 395445
+      },
+      {
+        "trial": "/woodBarTape/Pose_65_15_55/NoSlip/Exp9",
+        "windows": 128,
+        "sse": 665.9340533696887,
+        "sse50": 37.22581320415823,
+        "hits005": 433081,
+        "hits010": 447002
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp0",
+        "windows": 131,
+        "sse": 601.4965121417442,
+        "sse50": 15.697557770650729,
+        "hits005": 443265,
+        "hits010": 458886
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp1",
+        "windows": 136,
+        "sse": 669.8240125096781,
+        "sse50": 16.26727181095349,
+        "hits005": 460352,
+        "hits010": 475502
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp2",
+        "windows": 126,
+        "sse": 663.2381148934443,
+        "sse50": 17.10403508506425,
+        "hits005": 425878,
+        "hits010": 440216
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp3",
+        "windows": 134,
+        "sse": 578.9415608525545,
+        "sse50": 15.843751073259517,
+        "hits005": 453083,
+        "hits010": 468951
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp4",
+        "windows": 141,
+        "sse": 667.0428301062458,
+        "sse50": 16.289273530512787,
+        "hits005": 476779,
+        "hits010": 493002
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp5",
+        "windows": 134,
+        "sse": 584.5042790325226,
+        "sse50": 15.36506017503994,
+        "hits005": 452335,
+        "hits010": 469162
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 591.8867091185084,
+        "sse50": 14.530642442680811,
+        "hits005": 447879,
+        "hits010": 462196
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp7",
+        "windows": 135,
+        "sse": 626.385144705927,
+        "sse50": 15.347561101529775,
+        "hits005": 457142,
+        "hits010": 472836
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp8",
+        "windows": 133,
+        "sse": 685.3721707799392,
+        "sse50": 18.052439721060267,
+        "hits005": 451040,
+        "hits010": 465311
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_0_90/NoSlip/Exp9",
+        "windows": 138,
+        "sse": 772.8595368185502,
+        "sse50": 22.26572485064067,
+        "hits005": 465588,
+        "hits010": 481314
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp0",
+        "windows": 130,
+        "sse": 43.19345804162568,
+        "sse50": 0.7250109494096865,
+        "hits005": 464464,
+        "hits010": 467310
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp1",
+        "windows": 132,
+        "sse": 131.58006338164333,
+        "sse50": 2.806308274351192,
+        "hits005": 463598,
+        "hits010": 472084
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp2",
+        "windows": 127,
+        "sse": 128.20290034046695,
+        "sse50": 2.748266610139298,
+        "hits005": 446639,
+        "hits010": 454007
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp3",
+        "windows": 107,
+        "sse": 110.73686952474365,
+        "sse50": 2.0633643246370985,
+        "hits005": 375744,
+        "hits010": 382401
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp4",
+        "windows": 129,
+        "sse": 131.1887485532271,
+        "sse50": 3.051929691184277,
+        "hits005": 453117,
+        "hits010": 461349
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp5",
+        "windows": 133,
+        "sse": 149.3175831418455,
+        "sse50": 3.1118065853519417,
+        "hits005": 467493,
+        "hits010": 475116
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp6",
+        "windows": 132,
+        "sse": 131.03128503649233,
+        "sse50": 2.9097714713174194,
+        "hits005": 464077,
+        "hits010": 472036
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp7",
+        "windows": 136,
+        "sse": 140.54269485454043,
+        "sse50": 3.0994636554371144,
+        "hits005": 478065,
+        "hits010": 486125
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp8",
+        "windows": 99,
+        "sse": 103.0991398715309,
+        "sse50": 1.9854004843911583,
+        "hits005": 347398,
+        "hits010": 353844
+      },
+      {
+        "trial": "/woodBarTape/Pose_75_15_90/NoSlip/Exp9",
+        "windows": 130,
+        "sse": 102.88294523370992,
+        "sse50": 2.1812212017236003,
+        "hits005": 457898,
+        "hits010": 465739
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp0",
+        "windows": 124,
+        "sse": 400.9415613260555,
+        "sse50": 15.003710901041329,
+        "hits005": 421550,
+        "hits010": 440872
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp1",
+        "windows": 117,
+        "sse": 292.3742738134552,
+        "sse50": 11.463921857882891,
+        "hits005": 398366,
+        "hits010": 417031
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp2",
+        "windows": 134,
+        "sse": 653.9407036305802,
+        "sse50": 25.818652931937347,
+        "hits005": 454890,
+        "hits010": 476011
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp3",
+        "windows": 132,
+        "sse": 373.0097387760676,
+        "sse50": 14.60404061201482,
+        "hits005": 450218,
+        "hits010": 470265
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp4",
+        "windows": 134,
+        "sse": 285.2526609213341,
+        "sse50": 11.689516228906715,
+        "hits005": 463715,
+        "hits010": 478651
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp5",
+        "windows": 135,
+        "sse": 292.0741988459618,
+        "sse50": 11.600062258093734,
+        "hits005": 460155,
+        "hits010": 481154
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp6",
+        "windows": 124,
+        "sse": 217.47512266178322,
+        "sse50": 9.143680650582176,
+        "hits005": 424462,
+        "hits010": 443150
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp7",
+        "windows": 133,
+        "sse": 354.2190793390663,
+        "sse50": 13.903235757366579,
+        "hits005": 454714,
+        "hits010": 474467
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp8",
+        "windows": 136,
+        "sse": 453.68533169048806,
+        "sse50": 18.224085828627192,
+        "hits005": 462203,
+        "hits010": 483883
+      },
+      {
+        "trial": "/woodBarTape/Pose_85_25_90/NoSlip/Exp9",
+        "windows": 138,
+        "sse": 333.67534216100876,
+        "sse50": 11.090766661796378,
+        "hits005": 471819,
+        "hits010": 490329
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp0",
+        "windows": 136,
+        "sse": 677.1590305816947,
+        "sse50": 16.691451542957232,
+        "hits005": 458707,
+        "hits010": 475397
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp1",
+        "windows": 135,
+        "sse": 738.0292304599596,
+        "sse50": 18.92768932594825,
+        "hits005": 453409,
+        "hits010": 471212
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp2",
+        "windows": 127,
+        "sse": 593.0959723341396,
+        "sse50": 14.816853208696065,
+        "hits005": 428101,
+        "hits010": 444227
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp3",
+        "windows": 129,
+        "sse": 733.1460012045354,
+        "sse50": 16.72580518899603,
+        "hits005": 433592,
+        "hits010": 450187
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp4",
+        "windows": 133,
+        "sse": 707.4417190083893,
+        "sse50": 18.551343322736678,
+        "hits005": 447319,
+        "hits010": 464223
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp5",
+        "windows": 97,
+        "sse": 403.7573939862494,
+        "sse50": 8.548359988693978,
+        "hits005": 328788,
+        "hits010": 339864
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp6",
+        "windows": 131,
+        "sse": 780.5012328477329,
+        "sse50": 20.206301705469556,
+        "hits005": 439190,
+        "hits010": 456257
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp7",
+        "windows": 129,
+        "sse": 703.4740643442585,
+        "sse50": 17.993877929154706,
+        "hits005": 431824,
+        "hits010": 448722
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp8",
+        "windows": 128,
+        "sse": 683.907468812122,
+        "sse50": 14.902396659297626,
+        "hits005": 430306,
+        "hits010": 446015
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp9",
+        "windows": 129,
+        "sse": 402.39942060838956,
+        "sse50": 11.00652330122857,
+        "hits005": 443454,
+        "hits010": 455855
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp0",
+        "windows": 130,
+        "sse": 160.2902834104068,
+        "sse50": 3.158714151942885,
+        "hits005": 455702,
+        "hits010": 463997
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp1",
+        "windows": 126,
+        "sse": 119.99645600641645,
+        "sse50": 2.5704267345978264,
+        "hits005": 442773,
+        "hits010": 450724
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp2",
+        "windows": 133,
+        "sse": 154.51449404564258,
+        "sse50": 3.2915607892385688,
+        "hits005": 466918,
+        "hits010": 475074
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp3",
+        "windows": 142,
+        "sse": 180.876133394139,
+        "sse50": 3.712966736325253,
+        "hits005": 498072,
+        "hits010": 506288
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp4",
+        "windows": 132,
+        "sse": 67.4744946756001,
+        "sse50": 1.2403405322940968,
+        "hits005": 469660,
+        "hits010": 473880
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp5",
+        "windows": 137,
+        "sse": 163.728782061697,
+        "sse50": 3.3038105328559317,
+        "hits005": 479689,
+        "hits010": 488751
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp6",
+        "windows": 135,
+        "sse": 159.4880539845986,
+        "sse50": 3.516240963365531,
+        "hits005": 473163,
+        "hits010": 481700
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp7",
+        "windows": 128,
+        "sse": 126.41265555780711,
+        "sse50": 2.7405459981304525,
+        "hits005": 450163,
+        "hits010": 457495
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp8",
+        "windows": 136,
+        "sse": 151.5102815801984,
+        "sse50": 3.1181451097878865,
+        "hits005": 476800,
+        "hits010": 485612
+      },
+      {
+        "trial": "/woodBarTape/Pose_90_15_90/NoSlip/Exp9",
+        "windows": 98,
+        "sse": 118.55526757571883,
+        "sse50": 2.0684696753387914,
+        "hits005": 343158,
+        "hits010": 349579
+      }
+    ],
+    "traces": {}
+  }
+}

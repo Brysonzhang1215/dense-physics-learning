@@ -32,18 +32,27 @@ def label(delta):
     return "Joint Transformer" if delta < 0 else "T1 + T3"
 
 
-def verdict(d):
+def verdict(c, d):
     first, second = d["delta_mse"]["mean"], d["delta_mse50"]["mean"]
     if first == 0:
-        return "The two models tied on pooled MSE."
-    k, other = ("video", "t13") if first < 0 else ("t13", "video")
+        return "The two models tied on mean squared error across all 50 frames."
+    other = "t13" if first < 0 else "video"
     change = 100 * abs(first) / d[other]["mse"]["mean"]
-    return (
-        f"**{label(first)} had {change:.1f}% lower mean squared error** across all 50 frames. At frame 50 the result was a tie."
+    seeds = [
+        row["seed"]
+        for row in csv_rows("paired", c)
+        if float(row["delta_mse"]) * first > 0
+    ]
+    at50 = (
+        "At frame 50 the result was a tie."
         if second == 0
-        else (
-            f"**{label(first)} had {change:.1f}% lower mean squared error** across all 50 frames. At frame 50, {label(second)} had the lower error."
-        )
+        else f"At frame 50, {label(second)} had the lower mean error."
+    )
+    return (
+        f"**{label(first)} had {change:.1f}% lower MSE than {LABELS[other]}** "
+        f"across all 50 frames. {at50} "
+        f"{label(first)} won overall on {len(seeds)} of {len(SEEDS)} seeds "
+        f"({', '.join(seeds)})."
     )
 
 
@@ -79,6 +88,35 @@ def paired_table(c, d):
     return "\n".join(out)
 
 
+def object_table(c):
+    """Keep position failures on smaller groups visible in the five-object report."""
+    cells = {}
+    for row in csv_rows("trials", c):
+        obj = row["trial"].split("/")[1]
+        v = cells.setdefault(obj, dict(n=0, video=0, t13=0, persistence=0))
+        n = int(row["windows"])
+        v["n"] += n
+        for k in MODELS:
+            v[k] += n * float(row[k + "_mse"])
+    out = [
+        "### Error by object",
+        "",
+        "Each object’s MSE uses all its test windows, with equal weight for each seed.",
+        "",
+        "| Object | Windows | Joint | T1 + T3 | Persistence |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for k, v in cells.items():
+        out.append(
+            "| "
+            + OBJECTS[k]
+            + f" | {v['n']:,} | "
+            + " | ".join(f"{v[model] / v['n']:.6f}" for model in MODELS)
+            + " |"
+        )
+    return "\n".join(out)
+
+
 def failures(c):
     rows = csv_rows("trials", c)
     # These are explicitly post-score diagnostics. Never change the examples.
@@ -110,16 +148,65 @@ def failures(c):
     return "\n\n".join(out)
 
 
+def example_notes():
+    """Highlight individual axes without changing the frozen example sample."""
+    # Interpretations below belong only to the original seed-42 forecasts.
+    if not any(
+        row["name"] == "video_42"
+        and row["sha256"]
+        == "991b0797d758024822a4c0e30745842714fac5a7181ad527bf3d09102a8614e0"
+        for row in csv_rows("compute")
+    ):
+        return {}
+    messages = {
+        "A08": (
+            "Z",
+            "The joint forecast follows the rise in Z while T1 + T3 predicts a fall. Both miss the fall in X.",
+        ),
+        "A10": (
+            "Z",
+            "Z drops by 12,688 counts after the forecast boundary. Both models stay within 125 counts of the last observation at frame 50.",
+        ),
+        "A12": (
+            "Z",
+            "Both models predict too large a drop in Z. Repeating the last reading is closer here.",
+        ),
+        "B02": (
+            "Z",
+            "The observed Z trace is nearly flat at the boundary. Both models miss most of the subsequent 2,870-count fall.",
+        ),
+        "B05": (
+            "Z",
+            "Both forecasts drift down on Z despite a small rise in the measured value.",
+        ),
+        "B11": (
+            "Z",
+            "The joint model captures much of the decline in Z. Both models miss the decline in Y.",
+        ),
+    }
+    notes = {}
+    for row in csv_rows("trajectories"):
+        item = messages.get(row["id"])
+        if item and row["axis"] == item[0] and row["frame"] == "50":
+            notes[row["id"]] = (
+                f"{item[1]} At frame 50, measured {item[0]} was {float(row['actual']):,.0f} counts. "
+                f"The joint forecast was {float(row['video']):,.0f}, T1 + T3 was {float(row['t13']):,.0f} "
+                f"and persistence was {float(row['persistence']):,.0f}."
+            )
+    return notes
+
+
 def report(c, d, examples):
+    notes = example_notes()
     title = "A · Unseen positions" if c == "positions" else "B · Unseen duct tape"
     population = (
         "All five training objects at 14 held-out position groups. The two wood surfaces share ten withheld coordinates. The other four groups come from the brush and both cans."
         if c == "positions"
-        else "Duct tape at 35 coordinates and angles seen on both wood training surfaces. No tape or metal entered training or validation. Tape at held-out or validation coordinates was excluded."
+        else "Duct tape at 35 positions. Every test position and angle was seen together on both wood training surfaces. No tape or metal entered training or validation. Tape at held-out or validation coordinates was excluded."
     )
     out = [
         f"# {title} · 30→50",
-        verdict(d),
+        verdict(c, d),
         f"{population} This report covers {d['windows']:,} windows from {d['trials']} grasps. Median elapsed time at lead 50 was {d['median_ms50']:.2f} ms.",
         "[Low change](#low-change) · [Typical change](#typical-change) · [High change](#high-change) · [Lead curves](#lead-curves) · [Paired errors](#paired-errors) · [Failure cases](#failure-cases) · [Methods](../../VIDEO.md)",
         "## Paired trajectories",
@@ -136,10 +223,12 @@ def report(c, d, examples):
             out.append(
                 f"![{e['id']} {g} observed change on {OBJECTS[e['object']]}, taxel {e['taxel']} in sensor counts]({e['id']}.png)"
             )
+            if e["id"] in notes:
+                out.append(notes[e["id"]])
     out.extend(
         [
             "## Lead curves",
-            "The curves show the mean across seeds 42, 43 and 44. Accuracy counts individual readings within the threshold. Skill is the percentage reduction in MSE relative to repeating the last observation. Negative values mean the predictor lost to persistence.",
+            "The curves show the mean across seeds 42, 43 and 44. Accuracy counts individual readings within the threshold. Skill is the percentage reduction in MSE relative to repeating the last observation. Negative values mean the predictor lost to persistence. Tables show the mean and sample SD across seeds, with a single value for deterministic persistence.",
             "![Accuracy at the 0.05 training SD tolerance](accuracy.png)",
             "![Prediction skill relative to last-reading persistence](skill.png)",
             "Undefined skill at leads " + ", ".join(map(str, d["undefined"])) + "."
@@ -159,6 +248,7 @@ def report(c, d, examples):
                 f"| {LABELS[k]} | {measure(d[k]['skill_pct'], 2, True)} | {measure(d[k]['skill_pct50'], 2, True)} | {d['wins'][k]}/{d['trials']} |"
                 for k in MODELS[:2]
             ),
+            *([object_table(c)] if c == "positions" else []),
             "## Failure cases",
             failures(c),
             "[Trial scores](../trials.csv) · [All leads by seed](../leads_by_seed.csv) · [Examples](../examples.json) · [Trajectory readings](../trajectories.csv) · [Parameter counts and cost](../../VIDEO.md#compute)",

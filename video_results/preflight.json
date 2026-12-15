@@ -1,0 +1,1 @@
+{"split": "87d20d405a3ed0639bd52658a077d70dc4f1c729b406a23a0181098a7690788c", "parameters": {"t13": 16356, "video": 129344}, "train": 318303, "val": 14414, "tolerances": [0.05, 0.1]}
