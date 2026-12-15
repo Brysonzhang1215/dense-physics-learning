@@ -1,5 +1,6 @@
 """Plot the seed 42 comparisons from axis_eval.py and the saved epoch logs."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -28,9 +29,11 @@ STYLES = {
 }
 
 
-def load(root):
+def load(root, horizon=30):
     diagnostics = root / "diagnostics"
     base = json.loads((diagnostics / "persistence.json").read_text())
+    if len(base["lead_mse"]) != horizon or len(base["lead_skill"]) != horizon:
+        raise ValueError("Persistence forecast length does not match --horizon")
     selected = {
         key: diagnostics / f"{key}_42.json"
         for key in STYLES
@@ -42,9 +45,9 @@ def load(root):
     for kind, path in selected.items():
         run = root / path.stem
         if kind == "reference":
-            run = root.parent / "reference"
+            run = root.parent / ("reference" if horizon == 30 else "reference50")
             if not run.exists():
-                run = root.parent / "debug_results/long30/w24"
+                run = root.parent / f"debug_results/long{horizon}/w24"
         score = json.loads(path.read_text())
         rows = [
             json.loads(line) for line in (run / "curve.jsonl").read_text().splitlines()
@@ -52,6 +55,14 @@ def load(root):
         if (
             score["seed"] != 42
             or score["windows"] != base["windows"]
+            or len(score["lead_mse"]) != horizon
+            or len(score["lead_skill"]) != horizon
+            or any(
+                len(e["past"]) != 30
+                or len(e["actual"]) != horizon
+                or len(e["prediction"]) != horizon
+                for e in score["examples"]
+            )
             or (kind != "reference" and kind != score["kind"])
             or [r["epoch"] for r in rows] != list(range(len(rows)))
             or np.argmin([r["val"]["mse"] for r in rows]) != score["epoch"]
@@ -113,9 +124,9 @@ def save(fig, path):
     print(path)
 
 
-def learning(root, scores, curves):
+def learning(root, scores, curves, horizon=30):
     fig, axes = page(
-        "Learning curves for 30-frame forecasts",
+        f"Learning curves for {horizon}-frame forecasts",
         "Seed 42   •   All windows evaluated at fixed weights   •   Rings mark each model’s lowest validation MSE.",
         scores,
     )
@@ -143,10 +154,12 @@ def learning(root, scores, curves):
     save(fig, root / "learning_curves.png")
 
 
-def leads(root, base, scores):
+def leads(root, base, scores, horizon=30):
     all_scores = {"persistence": base, **scores}
     fig, axes = page(
-        "Forecast error by lead time",
+        "Forecast error by lead time"
+        if horizon == 30
+        else f"Forecast error across {horizon} future frames",
         f"Seed 42   •   {base['windows']:,} inner validation windows   •   Each model uses its selected checkpoint at every lead.",
         all_scores,
     )
@@ -157,17 +170,17 @@ def leads(root, base, scores):
     ):
         ax.set_title(title, loc="left", color=INK, weight="bold", pad=10)
         for kind, result in all_scores.items():
-            ax.plot(range(1, 31), result[key], **style(kind))
-        ax.set_xticks([1, 5, 10, 15, 20, 25, 30])
+            ax.plot(range(1, horizon + 1), result[key], **style(kind))
+        ax.set_xticks([1, *range(5, horizon + 1, 5)])
         ax.set_xlabel("Frames ahead", color=MUTED, labelpad=8, fontsize=11)
     axes[1].yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     save(fig, root / "lead_scores.png")
 
 
-def forecasts(root, scores):
+def forecasts(root, scores, horizon=30):
     fig, axes = page(
         "Predictions at eight validation positions",
-        "Seed 42   •   Most active history and channel in each position’s first trial   •   The shaded region shows the next 30 frames.",
+        f"Seed 42   •   Most active history and channel in each position’s first trial   •   The shaded region shows the next {horizon} frames.",
         ["actual", "persistence", *scores],
         rows=4,
     )
@@ -179,9 +192,9 @@ def forecasts(root, scores):
         label = f"{obj}   ({x}, {y})     ·     Taxel {taxel + 1}, {'XYZ'[axis]} axis"
         ax.set_title(label, loc="left", color=INK, fontsize=12, weight="bold", pad=9)
         last = sample["past"][-1]
-        ax.axvspan(0, 30, color="#F0F5FA", zorder=-1)
+        ax.axvspan(0, horizon, color="#F0F5FA", zorder=-1)
         ax.axvline(0, color="#A7B6C4", linewidth=1)
-        ax.plot([0, 30], [last, last], **style("persistence"))
+        ax.plot([0, horizon], [last, last], **style("persistence"))
         for kind, result in scores.items():
             trace = result["examples"][i]
             if any(
@@ -189,9 +202,18 @@ def forecasts(root, scores):
                 for key in ("trial", "channel", "start", "past", "actual")
             ):
                 raise ValueError(f"Different forecast origins for {kind}")
-            ax.plot(range(31), [last, *trace["prediction"]], **style(kind), alpha=0.95)
-        ax.plot(range(-29, 31), sample["past"] + sample["actual"], **style("actual"))
-        ax.set_xticks([-29, -20, -10, 0, 10, 20, 30])
+            ax.plot(
+                range(horizon + 1),
+                [last, *trace["prediction"]],
+                **style(kind),
+                alpha=0.95,
+            )
+        ax.plot(
+            range(-29, horizon + 1),
+            sample["past"] + sample["actual"],
+            **style("actual"),
+        )
+        ax.set_xticks([-29, *range(-20, horizon + 1, 10)])
     for ax in axes[-1]:
         ax.set_xlabel(
             "Frames from last observation", color=MUTED, labelpad=8, fontsize=11
@@ -205,7 +227,7 @@ def forecasts(root, scores):
     save(fig, root / "forecasts.png")
 
 
-def repeatability(root):
+def repeatability(root, horizon=30):
     """Keep uncertainty across fitted seeds separate from differences by location."""
     by_kind = json.loads((root / "comparison.json").read_text())["across_seeds"]
     if not all(k in by_kind for k in ("t1", "t3", "transformer")):
@@ -219,7 +241,9 @@ def repeatability(root):
     fig.text(
         0.048,
         0.93,
-        "What changes across seeds and positions?",
+        "What changes across seeds and positions?"
+        if horizon == 30
+        else f"How do {horizon}-frame forecasts vary across seeds and positions?",
         fontsize=19,
         weight="bold",
         color=INK,
@@ -316,10 +340,14 @@ def repeatability(root):
     save(fig, root / "repeatability.png")
 
 
-def main(root=Path("axis_results")):
-    base, scores, curves = load(root)
+def main(root=None, horizon=30):
+    if horizon not in (30, 50):
+        raise ValueError("Expected a forecast of 30 or 50 frames")
+    if root is None:
+        root = Path("axis_results" if horizon == 30 else "axis50_results")
+    base, scores, curves = load(root, horizon)
     if (root / "comparison.json").exists():
-        repeatability(root)
+        repeatability(root, horizon)
     # Separate follow-up figures keep all model traces legible.
     extra = {"t2", "t4", "t5", "t13"}
     for out, keys in [
@@ -330,10 +358,12 @@ def main(root=Path("axis_results")):
             continue
         out.mkdir(exist_ok=True)
         group = {k: v for k, v in scores.items() if k in keys}
-        learning(out, group, {k: curves[k] for k in group})
-        leads(out, base, group)
-        forecasts(out, group)
+        learning(out, group, {k: curves[k] for k in group}, horizon)
+        leads(out, base, group, horizon)
+        forecasts(out, group, horizon)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--horizon", type=int, choices=(30, 50), default=30)
+    main(horizon=parser.parse_args().horizon)

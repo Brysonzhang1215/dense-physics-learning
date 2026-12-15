@@ -24,3 +24,6 @@ axis_results/*/ready
 !axis_results/models/*.npz
 
 !material_axis_results/material_t13.npz
+
+axis50_results/*/ready
+!axis50_results/models/*.npz

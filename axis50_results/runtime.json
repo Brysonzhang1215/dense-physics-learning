@@ -1,0 +1,51 @@
+{
+  "currency": "USD",
+  "total_cap": 15,
+  "prior_posted": 7.675008874386549,
+  "estimated_new": 4.50248426712963,
+  "estimated_investigation_total": 12.17749314151618,
+  "posted_at_check": 2.7040503448806703,
+  "checked_at": "2026-12-15 14:29:40 UTC",
+  "resources": {
+    "first": {
+      "resource_id": "tufrebb1xst48z",
+      "start_utc": "2026-12-15T11:57:02.729Z",
+      "deleted_utc": "2026-12-15 14:28:52 UTC",
+      "hours": 2.5303530555555556,
+      "compute_usd": 2.2520142194444444,
+      "storage_usd": 0.010543137731481482,
+      "status_after_delete": 404,
+      "posted_usd": 1.3650267319753766
+    },
+    "second": {
+      "resource_id": "r89p89ljqm9d2k",
+      "start_utc": "2026-12-15T11:58:56.613Z",
+      "deleted_utc": "2026-12-15 14:29:02 UTC",
+      "hours": 2.501496388888889,
+      "compute_usd": 2.2263317861111114,
+      "storage_usd": 0.010422901620370371,
+      "status_after_delete": 404,
+      "posted_usd": 1.336523612961173
+    },
+    "vol": {
+      "resource_id": "9a4o3zrv43",
+      "start_utc": "2026-12-15 11:56:58 UTC",
+      "deleted_utc": "2026-12-15 14:29:14 UTC",
+      "hours": 2.537777777777778,
+      "compute_usd": 0,
+      "storage_usd": 0.0031722222222222225,
+      "status_after_delete": 404,
+      "posted_usd": 0.0024999999441206455
+    }
+  },
+  "pricing": "Two on-demand Secure Cloud RTX 4090s, $0.89 per GPU hour. Allow $0.10 per GB-month on each 30 GB container disk and $0.90 per month for the single shared 10 GB network volume, prorated using 720 hours per month. Full creation-to-deletion time includes idle time. Billing is delayed.",
+  "scope": "All 22 runs, setup, both issue 4 requests and all idle time overlap on the same two GPUs. No double counting for concurrent processes.",
+  "cleanup": "First teardown was deferred until complete archive verification. Final waits spanned longer wall time than the polling intervals. After verifying every result, both pods and the volume returned HTTP 204 on deletion and HTTP 404 on independent re-read.",
+  "verification": {
+    "completed_50": 22,
+    "returned_files_50": 206,
+    "returned_files_material": 16,
+    "sha256_50": "a4e980744172844ca13c1505ef1d7565ded67020ce6bdf833d611a5e23f1574f",
+    "sha256_material": "588f2d98d2b3a99aa2dd9df9c83d088e06779f4152ae01953ac47248446d98a1"
+  }
+}

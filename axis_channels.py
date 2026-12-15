@@ -1,7 +1,7 @@
 """Sensitivity of the saved full validation scores to the channel scales."""
 
 from axis_eval import read
-from axis_train import ROOT, verified_data
+from axis_train import WINDOWS, results_root, verified_data
 from run import check, write
 import numpy as np
 import torch
@@ -62,6 +62,12 @@ def summarize(rows, data, sd, scores):
 
 
 if __name__ == "__main__":
-    rows, data, mu, sd, *_ = verified_data()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--horizon", type=int, choices=WINDOWS, default=30)
+    h = parser.parse_args().horizon
+    ROOT = results_root(h)
+    rows, data, mu, sd, *_ = verified_data(h)
     scores = {p.stem: read(p) for p in sorted((ROOT / "diagnostics").glob("*.json"))}
     write(ROOT / "channels.json", summarize(rows, data, sd, scores))

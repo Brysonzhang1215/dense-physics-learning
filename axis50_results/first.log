@@ -1,0 +1,35 @@
+{'raw': {'brush': 510, 'cokeCan': 340, 'metalBar': 340, 'pringlesCan': 710, 'woodBarPaper': 530, 'woodBarTape': 530, 'woodBar': 795}, 'duplicates': [], 'unique': 3755, 'poses': 349, 'frames': 786948, 'lengths': Counter({211: 330, 215: 325, 214: 317, 212: 314, 213: 299, 210: 273, 209: 254, 216: 240, 208: 202, 207: 172, 217: 156, 206: 111, 218: 91, 205: 73, 204: 67, 219: 51, 203: 41, 202: 33, 220: 29, 201: 25, 189: 23, 195: 18, 186: 18, 198: 17, 194: 15, 184: 15, 199: 15, 197: 15, 191: 15, 190: 15, 187: 15, 196: 14, 180: 14, 193: 13, 200: 13, 178: 13, 179: 10, 185: 10, 182: 10, 221: 9, 181: 9, 188: 9, 192: 8, 177: 7, 183: 6, 175: 6, 174: 4, 176: 3, 173: 2, 163: 2, 172: 2, 224: 2, 169: 2, 223: 1, 170: 1, 222: 1}), 'dt_ms': [0.9701251983642578, 8.038997650146484, 9.912490844726562, 12.740392684936513, 62.24226951599121], 'nonpositive': 0, 'over20ms': 436, 'labels': Counter({'NoSlip': 1755, 'Slip_clock': 1020, 'Slip_counterclock': 980}), 'splits': {'train': {'trials': 3210, 'frames': 672845, 'windows': 483455, 'objects': Counter({'woodBar': 750, 'pringlesCan': 660, 'woodBarPaper': 500, 'woodBarTape': 500, 'brush': 480, 'cokeCan': 320})}, 'val': {'trials': 130, 'frames': 27303, 'windows': 19633, 'objects': Counter({'pringlesCan': 30, 'woodBar': 30, 'brush': 20, 'woodBarPaper': 20, 'woodBarTape': 20, 'cokeCan': 10})}, 'A': {'trials': 75, 'frames': 15718, 'windows': 11293, 'objects': Counter({'pringlesCan': 20, 'woodBar': 15, 'brush': 10, 'cokeCan': 10, 'woodBarPaper': 10, 'woodBarTa
+888b7860db95ca6da8d6c98e43a75be521706b5a45969df90adf39d45567faa9  data/raw.npy
+6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac  results/manifest.json
+{"context": 30, "horizon": 50, "device": "NVIDIA GeForce RTX 4090", "torch": "2.8.0+cu128", "cuda": "12.8", "train": 419255, "validation": 17033, "train_trials": 3210, "validation_trials": 130, "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac", "training_frames": 672845, "params": {"transformer": 13860, "t1": 16308, "t3": 13908, "t13": 16356, "shared": 10780, "t2": 16308, "t4": 18732, "t5": 9763}, "usd_per_hour": 0.89, "batch": 256, "updates_per_epoch": 1638, "max_epochs": 30, "patience": 10, "weight_decay": 0.0001, "clip_norm": 1.0, "optimizer": "AdamW", "lr": 0.001, "precision": "float32"}
+first t1_42 2026-12-15T11:58:48Z start
+FITTED
+first t1_42 2026-12-15T12:23:20Z complete
+first t3_43 2026-12-15T12:23:20Z start
+FITTED
+first t3_43 2026-12-15T12:27:25Z complete
+first transformer_43 2026-12-15T12:27:25Z start
+FITTED
+first transformer_43 2026-12-15T12:38:21Z complete
+first t1_44 2026-12-15T12:38:21Z start
+FITTED
+first t1_44 2026-12-15T13:08:01Z complete
+first t2_42 2026-12-15T13:08:01Z start
+FITTED
+first t2_42 2026-12-15T13:13:39Z complete
+first t2_43 2026-12-15T13:13:39Z start
+FITTED
+first t2_43 2026-12-15T13:20:30Z complete
+first t13_44 2026-12-15T13:20:30Z start
+FITTED
+first t13_44 2026-12-15T13:30:31Z complete
+first t4_43 2026-12-15T13:30:31Z start
+FITTED
+first t4_43 2026-12-15T13:46:38Z complete
+first t4_44 2026-12-15T13:46:38Z start
+FITTED
+first t4_44 2026-12-15T13:56:43Z complete
+first t5_43 2026-12-15T13:56:43Z start
+FITTED
+first t5_43 2026-12-15T14:14:04Z complete
+first finished

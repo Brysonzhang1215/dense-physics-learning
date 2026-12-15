@@ -1,0 +1,62 @@
+test_full_horizon_and_common_origins (test_axis50_metrics.FiftyMetricTests.test_full_horizon_and_common_origins) ... ok
+test_incompatible_forecasts_and_indices (test_axis50_metrics.FiftyMetricTests.test_incompatible_forecasts_and_indices) ... ok
+test_matches_include_lead_fifty_only_after_selection (test_axis50_metrics.FiftyNeighborTests.test_matches_include_lead_fifty_only_after_selection) ... ok
+test_reference_checks_use_the_matching_curve (test_axis50_metrics.FiftyNeighborTests.test_reference_checks_use_the_matching_curve) ... ok
+test_checkpoint_resume_and_portable_replay (test_axis50_models.Axis50Tests.test_checkpoint_resume_and_portable_replay) ... ok
+test_counts_persistence_and_finite_updates (test_axis50_models.Axis50Tests.test_counts_persistence_and_finite_updates) ... ok
+test_first_30_leads_match_truncated_weights (test_axis50_models.Axis50Tests.test_first_30_leads_match_truncated_weights) ... ok
+test_invalid_experiment_shapes (test_axis50_models.Axis50Tests.test_invalid_experiment_shapes) ... ok
+test_mixing_and_state_at_frame_50 (test_axis50_models.Axis50Tests.test_mixing_and_state_at_frame_50) ... ok
+test_replay_and_full_horizon_alignment (test_axis50_replay.HorizonTests.test_replay_and_full_horizon_alignment) ... ok
+test_report_uses_matched_origins (test_axis50_replay.HorizonTests.test_report_uses_matched_origins) ... ok
+test_reuse_predictions_only (test_axis50_replay.HorizonTests.test_reuse_predictions_only) ... ok
+test_training_frames_unchanged (test_axis50_replay.HorizonTests.test_training_frames_unchanged) ... ok
+test_causality_gradients_and_updates (test_axis_extensions.ExtensionTests.test_causality_gradients_and_updates) ... ok
+test_checkpoint_and_optimizer_resume (test_axis_extensions.ExtensionTests.test_checkpoint_and_optimizer_resume) ... ok
+test_gru_rollout_stability_and_shared_readout (test_axis_extensions.ExtensionTests.test_gru_rollout_stability_and_shared_readout) ... ok
+test_independence_offsets_and_taxel_permutations (test_axis_extensions.ExtensionTests.test_independence_offsets_and_taxel_permutations) ... ok
+test_parameters_persistence_and_shared_weights (test_axis_extensions.ExtensionTests.test_parameters_persistence_and_shared_weights) ... ok
+test_taxel_order_and_inverse (test_axis_extensions.ExtensionTests.test_taxel_order_and_inverse) ... ok
+test_observables_and_aggregation (test_axis_metrics.AxisMetricTests.test_observables_and_aggregation) ... ok
+test_perfect_prediction_and_paired_groups (test_axis_metrics.AxisMetricTests.test_perfect_prediction_and_paired_groups) ... ok
+test_reject_leakage_invalid_forecasts_and_missing_windows (test_axis_metrics.AxisMetricTests.test_reject_leakage_invalid_forecasts_and_missing_windows) ... ok
+test_zero_variance_and_training_only_thresholds (test_axis_metrics.AxisMetricTests.test_zero_variance_and_training_only_thresholds) ... ok
+test_axis_order_and_round_trip (test_axis_models.AxisModelTests.test_axis_order_and_round_trip) ... ok
+test_causality_and_new_parameters_update (test_axis_models.AxisModelTests.test_causality_and_new_parameters_update) ... ok
+test_cpu_checkpoint_replay_and_resume (test_axis_models.AxisModelTests.test_cpu_checkpoint_replay_and_resume) ... ok
+test_offset_and_batch_controls (test_axis_models.AxisModelTests.test_offset_and_batch_controls) ... ok
+test_parameters_persistence_and_equivalence (test_axis_models.AxisModelTests.test_parameters_persistence_and_equivalence) ... ok
+test_synthetic_cross_axis_dependence (test_axis_models.AxisModelTests.test_synthetic_cross_axis_dependence) ... ok
+test_distances (test_axis_neighbors.NeighborTests.test_distances) ... ok
+test_selection (test_axis_neighbors.NeighborTests.test_selection) ... ok
+test_complete_manifest_and_scaler (test_axis_replay.ReplayTests.test_complete_manifest_and_scaler) ... ok
+test_inference_and_bad_input (test_axis_replay.ReplayTests.test_inference_and_bad_input) ... ok
+test_selected_forecasts (test_axis_replay.ReplayTests.test_selected_forecasts) ... ok
+test_no_lookahead_and_learnable (test_debug.DebugTests.test_no_lookahead_and_learnable) ... ok
+test_flat_input (test_debug.InferenceTests.test_flat_input) ... ok
+test_split (test_debug.InferenceTests.test_split) ... ok
+test_roundtrip (test_long.ForecastTests.test_roundtrip) ... ok
+test_materials (test_long.MaterialSplitTests.test_materials) ... ok
+test_fifty (test_long.RolloutTests.test_fifty) ... ok
+test_open_loop (test_long.RolloutTests.test_open_loop) ... ok
+test_exact_inventory_and_stride_one_starts (test_material_axis.FrozenRolesTests.test_exact_inventory_and_stride_one_starts) ... ok
+test_grouped_validation_and_exact_tape_poses (test_material_axis.FrozenRolesTests.test_grouped_validation_and_exact_tape_poses) ... ok
+test_earliest_validation_minimum_and_replay (test_material_axis.SyntheticFitTests.test_earliest_validation_minimum_and_replay) ... ok
+test_training_only_scaler_and_starts (test_material_axis.SyntheticFitTests.test_training_only_scaler_and_starts) ... ok
+test_all_windows_pooled_only_within_condition (test_material_axis_eval.MaterialMetricsTests.test_all_windows_pooled_only_within_condition) ... ok
+test_irregular_steps_and_manifest_ties (test_material_axis_eval.MaterialMetricsTests.test_irregular_steps_and_manifest_ties) ... ok
+test_trajectories_use_only_observations (test_material_axis_eval.MaterialMetricsTests.test_trajectories_use_only_observations) ... ok
+test_zero_denominator_threshold_and_invalid_inputs (test_material_axis_eval.MaterialMetricsTests.test_zero_denominator_threshold_and_invalid_inputs) ... ok
+test_alignment (test_run.Tests.test_alignment) ... ok
+test_channels (test_run.Tests.test_channels) ... ok
+test_integrity (test_run.Tests.test_integrity) ... ok
+test_eval_chunking (test_transformer.TransformerTests.test_eval_chunking) ... ok
+test_learning (test_transformer.TransformerTests.test_learning) ... ok
+test_long_horizon (test_transformer.TransformerTests.test_long_horizon) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 12.299s
+
+OK
+{"context": 30, "horizon": 50, "device": "cpu", "torch": "2.5.1", "cuda": null, "train": 419255, "validation": 17033, "train_trials": 3210, "validation_trials": 130, "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac", "training_frames": 672845, "params": {"transformer": 13860, "t1": 16308, "t3": 13908, "t13": 16356, "shared": 10780, "t2": 16308, "t4": 18732, "t5": 9763}, "usd_per_hour": 0.0, "batch": 256, "updates_per_epoch": 1638, "max_epochs": 30, "patience": 10, "weight_decay": 0.0001, "clip_norm": 1.0, "optimizer": "AdamW", "lr": 0.001, "precision": "float32"}
+{"context": 30, "horizon": 30, "device": "cpu", "torch": "2.5.1", "cuda": null, "train": 483455, "validation": 19633, "train_trials": 3210, "validation_trials": 130, "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac", "training_frames": 672845, "params": {"transformer": 10380, "t1": 12828, "t3": 10428, "t13": 12876, "shared": 8900, "t2": 12828, "t4": 15252, "t5": 9183}, "usd_per_hour": 0.0, "batch": 256, "updates_per_epoch": 1889, "max_epochs": 30, "patience": 10, "weight_decay": 0.0001, "clip_norm": 1.0, "optimizer": "AdamW", "lr": 0.001, "precision": "float32"}

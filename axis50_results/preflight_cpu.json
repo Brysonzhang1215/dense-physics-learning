@@ -1,0 +1,33 @@
+{
+  "context": 30,
+  "horizon": 50,
+  "device": "cpu",
+  "torch": "2.5.1",
+  "cuda": null,
+  "train": 419255,
+  "validation": 17033,
+  "train_trials": 3210,
+  "validation_trials": 130,
+  "manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "training_frames": 672845,
+  "params": {
+    "transformer": 13860,
+    "t1": 16308,
+    "t3": 13908,
+    "t13": 16356,
+    "shared": 10780,
+    "t2": 16308,
+    "t4": 18732,
+    "t5": 9763
+  },
+  "usd_per_hour": 0.0,
+  "batch": 256,
+  "updates_per_epoch": 1638,
+  "max_epochs": 30,
+  "patience": 10,
+  "weight_decay": 0.0001,
+  "clip_norm": 1.0,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "precision": "float32"
+}

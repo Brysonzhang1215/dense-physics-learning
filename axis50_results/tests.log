@@ -1,0 +1,14 @@
+test_checkpoint_resume_and_portable_replay (test_axis50_models.Axis50Tests.test_checkpoint_resume_and_portable_replay) ... ok
+test_counts_persistence_and_finite_updates (test_axis50_models.Axis50Tests.test_counts_persistence_and_finite_updates) ... ok
+test_first_30_leads_match_truncated_weights (test_axis50_models.Axis50Tests.test_first_30_leads_match_truncated_weights) ... ok
+test_invalid_experiment_shapes (test_axis50_models.Axis50Tests.test_invalid_experiment_shapes) ... ok
+test_mixing_and_state_at_frame_50 (test_axis50_models.Axis50Tests.test_mixing_and_state_at_frame_50) ... ok
+test_full_horizon_and_common_origins (test_axis50_metrics.FiftyMetricTests.test_full_horizon_and_common_origins) ... ok
+test_incompatible_forecasts_and_indices (test_axis50_metrics.FiftyMetricTests.test_incompatible_forecasts_and_indices) ... ok
+test_matches_include_lead_fifty_only_after_selection (test_axis50_metrics.FiftyNeighborTests.test_matches_include_lead_fifty_only_after_selection) ... ok
+test_reference_checks_use_the_matching_curve (test_axis50_metrics.FiftyNeighborTests.test_reference_checks_use_the_matching_curve) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.729s
+
+OK

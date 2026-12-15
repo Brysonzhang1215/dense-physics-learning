@@ -6,7 +6,7 @@ from statistics import mean, stdev
 
 import numpy as np
 from axis_eval import read, curve
-from axis_train import ROOT
+from axis_train import WINDOWS, results_root
 from axis_metrics import paired_interval
 from run import write, check
 
@@ -35,15 +35,17 @@ def pooled(items):
     return out
 
 
-def table(name, rows):
-    with (ROOT / name).open("w", newline="") as f:
+def table(root, name, rows):
+    with (root / name).open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def compare():
-    scores = {p.stem: read(p) for p in sorted((ROOT / "diagnostics").glob("*.json"))}
+def compare(horizon=30):
+    root = results_root(horizon)
+    train_size, val_size = WINDOWS[horizon]
+    scores = {p.stem: read(p) for p in sorted((root / "diagnostics").glob("*.json"))}
     historical = scores["reference"]
     persist = scores["persistence"]
     groups = defaultdict(dict)
@@ -55,10 +57,10 @@ def compare():
         groups[kind][seed] = r
         original = "transformer_" + str(seed)
         base = scores[original]
-        check(name == kind + "_" + str(seed) and r["windows"] == 19633, "coverage")
-        run = ROOT / name
+        check(name == kind + "_" + str(seed) and r["windows"] == val_size, "coverage")
+        run = root / name
         history = curve(run)
-        reference = curve(ROOT / original)
+        reference = curve(root / original)
         bench = read(run / "solo.json")
         probe = read(run / "val.json")
         chosen = history[r["epoch"]]
@@ -70,7 +72,12 @@ def compare():
             vs_persistence=paired_interval(r),
         )
         for row, ref in zip(history, reference):
-            check(row["step"] == ref["step"] == 1889 * row["epoch"], "steps")
+            check(
+                row["step"]
+                == ref["step"]
+                == ((train_size + 255) // 256) * row["epoch"],
+                "steps",
+            )
             matched.append(
                 dict(
                     run=name,
@@ -115,8 +122,8 @@ def compare():
                 fit_seconds=history[-1]["elapsed_seconds"],
             )
         )
-    table("comparison.csv", summary)
-    table("common_steps.csv", matched)
+    table(root, "comparison.csv", summary)
+    table(root, "common_steps.csv", matched)
     for kind, byseed in groups.items():
         ids = sorted(byseed)
         items = [byseed[s] for s in ids]
@@ -162,7 +169,7 @@ def compare():
             + groups["transformer"][seed]["mse"]
         )
     write(
-        ROOT / "comparison.json",
+        root / "comparison.json",
         dict(
             excluded_in_sensitivity=DOMINANT,
             historical_without_top=without_top(historical),
@@ -175,4 +182,8 @@ def compare():
 
 
 if __name__ == "__main__":
-    compare()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--horizon", type=int, choices=WINDOWS, default=30)
+    compare(parser.parse_args().horizon)
