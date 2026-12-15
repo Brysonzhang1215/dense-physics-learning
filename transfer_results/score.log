@@ -1,0 +1,8 @@
+LOCKED robust {'patch': 0.6330979584843762, 'channel': 0.5072944036492025, 'depth': 0.607252151803759, 'robust': 0.4812390463188607}
+positions 42 {'patch': 0.02672995, 'channel': 0.0182238, 'depth': 0.01839646, 'robust': 0.01670882, 'ensemble': 0.01667969}
+tape 42 {'patch': 0.00549409, 'channel': 0.00553371, 'depth': 0.00575003, 'robust': 0.00561794, 'ensemble': 0.00501568}
+positions 43 {'patch': 0.0212314, 'channel': 0.01732199, 'depth': 0.0346003, 'robust': 0.01713304, 'ensemble': 0.01725473}
+tape 43 {'patch': 0.00555463, 'channel': 0.00515354, 'depth': 0.00498642, 'robust': 0.00500842, 'ensemble': 0.00457802}
+positions 44 {'patch': 0.01978938, 'channel': 0.02001613, 'depth': 0.02301644, 'robust': 0.02158912, 'ensemble': 0.01719381}
+tape 44 {'patch': 0.00572228, 'channel': 0.00521688, 'depth': 0.00784622, 'robust': 0.00504331, 'ensemble': 0.00486838}
+SCORING COMPLETE

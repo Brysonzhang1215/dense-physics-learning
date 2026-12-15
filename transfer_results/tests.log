@@ -1,0 +1,12 @@
+test_branch_scales_and_lead_alignment (test_transfer_channel.ChannelTests.test_branch_scales_and_lead_alignment) ... ok
+test_local_and_global_context (test_transfer_channel.ChannelTests.test_local_and_global_context) ... ok
+test_shape_and_persistence (test_transfer_channel.ChannelTests.test_shape_and_persistence) ... ok
+test_taxel_permutation_and_dropout (test_transfer_channel.ChannelTests.test_taxel_permutation_and_dropout) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.039s
+
+OK
+888b7860db95ca6da8d6c98e43a75be521706b5a45969df90adf39d45567faa9  data/raw.npy
+b7fa371264c989cf0567a75eb659c4b6505442de1b6595490fd94297fd082011  data/ms.npy
+6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac  results/manifest.json

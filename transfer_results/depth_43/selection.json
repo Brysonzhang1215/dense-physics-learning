@@ -1,0 +1,10 @@
+{
+  "kind": "depth",
+  "seed": 43,
+  "step": 3584,
+  "score": 0.502586393778128,
+  "validation_mse": 0.017321722423523218,
+  "stopped": 5120,
+  "seconds": 32.7785171919968,
+  "sha256": "83a04aabc6388b8166401acb3df350998e0807bfab6db15db266de4287fa935a"
+}

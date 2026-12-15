@@ -1,0 +1,36 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "location": "EU-RO-1",
+  "cloud": "Secure",
+  "stock": "LOW",
+  "template": "runpod-torch-v280",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "rate_usd_hour": 0.89,
+  "disk_gb": 30,
+  "disk_usd_month": 3,
+  "network_volume_gb": 10,
+  "network_usd_month": 0.9,
+  "pod_start": "2026-12-15T21:53:40.401Z",
+  "pod_removed": "2026-12-15 21:58:20 UTC",
+  "pod_verified_http": 404,
+  "volume_start": "2026-12-15 21:53:06 UTC",
+  "volume_removed": "2026-12-15 21:58:26 UTC",
+  "volume_verified_http": 404,
+  "estimated_usd": 0.06955780717592593,
+  "pod_billing": {
+    "cpuAmount": 0,
+    "diskAmount": 0,
+    "gpuAmount": 0,
+    "totalAmount": 0
+  },
+  "volume_billing": {
+    "highPerformanceAmount": 0,
+    "standardAmount": 0,
+    "totalAmount": 0
+  },
+  "posted_usd": 0,
+  "checked_utc": "2026-12-15 22:04:05 UTC",
+  "verified_files": 60,
+  "archive_sha256": "a5f7c49cd80849c3996360a83361b56c16ca507ca4d9fab9e81b7e4c9594dcdb",
+  "note": "Rental estimate uses wall time including preparation and retrieval and 720 hours per month. Posted amounts can lag. Zero at the check time does not mean a free rental."
+}
