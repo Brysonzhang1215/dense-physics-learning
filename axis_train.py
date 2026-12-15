@@ -26,13 +26,31 @@ COUNTS = dict(
 )
 
 
-def args_for(kind, seed=42, mode="fit", partner=None):
+WINDOWS = {30: (483455, 19633), 50: (419255, 17033)}
+COUNTS50 = dict(
+    transformer=13860,
+    shared=10780,
+    t1=16308,
+    t2=16308,
+    t3=13908,
+    t13=16356,
+    t4=18732,
+    t5=9763,
+)
+
+
+def results_root(horizon):
+    check(horizon in WINDOWS, "unexpected horizon")
+    return ROOT if horizon == 30 else Path("axis50_results")
+
+
+def args_for(kind, seed=42, mode="fit", partner=None, horizon=30):
     return argparse.Namespace(
         name=f"{kind}_{seed}",
         kind=kind,
         seed=seed,
         i=30,
-        h=30,
+        h=horizon,
         width=WIDTH[kind],
         lr=0.001,
         epochs=30,
@@ -43,35 +61,36 @@ def args_for(kind, seed=42, mode="fit", partner=None):
     )
 
 
-def verified_data():
+def verified_data(horizon=30):
     raw, rows, sha = load()
     check(sha == trainer.MANIFEST, "manifest changed")
     rows = [r for r in rows if r["split"] in ("train", "val")]
     data, mu, sd = scale(raw, rows, ["train"])
-    train, val = [starts(rows, [k], 30, 30) for k in ("train", "val")]
-    check((len(train), len(val)) == (483455, 19633), "window count")
+    train, val = [starts(rows, [k], 30, horizon) for k in ("train", "val")]
+    check((len(train), len(val)) == WINDOWS[horizon], "window count")
     from axis_metrics import _validate_indices
 
-    _validate_indices(rows, train, val, len(data))
+    _validate_indices(rows, train, val, len(data), horizon)
     for ids in (train, val):
-        x, y = batch(data, ids[::1000], 30, 30)
+        x, y = batch(data, ids[::1000], 30, horizon)
         check(
             torch.equal(x[:, -1], data[ids[::1000] + 29])
             and torch.equal(y[:, 0], data[ids[::1000] + 30])
-            and torch.equal(y[:, -1], data[ids[::1000] + 59]),
+            and torch.equal(y[:, -1], data[ids[::1000] + 29 + horizon]),
             "misalignment",
         )
     return rows, data, mu, sd, train, val
 
 
-def preflight():
-    rows, data, mu, sd, train, val = verified_data()
+def preflight(horizon=30):
+    root = results_root(horizon)
+    rows, data, mu, sd, train, val = verified_data(horizon)
     check(torch.isfinite(mu).all() and (sd > 0).all(), "invalid scaler")
     sizes = {
-        k: sum(p.numel() for p in build(k, 30, 30, v).parameters())
+        k: sum(p.numel() for p in build(k, 30, horizon, v).parameters())
         for k, v in WIDTH.items()
     }
-    check(sizes == COUNTS, "model size changed")
+    check(sizes == (COUNTS if horizon == 30 else COUNTS50), "model size changed")
     # Independently compare the scaler to a direct pass over training frames.
     arr, _, _ = load()
     ids = starts(rows, ["train"], 1, 0)
@@ -80,6 +99,8 @@ def preflight():
     torch.testing.assert_close(frames.std(0, unbiased=False), sd)
     torch.testing.assert_close(data[ids] * sd.float() + mu.float(), arr[ids])
     record = dict(
+        context=30,
+        horizon=horizon,
         device=torch.cuda.get_device_name() if D == "cuda" else "cpu",
         torch=str(torch.__version__),
         cuda=torch.version.cuda,
@@ -102,21 +123,23 @@ def preflight():
         precision="float32",
     )
     print(json.dumps(record))
-    ROOT.mkdir(exist_ok=True)
-    write(ROOT / ("preflight_" + D + ".json"), record)
+    root.mkdir(exist_ok=True)
+    write(root / ("preflight_" + D + ".json"), record)
 
 
 class LogEpoch:
-    cuts = None
+    def __init__(self, horizon=30):
+        self.cuts = None
+        self.horizon = horizon
 
     @torch.inference_mode()
     def __call__(self, r, model, data, train, val):
         from axis_metrics import score_epoch, train_thresholds
 
         if self.cuts is None:
-            self.cuts = train_thresholds(data, train)
+            self.cuts = train_thresholds(data, train, self.horizon)
         r["validation_details"] = score_epoch(
-            model, data, train, val, thresholds=self.cuts
+            model, data, train, val, thresholds=self.cuts, horizon=self.horizon
         )
         np.testing.assert_allclose(
             r["validation_details"]["lead_mse"], r["val"]["lead_mse"], rtol=2e-4
@@ -129,20 +152,22 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--mode", choices=["fit", "solo", "pair"], default="fit")
     parser.add_argument("--partner")
+    parser.add_argument("--horizon", type=int, default=30, choices=WINDOWS)
     p = parser.parse_args()
+    root = results_root(p.horizon)
     if D == "cuda":
         trainer.RATE = float(os.environ["GPU_RATE"])
         check(0 < trainer.RATE <= 2.0, "hourly rate outside approved range")
     if p.kind == "preflight":
-        return preflight()
-    trainer.ROOT = ROOT
-    a = args_for(p.kind, p.seed, p.mode, p.partner)
+        return preflight(p.horizon)
+    trainer.ROOT = root
+    a = args_for(p.kind, p.seed, p.mode, p.partner, p.horizon)
     check(
-        (ROOT / "preflight_cuda.json").is_file() and D == "cuda",
+        (root / "preflight_cuda.json").is_file() and D == "cuda",
         "run CUDA preflight first",
     )
     if p.mode == "fit":
-        cost = json.loads((ROOT / a.name / "solo.json").read_text())
+        cost = json.loads((root / a.name / "solo.json").read_text())
         check(
             cost["updates"] == 512
             and cost["windows_s"] > 0
@@ -150,7 +175,7 @@ def main():
             < torch.cuda.get_device_properties(0).total_memory * 0.88,
             "benchmark gate",
         )
-    trainer.train(a, epoch_hook=LogEpoch())
+    trainer.train(a, epoch_hook=LogEpoch(p.horizon))
 
 
 if __name__ == "__main__":

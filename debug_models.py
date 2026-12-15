@@ -84,13 +84,13 @@ def build(kind, i, h, width=None):
     if kind in ("t1", "t3", "t13", "t2", "t4", "t5"):
         from axis_models import build_variant
 
-        if (i, h, width or 24) != (30, 30, 24):
-            raise ValueError("Issue 3 uses 30 inputs, 30 forecasts and width 24")
+        if i != 30 or h not in (30, 50) or width not in (None, 24):
+            raise ValueError("Expected 30 inputs, 30 or 50 forecasts and width 24")
         if kind in ("t2", "t4", "t5"):
             from axis_extensions import build_extension
 
-            return build_extension(kind)
-        return build_variant(kind)
+            return build_extension(kind, horizon=h)
+        return build_variant(kind, horizon=h)
     if kind == "transformer":
         from tactile_transformer import TactileTransformer
 

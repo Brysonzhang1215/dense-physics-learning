@@ -1,4 +1,4 @@
-"""Inner validation for the 30→30 experiments. All errors use training-standardised units."""
+"""Inner validation for the 30→30 and 30→50 experiments. All errors use training-standardised units."""
 
 from collections import defaultdict
 
@@ -18,8 +18,10 @@ def _position(row):
     return f"{label}/{row['x']}/{row['y']}"
 
 
-def _validate_indices(rows, train_idx, val_idx, length):
+def _validate_indices(rows, train_idx, val_idx, length, horizon=30):
     """Require the actual complete set of within-trial starts in manifest order."""
+    check(horizon in (30, 50), "expected 30 or 50 future frames")
+    span = 30 + horizon
     positions = {}
     end = 0
     validation = []
@@ -31,7 +33,7 @@ def _validate_indices(rows, train_idx, val_idx, length):
                 positions.setdefault(_position(row), role) == role, "position leakage"
             )
         expected = np.concatenate(
-            [np.arange(r["start"], r["start"] + r["n"] - 59) for r in selected]
+            [np.arange(r["start"], r["start"] + r["n"] - span + 1) for r in selected]
         )
         check(
             len(idx) and np.array_equal(idx.cpu().numpy(), expected), f"{role} windows"
@@ -43,7 +45,8 @@ def _validate_indices(rows, train_idx, val_idx, length):
         if r["split"] not in ("train", "val"):
             continue
         check(
-            r["n"] >= 60 and r["start"] >= end, "short, overlapping or unordered trials"
+            r["n"] >= span and r["start"] >= end,
+            "short, overlapping or unordered trials",
         )
         end = r["start"] + r["n"]
         check(end <= length and r["id"] not in ids, "trial bounds or duplicate ID")
@@ -62,10 +65,11 @@ def _features(x, y):
 
 
 @torch.inference_mode()
-def train_thresholds(data, train_idx):
+def train_thresholds(data, train_idx, horizon=30):
     """Training-only median and 90th-percentile cutoffs, streamed in bounded batches."""
+    check(horizon in (30, 50), "expected 30 or 50 future frames")
     features = torch.cat(
-        [_features(*batch(data, b, 30, 30)) for b in train_idx.split(1024)]
+        [_features(*batch(data, b, 30, horizon)) for b in train_idx.split(1024)]
     )
     values = features.cpu().numpy()
     check(np.isfinite(values).all(), "nonfinite training window")
@@ -129,11 +133,11 @@ def paired_interval(candidate, reference=None):
     )
 
 
-def _groups(validation, table):
+def _groups(validation, table, horizon):
     trials, positions = {}, defaultdict(list)
     start = 0
     for r in validation:
-        n = r["n"] - 59
+        n = r["n"] - (30 + horizon) + 1
         stats = table[start : start + n]
         trials[r["id"]] = _summary(n, stats.mean(0))
         positions[_position(r)].append(stats)
@@ -185,24 +189,29 @@ def _subsets(table, features, thresholds):
 
 
 @torch.inference_mode()
-def score_epoch(predict, data, train_idx, val_idx, thresholds=None):
-    """Scalar inner-validation scores. Optionally pass cached train_thresholds."""
+def score_epoch(predict, data, train_idx, val_idx, thresholds=None, horizon=30):
+    """Scalar inner-validation scores. Only reuse train_thresholds for the same horizon."""
     if thresholds is None:
-        thresholds = train_thresholds(data, train_idx)
-    return _evaluate(predict, data, val_idx, thresholds)
+        thresholds = train_thresholds(data, train_idx, horizon)
+    return _evaluate(predict, data, val_idx, thresholds, horizon=horizon)
 
 
 @torch.inference_mode()
-def score(model, data, rows, train_idx, val_idx):
-    """Evaluate all 30→30 validation windows. Pass an eval-mode callable."""
+def score(model, data, rows, train_idx, val_idx, horizon=30):
+    """Evaluate all validation windows for the requested horizon. Pass an eval-mode callable."""
     check(data.ndim == 2 and data.shape[1] == 72, "expected taxel-major XYZ")
-    validation = _validate_indices(rows, train_idx, val_idx, len(data))
+    validation = _validate_indices(rows, train_idx, val_idx, len(data), horizon)
     return _evaluate(
-        model, data, val_idx, train_thresholds(data, train_idx), validation
+        model,
+        data,
+        val_idx,
+        train_thresholds(data, train_idx, horizon),
+        validation,
+        horizon,
     )
 
 
-def _evaluate(model, data, val_idx, thresholds, validation=None):
+def _evaluate(model, data, val_idx, thresholds, validation=None, horizon=30):
     """Tolerance is scalar absolute error <= cutoff over all forecast elements.
 
     Change R² pools scalar targets y - x_last and centres on their pooled mean.
@@ -211,13 +220,14 @@ def _evaluate(model, data, val_idx, thresholds, validation=None):
     is incorrect on that subset. Undefined scores are JSON nulls.
     """
     check(not getattr(model, "training", False), "model must be in eval mode")
+    check(horizon in (30, 50), "expected 30 or 50 future frames")
     device = data.device
-    sums = torch.zeros(3, 30, 72, device=device, dtype=torch.float64)
+    sums = torch.zeros(3, horizon, 72, device=device, dtype=torch.float64)
     counts = torch.zeros(len(TOLERANCES) + 2, device=device, dtype=torch.int64)
     moments = sums.new_zeros(2)
     features, window_errors = [], []
     for b in val_idx.split(256):
-        x, y = batch(data, b, 30, 30)
+        x, y = batch(data, b, 30, horizon)
         p = model(x)
         check(p.shape == y.shape and torch.isfinite(p).all(), "invalid forecast")
         change = y - x[:, -1:]
@@ -237,7 +247,7 @@ def _evaluate(model, data, val_idx, thresholds, validation=None):
         moments[0] += target.sum()
         moments[1] += target.square().sum()
     n = len(val_idx)
-    size = n * 30 * 72
+    size = n * horizon * 72
     values = sums.cpu().numpy() / n
     check(np.isfinite(values).all(), "invalid validation metrics")
     counts = counts.tolist()
@@ -259,9 +269,15 @@ def _evaluate(model, data, val_idx, thresholds, validation=None):
     scores["lead_mae"] = absolute.tolist()
     scores["lead_skill"] = [_ratio(m, p) for m, p in zip(lead, base)]
     scores["bands"] = {
-        f"{i+1}-{i+10}": _summary(n, values[:, i : i + 10].mean((1, 2)))
-        for i in (0, 10, 20)
+        f"{i + 1}-{i + 10}": _summary(n, values[:, i : i + 10].mean((1, 2)))
+        for i in range(0, horizon, 10)
     }
+    if horizon == 50:
+        # Both ranges use precisely the same eligible 80-frame windows.
+        scores["lead_ranges"] = {
+            "1-30": _summary(n, values[:, :30].mean((1, 2))),
+            "31-50": _summary(n, values[:, 30:].mean((1, 2))),
+        }
     if validation is None:
         low = table[:, 2] <= thresholds["dynamics_median_mse"]
         for name, mask in (("low_mse", low), ("high_mse", ~low)):
@@ -275,7 +291,7 @@ def _evaluate(model, data, val_idx, thresholds, validation=None):
     scores["taxel"] = {
         str(i + 1): _summary(n, v) for i, v in enumerate(channel.mean(2).T)
     }
-    scores["trials"], scores["positions"] = _groups(validation, table)
+    scores["trials"], scores["positions"] = _groups(validation, table, horizon)
     scores["subsets"] = _subsets(table, features, thresholds)
     scores["low_mse"] = scores["subsets"]["low"]["mse"]
     scores["high_mse"] = scores["subsets"]["high"]["mse"]

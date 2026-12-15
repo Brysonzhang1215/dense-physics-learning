@@ -1,4 +1,4 @@
-"""Offline checks of the material split, training stages and replay safeguards."""
+"""Offline tests of the five-object 30→50 split, scaler and checkpoint replay."""
 
 from contextlib import redirect_stdout
 import hashlib
@@ -16,141 +16,200 @@ from material_axis_eval import TOLERANCE
 import run
 
 
-class MaterialProtocolTests(unittest.TestCase):
-    @unittest.skipUnless(Path("results/manifest.json").is_file(), "requires manifest")
-    def test_frozen_positions_and_surfaces(self):
-        manifest = Path("results/manifest.json").read_bytes()
-        rows, inner, meta = study.partition(json.loads(manifest))
-        self.assertEqual(hashlib.sha256(manifest).hexdigest(), meta["source_manifest"])
-        self.assertEqual(
-            meta["roles_sha256"],
-            "26259ab997df5aa6021551cd43ec71a290f803c9ef6c32cfdb2fb2eb1e2fe043",
-        )
-        self.assertEqual(
-            meta["inner_sha256"],
-            "df4321a9ba71efca4509fa268e142764a6f4f26380d9a5404c90e2f069b53e19",
-        )
-        self.assertEqual((meta["seed"], meta["validation_seed"]), (42, 43))
-        self.assertEqual((meta["tolerance_sd"], TOLERANCE), (0.1, 0.1))
-        pool = [r for r in rows if r["split"] == "train"]
-        self.assertEqual({r["object"] for r in pool}, {"woodBar", "woodBarPaper"})
-        self.assertEqual([r["id"] for r in pool], [r["id"] for r in inner])
-        fit = [r for r in inner if r["split"] == "train"]
-        val = [r for r in inner if r["split"] == "val"]
-        self.assertEqual((len(fit), len(val), len(pool)), (925, 100, 1025))
-        self.assertEqual(
-            [sum(r["n"] - 59 for r in group) for group in (fit, val, pool)],
-            [138769, 14837, 153606],
-        )
-        xy = {study.position(r) for r in fit}
-        valid = {study.position(r) for r in val}
-        held = set(meta["held_xy"])
-        self.assertEqual((len(xy), len(valid), len(held)), (33, 4, 10))
-        self.assertEqual(len(xy | valid | held), 47)
-        for role in ("wood", "paper", "tape_new"):
-            self.assertEqual(
-                {study.position(r) for r in rows if r["split"] == role}, held
-            )
-        poses = {(*study.position(r), r["angle"]) for r in pool}
-        self.assertEqual(
-            {
-                (*study.position(r), r["angle"])
-                for r in rows
-                if r["split"] == "tape_familiar"
-            },
-            poses,
-        )
+MANIFEST = Path("results/manifest.json")
+FIVE = {"woodBar", "woodBarPaper", "brush", "cokeCan", "pringlesCan"}
 
+
+@unittest.skipUnless(MANIFEST.is_file(), "requires trial manifest")
+class FrozenRolesTests(unittest.TestCase):
     def setUp(self):
-        # Two eligible starts per trial, with very different non-training values.
-        self.rows = [
-            dict(id=str(i), start=61 * i, n=61, split=s)
-            for i, s in enumerate(("train", "val", "metal", "train"))
-        ]
-        self.raw = torch.randn(244, 72, generator=torch.Generator().manual_seed(7))
-        self.raw[61:122] += 10
-        self.raw[122:183] -= 1000
+        self.source = json.loads(MANIFEST.read_bytes())
+        self.rows, self.meta = study.partition(self.source)
 
     @patch.object(run, "D", "cpu")
-    def test_scaler_counts_each_training_frame_once(self):
-        data, mean, sd, starts, frames = study.training_data(self.raw, self.rows)
-        direct = torch.cat((self.raw[:61], self.raw[183:])).double()
-        self.assertEqual(frames, 122)
-        self.assertEqual(starts.tolist(), [0, 1, 183, 184])
-        torch.testing.assert_close(mean, direct.mean(0))
-        torch.testing.assert_close(sd, direct.std(0, unbiased=False))
-        torch.testing.assert_close(data, (self.raw - mean.float()) / sd.float())
+    def test_exact_inventory_and_stride_one_starts(self):
+        self.assertEqual(
+            hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
+            self.meta["source_manifest"],
+        )
+        self.assertEqual(
+            self.meta["roles_sha256"],
+            "87d20d405a3ed0639bd52658a077d70dc4f1c729b406a23a0181098a7690788c",
+        )
+        self.assertEqual((self.meta["tolerance_sd"], TOLERANCE), (0.1, 0.1))
+        self.assertEqual(
+            (self.meta["seed"], self.meta["patience"], self.meta["epochs"]),
+            (42, 10, 30),
+        )
+        self.assertEqual(
+            (self.meta["i"], self.meta["h"], self.meta["params"]), (30, 50, 16356)
+        )
+        for role, trials, frames, windows in [
+            ("train", 2435, 510668, 318303),
+            ("val", 110, 23104, 14414),
+            ("positions", 340, 71106, 44246),
+            ("tape", 390, 81637, 50827),
+            ("exclude_tape", 140, 29351, 18291),
+            ("exclude_metal", 340, 71082, 44222),
+        ]:
+            with self.subTest(role=role):
+                rows = [r for r in self.rows if r["split"] == role]
+                self.assertEqual(
+                    (len(rows), sum(r["n"] for r in rows)), (trials, frames)
+                )
+                idx = run.starts(rows, [role], 30, 50)
+                self.assertEqual(len(idx), windows)
+                expected = [r["start"] + i for r in rows for i in range(r["n"] - 79)]
+                self.assertTrue(torch.equal(idx, torch.tensor(expected)))
 
-    def test_validation_only_duration_and_refit_provenance(self):
-        inner = [r for r in self.rows if r["split"] != "metal"]
-        rows = [dict(r, split="train") if r["split"] == "val" else r for r in self.rows]
-        meta = dict(roles_sha256=study.digest(rows), inner_sha256=study.digest(inner))
-        # The untrained epoch is ineligible. Training prefers epoch 3, validation
-        # ties at epochs 2 and 3, so the refit must use exactly two passes.
-        losses = iter([4, 0, 3, 2, 2, 1, 1, 1, 4, 3, 2])
+    def test_grouped_validation_and_exact_tape_poses(self):
+        groups = {}
+        for role, n in (("train", 160), ("val", 8), ("positions", 14)):
+            rows = [r for r in self.rows if r["split"] == role]
+            self.assertEqual({r["object"] for r in rows}, FIVE)
+            groups[role] = {
+                (
+                    "wood" if r["object"].startswith("wood") else r["object"],
+                    r["x"],
+                    r["y"],
+                )
+                for r in rows
+            }
+            self.assertEqual(len(groups[role]), n)
+        self.assertEqual(len(set.union(*groups.values())), 160 + 8 + 14)
+        self.assertEqual(
+            {r["id"] for r in self.rows if r["split"] == "val"},
+            {
+                r["id"]
+                for r in self.source
+                if r["split"] == "val" and r["object"] in FIVE
+            },
+        )
+        self.assertTrue(
+            all(
+                (r["object"] == "metalBar") == (r["split"] == "exclude_metal")
+                for r in self.rows
+            )
+        )
+
+        def poses(obj, role):
+            return [
+                (r["x"], r["y"], r["angle"])
+                for r in self.rows
+                if r["object"] == obj and r["split"] == role
+            ]
+
+        trained = set(poses("woodBar", "train"))
+        self.assertEqual(len(trained), 39)
+        self.assertEqual(trained, set(poses("woodBarPaper", "train")))
+        self.assertEqual(trained, set(poses("woodBarTape", "tape")))
+        excluded = poses("woodBarTape", "exclude_tape")
+        self.assertTrue(trained.isdisjoint(excluded))
+        self.assertEqual(len(excluded), 140)
+        for role, n in (("positions", 120), ("val", 20)):
+            held = set(poses("woodBar", role))
+            self.assertEqual(sum(p in held for p in excluded), n)
+
+
+class SyntheticFitTests(unittest.TestCase):
+    def setUp(self):
+        roles = (
+            "train",
+            "val",
+            "positions",
+            "tape",
+            "exclude_metal",
+            "exclude_tape",
+            "train",
+        )
+        self.rows = [
+            dict(id=str(i), start=81 * i, n=81, split=s) for i, s in enumerate(roles)
+        ]
+        self.raw = torch.randn(
+            81 * len(roles), 72, generator=torch.Generator().manual_seed(7)
+        )
+        self.raw[81:-81] += 10
+        self.meta = dict(roles_sha256=study.digest(self.rows), i=30, h=50)
+        self.counts = {"train": (2, 162, 4), "val": (1, 81, 2)}
+
+    @patch.object(run, "D", "cpu")
+    def test_training_only_scaler_and_starts(self):
+        with (
+            patch.object(
+                study,
+                "load",
+                return_value=(self.raw, self.rows, study.trainer.MANIFEST),
+            ),
+            patch.object(study, "partition", return_value=(self.rows, self.meta)),
+            patch.object(study, "COUNTS", self.counts),
+        ):
+            _, _, data, mu, sd, train, val = study.preflight()
+        self.assertEqual(train.tolist(), [0, 1, 486, 487])
+        self.assertEqual(val.tolist(), [81, 82])
+        frames = torch.cat((self.raw[:81], self.raw[-81:])).double()
+        torch.testing.assert_close(mu, frames.mean(0))
+        torch.testing.assert_close(sd, frames.std(0, unbiased=False))
+        torch.testing.assert_close(data, (self.raw - mu.float()) / sd.float())
+
+    @patch.object(run, "D", "cpu")
+    def test_earliest_validation_minimum_and_replay(self):
+        data, mu, sd = run.scale(self.raw, self.rows, ["train"])
+        train, val = torch.tensor([0, 1, 486, 487]), torch.tensor([81, 82])
+        inputs = (self.rows, self.meta.copy(), data, mu, sd, train, val)
+        # Keep real per-lead replay scores. Control only the aggregate losses.
+        # Epoch zero is ineligible. Validation ties at 2 and 3, training prefers 4.
+        losses = iter([5, 0, 4, 2, 3, 1, 2, 1, 1, 3])
+
+        def controlled(*args):
+            return dict(run.evaluate(*args), mse=next(losses))
+
         with (
             TemporaryDirectory() as tmp,
-            patch.object(study, "OUT", Path(tmp)),
-            patch.object(study, "EPOCHS", 3),
-            patch.object(study, "D", "cpu"),
-            patch.object(run, "D", "cpu"),
-            patch.object(study.trainer, "D", "cpu"),
-            patch.object(torch.cuda, "get_device_name", return_value="cpu"),
-            patch.object(study.trainer, "deadline"),
-            patch.object(study.trainer, "sanity"),
-            patch.object(
-                study.trainer, "one_epoch", wraps=study.trainer.one_epoch
-            ) as update,
-            patch.object(
-                study, "evaluate", side_effect=lambda *_: {"mse": next(losses)}
-            ) as score,
+            patch.multiple(
+                study, OUT=Path(tmp), COUNTS=self.counts, PATIENCE=2, D="cpu"
+            ),
+            patch.multiple(study.trainer, D="cpu", ROOT=Path(tmp), RATE=0),
             torch.random.fork_rng(devices=[]),
-            redirect_stdout(io.StringIO()),
         ):
-            chosen = study.stage(self.raw, inner, meta, "selection", 3)
-            self.assertEqual(chosen, 2)
-            study.stage(self.raw, rows, meta, "refit", chosen)
-            fit, val, refit = [0, 1, 183, 184], [61, 62], [0, 1, 61, 62, 183, 184]
+            # Only the entry guard and device label need a GPU. Trainer runs on CPU.
+            with (
+                patch.object(study, "D", "cuda"),
+                patch.object(torch.cuda, "get_device_name", return_value="cpu"),
+                patch.dict("os.environ", GPU_RATE="0", STOP_AT="inf"),
+                patch.object(study, "preflight", return_value=inputs),
+                patch.object(study.trainer, "sanity"),
+                patch.object(
+                    study.trainer, "one_epoch", wraps=study.trainer.one_epoch
+                ) as update,
+                patch.object(study, "evaluate", side_effect=controlled) as score,
+                redirect_stdout(io.StringIO()),
+            ):
+                study.train()
             self.assertEqual(
-                [call.args[4].tolist() for call in update.call_args_list],
-                [fit] * 3 + [refit] * 2,
+                [c.args[4].tolist() for c in update.call_args_list],
+                [train.tolist()] * 4,
             )
             self.assertEqual(
-                [call.args[1].tolist() for call in score.call_args_list],
-                [fit, val] * 4 + [refit] * 3,
+                [c.args[1].tolist() for c in score.call_args_list],
+                [train.tolist(), val.tolist()] * 5,
             )
-            net, data = study.verified_model(self.raw, rows, meta)
+            ck = study.load_selection(study.OUT / "material_t13.npz")
+            self.assertEqual(ck["epoch"], 2)
+            net = study.verified_model(self.meta, data, mu, sd, val)
             self.assertFalse(net.training)
-            direct = torch.cat((self.raw[:122], self.raw[183:])).double()
-            sd, mean = torch.std_mean(direct, dim=0, unbiased=False)
-            torch.testing.assert_close(data, (self.raw - mean.float()) / sd.float())
-
             with self.assertRaisesRegex(ValueError, "provenance"):
-                study.verified_model(self.raw, rows, dict(meta, roles_sha256="other"))
+                study.verified_model(
+                    dict(self.meta, roles_sha256="other"), data, mu, sd, val
+                )
             with self.assertRaises(AssertionError):
-                study.verified_model(self.raw + 1, rows, meta)
-            self.check_run_records(rows, meta)
-
-    def check_run_records(self, rows, meta):
-        for name, field, value, reason in [
-            ("selection/config.json", "inner_sha256", "other", "selection settings"),
-            ("refit/config.json", "epochs", 9, "checkpoint settings"),
-            ("selection/curve.jsonl", "val", {"mse": 0}, "duration"),
-            ("refit/curve.jsonl", "epoch", 0, "refit"),
-            ("refit/curve.jsonl", "val", {"mse": 1}, "refit"),
-        ]:
-            with self.subTest(name=name, field=field):
-                path = study.OUT / name
-                original = path.read_text()
-                if path.suffix == ".json":
-                    records = [json.loads(original)]
-                    records[0][field] = value
-                else:
-                    records = list(map(json.loads, original.splitlines()))
-                    records[1][field] = value
-                path.write_text("".join(json.dumps(r) + "\n" for r in records))
-                try:
-                    with self.assertRaisesRegex(ValueError, reason):
-                        study.verified_model(self.raw, rows, meta)
-                finally:
-                    path.write_text(original)
+                study.verified_model(self.meta, data, mu + 1, sd, val)
+            with self.assertRaises(AssertionError):
+                study.verified_model(self.meta, data, mu, sd * 2, val)
+            with self.assertRaises(AssertionError):
+                study.verified_model(self.meta, data, mu, sd, train)
+            curve = study.OUT / "fit/curve.jsonl"
+            records = list(map(json.loads, curve.read_text().splitlines()))
+            records[1]["val"]["mse"] = 0
+            curve.write_text("".join(json.dumps(r) + "\n" for r in records))
+            with self.assertRaisesRegex(ValueError, "selection"):
+                study.verified_model(self.meta, data, mu, sd, val)

@@ -1,4 +1,4 @@
-"""Conditional 30→30 comparisons after the T1 and T3 information ablations."""
+"""Conditional 30→30 and 30→50 comparisons after the T1 and T3 information ablations."""
 
 from torch import nn
 
@@ -43,8 +43,9 @@ class SecondTemporalBlock(nn.Module):
 class RecurrentReadout(nn.Module):
     """T5. Autonomous GRU predicts all RMS-scaled residuals from observed tokens."""
 
-    def __init__(self):
+    def __init__(self, horizon=30):
         super().__init__()
+        self.horizon = horizon
         self.initial = nn.Linear(6 * 24, 16)
         # The only input is a constant 1. Its weights serve as gate biases.
         # Start the update gate near sigmoid(2) to retain memory early in training.
@@ -55,9 +56,9 @@ class RecurrentReadout(nn.Module):
         nn.init.zeros_(self.output.bias)
 
     def rollout(self, tokens):
-        """[B*72, 144] → [30, B*72, 16]. Each GRU update preserves [-1, 1]."""
+        """[B*72, 144] → [horizon, B*72, 16]. Each GRU update preserves [-1, 1]."""
         h0 = self.initial(tokens).tanh().unsqueeze(0)
-        ones = tokens.new_ones((30, len(tokens), 1))
+        ones = tokens.new_ones((self.horizon, len(tokens), 1))
         states, _ = self.transition(ones, h0)
         return states
 
@@ -66,10 +67,10 @@ class RecurrentReadout(nn.Module):
         return self.output(self.rollout(tokens)).squeeze(-1).transpose(0, 1)
 
 
-def build_extension(kind):
+def build_extension(kind, horizon=30):
     if kind not in ("t2", "t4", "t5"):
         raise ValueError(kind)
-    model = TactileVariant(mixing=False, state=False)
+    model = TactileVariant(mixing=False, state=False, horizon=horizon)
     # Reuse the existing post-encoder slot so every variant shares the exact
     # same tokenisation, first temporal block, RMS scale and linear residual.
     if kind == "t2":
@@ -77,5 +78,5 @@ def build_extension(kind):
     elif kind == "t4":
         model.axis = SecondTemporalBlock()
     else:
-        model.readout = RecurrentReadout()
+        model.readout = RecurrentReadout(horizon)
     return model

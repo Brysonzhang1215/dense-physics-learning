@@ -139,8 +139,18 @@ def sanity(a, data, idx, out, meta, mu, sd):
         s = torch.linspace(-1, 1, 72, device=D)[None, None, :]
         ts = torch.arange(a.i + a.h, device=D)[None, :, None] / a.i
         z = ts * s
+        # In 50-frame diagnostics a ramp can reach 50 times the observed
+        # step size. Keep the same 90% criterion and allow extra updates.
         diagnostic(
-            out, model, z[:, : a.i], z[:, a.i :], opt, meta, mu, sd, max_steps=limit
+            out,
+            model,
+            z[:, : a.i],
+            z[:, a.i :],
+            opt,
+            meta,
+            mu,
+            sd,
+            max_steps=4000 if a.h == 50 else limit,
         )
     (out / "check.pt").unlink()
 

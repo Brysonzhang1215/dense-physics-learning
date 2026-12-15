@@ -1,4 +1,4 @@
-"""Score one frozen 30→30 material model, keeping all transfer conditions separate."""
+"""Score a frozen 30→50 model separately on new positions and on duct tape."""
 
 import csv
 from collections import defaultdict
@@ -9,9 +9,9 @@ import torch
 from run import batch, check, write
 
 TOLERANCE = 0.1  # Proxy in training SD per channel, not a calibrated noise floor.
-CONDITIONS = ("wood", "paper", "tape_familiar", "metal")
+CONDITIONS = ("positions", "tape")
 EXAMPLES = {"typical": 0.50, "high_change": 0.95}
-H = 30
+CONTEXT, H = 30, 50
 C = 72
 LEADS = np.arange(1, H + 1)
 
@@ -58,24 +58,25 @@ def _timing(ms):
 
 
 def _trajectory(condition, trials, energy, active, forecasts, data, ts):
-    """Nearest target quantiles, tied by manifest order. No forecasts in the ranking."""
+    """Nearest observed-motion quantiles, tied by manifest order then window start."""
     starts = np.concatenate(
-        [np.arange(t["start"], t["start"] + t["n"] - 2 * H + 1) for t in trials]
+        [np.arange(t["start"], t["start"] + t["n"] - CONTEXT - H + 1) for t in trials]
     )
     r = np.concatenate(energy)
     channel = np.concatenate(active)
     curves = np.concatenate(forecasts)
-    stops = np.cumsum([t["n"] - 2 * H + 1 for t in trials])
+    stops = np.cumsum([t["n"] - CONTEXT - H + 1 for t in trials])
     for example, quantile in EXAMPLES.items():
         j = int(np.argmin(np.abs(r - np.quantile(r, quantile))))
         trial = trials[np.searchsorted(stops, j, side="right")]
         start = int(starts[j])
         c = int(channel[j])
-        origin = start + H - 1
-        for frame in range(1 - H, H + 1):
+        origin = start + CONTEXT - 1
+        for frame in range(1 - CONTEXT, H + 1):
             yield dict(
                 condition=condition,
                 example=example,
+                object=trial["object"],
                 x=trial["x"],
                 y=trial["y"],
                 angle=trial["angle"],
@@ -88,7 +89,7 @@ def _trajectory(condition, trials, energy, active, forecasts, data, ts):
                 persistence=float(data[origin, c]) if frame > 0 else None,
                 elapsed_ms=ts[origin + frame] - ts[origin],
                 start_in_trial=start - trial["start"],
-                window_change_rms=r[j],
+                history_change_rms=r[j],
             )
 
 
@@ -118,25 +119,24 @@ def evaluate(net, data, rows, timestamps, out):
         for t in trials:
             start, n = t["start"], t["n"]
             check(
-                0 <= start and start + n <= len(data) and n >= 2 * H,
+                0 <= start and start + n <= len(data) and n >= CONTEXT + H,
                 "invalid trial bounds",
             )
             dt = np.diff(ts[start : start + n])
             check((dt > 0).all(), "nonmonotone trial timestamps")
             intervals.append(dt)
-            windows = n - 2 * H + 1
+            windows = n - CONTEXT - H + 1
             ids = torch.arange(start, start + windows)
-            origins = ids.numpy()[:, None] + H - 1
+            origins = ids.numpy()[:, None] + CONTEXT - 1
             times.append(ts[origins + LEADS] - ts[origins])
             sums = np.zeros_like(total)
             for indices in ids.split(256):
-                x, y = batch(data, indices, H, H)
-                # Choose the most active channel from targets only. Retain that
-                # one channel per candidate so no second model pass is needed.
-                last = (y - x[:, -1:]).abs()
-                power = last.double().square()
-                channel = power.sum(1).argmax(-1)
-                energy.append(power.mean((1, 2)).sqrt().numpy())
+                x, y = batch(data, indices, CONTEXT, H)
+                # Only the 29 observed steps determine the window and channel.
+                # argmax picks the lowest channel index in a tie.
+                history = x.double().diff(dim=1).square()
+                channel = history.sum(1).argmax(-1)
+                energy.append(history.mean((1, 2)).sqrt().numpy())
                 active.append(channel.numpy())
                 pred = net(x)
                 check(
@@ -144,36 +144,40 @@ def evaluate(net, data, rows, timestamps, out):
                     "invalid prediction",
                 )
                 forecasts.append(pred[torch.arange(len(indices)), :, channel].numpy())
+                last = (y - x[:, -1:]).abs()
                 error = (pred - y).abs()
                 sums += torch.stack(
                     [
                         (error <= TOLERANCE).sum((0, 2)),
                         (last <= TOLERANCE).sum((0, 2)),
                         error.double().square().sum((0, 2)),
-                        power.sum((0, 2)),
+                        last.double().square().sum((0, 2)),
                     ]
                 ).numpy()
             check(np.isfinite(sums).all(), "nonfinite error")
-            xy = t["x"], t["y"]
-            by_xy[xy] += sums
-            sizes[xy] += windows
+            key = t["object"], t["x"], t["y"]
+            by_xy[key] += sums
+            sizes[key] += windows
             total += sums
             count += windows
             tables["trials"].append(
                 dict(
                     condition=condition,
-                    x=xy[0],
-                    y=xy[1],
+                    object=t["object"],
+                    x=t["x"],
+                    y=t["y"],
                     angle=t["angle"],
                     trial=t["id"],
                     **_scores(sums, windows),
                 )
             )
-        for (x, y), sums in sorted(by_xy.items()):
+        for key, sums in sorted(by_xy.items()):
+            obj, x, y = key
+            group = dict(object=obj, x=x, y=y)
             tables["by_xy"].append(
-                dict(condition=condition, x=x, y=y, **_scores(sums, sizes[x, y]))
+                dict(condition=condition, **group, **_scores(sums, sizes[key]))
             )
-            tables["positions"].extend(_leads(condition, sums, sizes[x, y], x=x, y=y))
+            tables["positions"].extend(_leads(condition, sums, sizes[key], **group))
         tables["leads"].extend(_leads(condition, total, count))
         tables["trajectories"].extend(
             _trajectory(condition, trials, energy, active, forecasts, data, ts)
@@ -198,7 +202,7 @@ def evaluate(net, data, rows, timestamps, out):
             intervals=len(dt),
             intervals_over_20ms=int((dt > 20).sum()),
             dt=_timing(dt),
-            lead30=_timing(times[:, -1]),
+            lead50=_timing(times[:, -1]),
             zero_denominator_leads=LEADS[total[3] == 0].tolist(),
         )
     out.mkdir(parents=True, exist_ok=True)

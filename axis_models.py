@@ -1,4 +1,4 @@
-"""Issue 3. Independent cross-axis and current-state ablations for 30→30."""
+"""Issue 3. Independent cross-axis and current-state ablations for 30→30 and 30→50."""
 
 import torch
 from torch import nn
@@ -41,9 +41,11 @@ class AxisAttention(nn.Module):
 class TactileVariant(TactileTransformer):
     """The original temporal block and output heads, with optional new inputs."""
 
-    def __init__(self, *, mixing, state):
+    def __init__(self, *, mixing, state, horizon=30):
+        if horizon not in (30, 50):
+            raise ValueError("Expected 30 or 50 forecast frames")
         # Build the entire baseline first to match its initial weights at a given seed.
-        super().__init__(context=30, horizon=30, width=24)
+        super().__init__(context=30, horizon=horizon, width=24)
         self.axis = AxisAttention() if mixing else None
         self.state = nn.Linear(1, 24) if state else None
 
@@ -59,7 +61,7 @@ class TactileVariant(TactileTransformer):
         z = z + self.ff(z)
         if self.axis is not None and use_mixing:
             z = self.axis(z)
-        change = self.linear(diff) + rms * self.readout(z.flatten(1)).reshape(b, 72, 30)
+        change = self.linear(diff) + rms * self.readout(z.flatten(1)).reshape(b, 72, -1)
         return x[:, -1:] + change.transpose(1, 2)
 
     def forward(self, x, *, use_mixing=True, use_state=True):
@@ -73,7 +75,7 @@ class TactileVariant(TactileTransformer):
         )
 
 
-def build_variant(kind):
+def build_variant(kind, horizon=30):
     if kind not in ("t1", "t3", "t13"):
         raise ValueError(kind)
-    return TactileVariant(mixing=kind != "t3", state=kind != "t1")
+    return TactileVariant(mixing=kind != "t3", state=kind != "t1", horizon=horizon)

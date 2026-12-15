@@ -1,4 +1,4 @@
-"""Issue 4. Train one surface-restricted T1 + T3 and evaluate it on three separate shifts."""
+"""Revised #4. One 30→50 T1 + T3 fit for grouped positions and unseen tape."""
 
 import argparse
 from collections import Counter
@@ -21,7 +21,18 @@ from run import check, D, evaluate, load, scale, starts, write
 OUT = Path("material_axis_results")
 FROZEN = "26259ab997df5aa6021551cd43ec71a290f803c9ef6c32cfdb2fb2eb1e2fe043"
 TIME_SHA = "b7fa371264c989cf0567a75eb659c4b6505442de1b6595490fd94297fd082011"
-SEED, GROUP_SEED, EPOCHS = 42, 43, 20
+WOOD = {"woodBar", "woodBarPaper"}
+FIVE = WOOD | {"cokeCan", "pringlesCan", "brush"}
+SEED, EPOCHS, PATIENCE = 42, 30, 10
+CONTEXT, H, PARAMS = 30, 50, 16356
+COUNTS = {
+    "train": (2435, 510668, 318303),
+    "val": (110, 23104, 14414),
+    "positions": (340, 71106, 44246),
+    "tape": (390, 81637, 50827),
+    "exclude_tape": (140, 29351, 18291),
+    "exclude_metal": (340, 71082, 44222),
+}
 
 
 def digest(rows):
@@ -30,54 +41,91 @@ def digest(rows):
     ).hexdigest()
 
 
+def group(row):
+    # Wood and paper share bar coordinates. Brush and cans have separate frames.
+    name = row["object"]
+    return ("wood" if name in WOOD else name, *position(row))
+
+
+def pose(r):
+    return (*position(r), r["angle"])
+
+
 def partition(source):
-    rows, held = split(source)
-    check(digest(rows) == FROZEN, "frozen material roles changed")
-    allowed = sorted({position(r) for r in rows if r["split"] == "train"})
-    valid = sorted(
-        allowed[i]
-        for i in np.random.default_rng(GROUP_SEED).choice(
-            len(allowed), 4, replace=False
+    original, held = split(source)
+    check(digest(original) == FROZEN, "frozen wood locations changed")
+    trained = {
+        name: {
+            pose(r)
+            for r in source
+            if r["object"] == name and r["split"] == "train" and position(r) not in held
+        }
+        for name in WOOD
+    }
+    check(trained["woodBar"] == trained["woodBarPaper"], "wood pose mismatch")
+    rows = []
+    for r in source:
+        name = r["object"]
+        if name == "woodBarTape":
+            role = "tape" if pose(r) in trained["woodBar"] else "exclude_tape"
+        elif name == "metalBar":
+            role = "exclude_metal"
+        else:
+            check(name in FIVE, "unknown object")
+            new = r["split"] == "A" or (name in WOOD and position(r) in held)
+            role = "positions" if new else r["split"]
+            check(role in ("train", "val", "positions"), "unknown role")
+        rows.append(dict(r, split=role))
+    check(len(rows) == len({r["id"] for r in rows}), "duplicate trials")
+    counts, seen, groups = {}, set(), {}
+    for role, expected in COUNTS.items():
+        seq = [r for r in rows if r["split"] == role]
+        n = sum(r["n"] for r in seq)
+        windows = sum(max(0, r["n"] - CONTEXT - H + 1) for r in seq)
+        check((len(seq), n, windows) == expected, "coverage " + role)
+        by_object = Counter(r["object"] for r in seq)
+        coords = {group(r) for r in seq}
+        counts[role] = dict(
+            trials=len(seq),
+            frames=n,
+            windows=windows,
+            xy_groups=len(coords),
+            by_object=dict(by_object),
         )
-    )
-    sub = [
-        dict(r, split="val" if position(r) in valid else "train")
-        for r in rows
-        if r["split"] == "train"
-    ]
-    check(len(allowed) == 37 and len(sub) == 1025, "original pool")
-    check(
-        all(
-            r["object"] in {"woodBar", "woodBarPaper"} and position(r) not in held
-            for r in sub
-        ),
-        "material leakage",
-    )
-    train_positions = {position(r) for r in sub if r["split"] == "train"}
-    check(
-        len(train_positions) == 33 and train_positions.isdisjoint(valid),
-        "inner leakage",
-    )
-
-    def poses(label):
-        return {(*position(r), r["angle"]) for r in rows if r["split"] == label}
-
-    check(poses("train") == poses("tape_familiar"), "unmatched tape pose")
-    check(poses("paper") == poses("wood") == poses("tape_new"), "position shift")
+        if role in ("train", "val", "positions"):
+            check(
+                set(by_object) == FIVE and seen.isdisjoint(coords), "position leakage"
+            )
+            seen.update(coords)
+            if role != "train":
+                groups[role] = sorted(coords)
+        elif role == "tape":
+            check({pose(r) for r in seq} == trained["woodBar"], "tape pose mismatch")
+    for obj in WOOD:
+        check(
+            {
+                position(r)
+                for r in rows
+                if r["object"] == obj and r["split"] == "positions"
+            }
+            == set(held),
+            "wood holdout",
+        )
     meta = dict(
         source_manifest=trainer.MANIFEST,
-        roles_sha256=FROZEN,
-        inner_sha256=digest(sub),
-        held_xy=held,
-        validation_xy=valid,
-        role_counts=dict(Counter(r["split"] for r in rows)),
+        wood_split_sha256=FROZEN,
+        roles_sha256=digest(rows),
+        counts=counts,
+        held_xy=groups["positions"],
+        validation_xy=groups["val"],
         seed=SEED,
-        validation_seed=GROUP_SEED,
         kind="t13",
-        params=12876,
+        params=PARAMS,
         width=24,
-        i=30,
-        h=30,
+        i=CONTEXT,
+        h=H,
+        epochs=EPOCHS,
+        patience=PATIENCE,
         optimizer="AdamW",
         batch=256,
         lr=0.001,
@@ -85,71 +133,60 @@ def partition(source):
         clip=1.0,
         tolerance_sd=0.1,
     )
-    return rows, sub, meta
-
-
-def training_data(raw, rows):
-    data, mu, sd = scale(raw, rows, ["train"])
-    frames = starts(rows, ["train"], 1, 0)
-    idx = starts(rows, ["train"], 30, 30)
-    check(
-        len(idx) == sum(r["n"] - 59 for r in rows if r["split"] == "train"),
-        "training starts",
-    )
-    direct = raw[frames].double()
-    torch.testing.assert_close(mu, direct.mean(0))
-    torch.testing.assert_close(sd, direct.std(0, unbiased=False))
-    return data, mu, sd, idx, len(frames)
+    return rows, json.loads(json.dumps(meta))
 
 
 def preflight():
     raw, original, sha = load()
-    check(sha == trainer.MANIFEST, "data manifest")
-    rows, sub, meta = partition(original)
-    counts = {}
-    for stage, records in (("selection", sub), ("refit", rows)):
-        _, _, _, idx, n = training_data(raw, records)
-        counts[stage] = dict(
-            train_frames=n,
-            train_windows=len(idx),
-            train_trials=sum(r["split"] == "train" for r in records),
-        )
-    counts["selection"].update(
-        validation_windows=len(starts(sub, ["val"], 30, 30)),
-        validation_trials=sum(r["split"] == "val" for r in sub),
-    )
-    check(
-        (counts["refit"]["train_frames"], counts["refit"]["train_windows"])
-        == (214081, 153606),
-        "protocol mismatch",
-    )
-    return raw, rows, sub, dict(meta, counts=counts)
+    check(sha == trainer.MANIFEST, "manifest")
+    rows, cfg = partition(original)
+    data, mu, sd = scale(raw, rows, ["train"])
+    ids = starts(rows, ["train"], 1, 0)
+    frames = raw[ids].double()
+    check(len(frames) == COUNTS["train"][1], "training frame count")
+    torch.testing.assert_close(mu, frames.mean(0))
+    torch.testing.assert_close(sd, frames.std(0, unbiased=False))
+    train, val = [starts(rows, [k], CONTEXT, H) for k in ("train", "val")]
+    check(len(train) == COUNTS["train"][2] and len(val) == COUNTS["val"][2], "starts")
+    return rows, cfg, data, mu, sd, train, val
 
 
-def stage(raw, records, meta, name, epochs):
+def save(net, cfg, epoch, mu, sd):
+    path = OUT / "material_t13.npz"
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez_compressed(
+        tmp,
+        config=json.dumps(cfg, sort_keys=True),
+        epoch=epoch,
+        mean=mu.cpu().numpy(),
+        sd=sd.cpu().numpy(),
+        **{"param_" + k: v.cpu().numpy() for k, v in net.state_dict().items()},
+    )
+    tmp.replace(path)
+
+
+def train():
+    check(D == "cuda", "CUDA training")
     trainer.deadline()
-    folder = OUT / name
+    trainer.RATE = float(os.environ["GPU_RATE"])
+    trainer.ROOT = OUT
+    _, cfg, data, mu, sd, idx, val = preflight()
+    cfg.update(device=torch.cuda.get_device_name(), torch=str(torch.__version__))
+    a = args_for("t13", seed=SEED, horizon=H)
+    a.name = "fit"
+    folder = OUT / a.name
     folder.mkdir(exist_ok=False, parents=True)
-    data, mu, sd, idx, _ = training_data(raw, records)
-    val = starts(records, ["val"], 30, 30) if name == "selection" else None
-    a = args_for("t13", seed=SEED)
-    a.name = name
-    a.epochs = epochs
-    cfg = dict(
-        meta,
-        stage=name,
-        epochs=epochs,
-        device=torch.cuda.get_device_name(),
-        torch=str(torch.__version__),
-    )
     write(folder / "config.json", cfg)
     trainer.sanity(a, data, idx, folder, cfg, mu, sd)
     net, opt = trainer.setup(a)
-    check(sum(v.numel() for v in net.parameters()) == 12876, "architecture")
+    check(
+        sum(p.numel() for p in net.parameters() if p.requires_grad) == PARAMS,
+        "architecture",
+    )
     torch.manual_seed(SEED)
-    best, chosen, step, start = float("inf"), None, 0, time.time()
+    best, chosen, step, start = float("inf"), 0, 0, time.time()
     with (folder / "curve.jsonl").open("x") as f:
-        for epoch in range(epochs + 1):
+        for epoch in range(EPOCHS + 1):
             trainer.deadline()
             r = (
                 trainer.one_epoch(a, net, opt, data, idx, step, start)
@@ -158,146 +195,71 @@ def stage(raw, records, meta, name, epochs):
             )
             step = r["step"]
             net.eval()
-            r.update(epoch=epoch, train=evaluate(data, idx, 30, 30, net))
-            if val is not None:
-                r["val"] = evaluate(data, val, 30, 30, net)
-                if epoch and r["val"]["mse"] < best:
-                    best, chosen = r["val"]["mse"], epoch
-            r["elapsed_seconds"] = time.time() - start
-            print(json.dumps(r, allow_nan=False), file=f, flush=True)
-            print(
-                name,
-                epoch,
-                r["train"]["mse"],
-                r.get("val", {}).get("mse"),
-                chosen,
-                flush=True,
+            r.update(
+                epoch=epoch,
+                train=evaluate(data, idx, CONTEXT, H, net),
+                val=evaluate(data, val, CONTEXT, H, net),
             )
-    if val is not None:
-        return chosen
-    np.savez_compressed(
-        OUT / "material_t13.npz",
-        config=json.dumps(cfg, sort_keys=True),
-        epoch=epochs,
-        mean=mu.cpu().numpy(),
-        sd=sd.cpu().numpy(),
-        **{"param_" + k: v.cpu().numpy() for k, v in net.state_dict().items()},
-    )
+            if epoch and r["val"]["mse"] < best:
+                best, chosen = r["val"]["mse"], epoch
+                save(net, cfg, epoch, mu, sd)
+            r.update(elapsed_seconds=time.time() - start, best_epoch=chosen)
+            print(json.dumps(r, allow_nan=False), file=f, flush=True)
+            print("five", epoch, r["train"]["mse"], r["val"]["mse"], chosen, flush=True)
+            if epoch - chosen >= PATIENCE:
+                break
+    check(chosen > 0, "no checkpoint")
+    print("FIVE COMPLETE", chosen, flush=True)
 
 
-def train():
-    check(D == "cuda", "CUDA required for training")
-    trainer.ROOT = OUT
-    trainer.RATE = float(os.environ["GPU_RATE"])
-    raw, rows, sub, meta = preflight()
-    chosen = stage(raw, sub, meta, "selection", EPOCHS)
-    check(1 <= chosen <= EPOCHS, "selection")
-    stage(raw, rows, meta, "refit", chosen)
-    print("MATERIAL COMPLETE", chosen, flush=True)
-
-
-def verified_model(raw, rows, meta):
+def verified_model(meta, data, mu, sd, val):
     ck = load_selection(OUT / "material_t13.npz")
     cfg = ck["config"]
     check(
-        cfg == json.loads((OUT / "refit/config.json").read_text()),
-        "checkpoint settings",
+        cfg == json.loads((OUT / "fit/config.json").read_text()), "checkpoint settings"
     )
-    selection_cfg = json.loads((OUT / "selection/config.json").read_text())
-    check(
-        selection_cfg == dict(cfg, stage="selection", epochs=EPOCHS),
-        "selection settings",
-    )
-    for key, value in json.loads(json.dumps(meta)).items():
-        check(cfg[key] == value, "provenance " + key)
+    for k, v in meta.items():
+        check(cfg[k] == v, "provenance " + k)
     history = [
-        json.loads(line)
-        for line in (OUT / "selection/curve.jsonl").read_text().splitlines()
+        json.loads(line) for line in (OUT / "fit/curve.jsonl").read_text().splitlines()
     ]
-    check(
-        [r["epoch"] for r in history] == list(range(EPOCHS + 1)), "missing validation"
-    )
+    check([r["epoch"] for r in history] == list(range(len(history))), "missing epochs")
     best = min(history[1:], key=lambda r: r["val"]["mse"])
+    check(best["epoch"] == ck["epoch"] == history[-1]["best_epoch"], "selection")
+    check(history[-1]["epoch"] == min(EPOCHS, ck["epoch"] + PATIENCE), "unfinished fit")
     check(
-        best["epoch"] == ck["epoch"] == cfg["epochs"] and cfg["stage"] == "refit",
-        "duration",
+        all(r["examples"] == COUNTS["train"][2] for r in history[1:]),
+        "partial training",
     )
-    data, mu, sd, idx, _ = training_data(raw, rows)
     torch.testing.assert_close(ck["mean"], mu.cpu())
     torch.testing.assert_close(ck["sd"], sd.cpu())
-    net = build("t13", 30, 30, 24).to(D).eval()
+    net = build("t13", CONTEXT, H, 24).to(D).eval()
     net.load_state_dict(ck["model"])
-    history = [
-        json.loads(line)
-        for line in (OUT / "refit/curve.jsonl").read_text().splitlines()
-    ]
-    check(
-        [r["epoch"] for r in history] == list(range(ck["epoch"] + 1))
-        and not any("val" in r for r in history),
-        "refit",
-    )
-    return net, data
-
-
-def audit_previous():
-    """Prove why the existing architecture and material weights cannot be reused."""
-    from axis_train import SPLIT, verified_data
-
-    rows, _, mu, sd, train, val = verified_data()
-    surfaces = Counter(r["object"] for r in rows if r["split"] == "train")
-    check(surfaces["woodBarTape"] > 0, "unexpected historical split")
-    models = {}
-    for seed in (42, 43, 44):
-        name = f"t13_{seed}"
-        path = Path(f"axis_results/models/{name}.npz")
-        ck = load_selection(path)
-        cfg = ck["config"]
-        check(
-            cfg["source_manifest"] == trainer.MANIFEST
-            and cfg["split_sha"] == SPLIT
-            and (cfg["kind"], cfg["seed"], cfg["train"], cfg["val"])
-            == ("t13", seed, len(train), len(val)),
-            "original configuration",
-        )
-        torch.testing.assert_close(ck["mean"], mu.cpu())
-        torch.testing.assert_close(ck["sd"], sd.cpu())
-        models[name] = dict(
-            sha256=hashlib.sha256(path.read_bytes()).hexdigest(), epoch=ck["epoch"]
-        )
-    prior = json.loads(Path("debug_results/material/h30/config.json").read_text())
-    check(
-        prior["roles_sha256"] == FROZEN and prior["kind"] == "transformer",
-        "prior material protocol",
-    )
-    return dict(
-        mixed_models=models,
-        mixed_scaler_verified=True,
-        mixed_training_trials=dict(surfaces),
-        mixed_split_sha256=SPLIT,
-        previous_material_architecture=prior["kind"],
-        material_protocol=preflight()[-1],
-    )
+    replay = evaluate(data, val, CONTEXT, H, net)
+    np.testing.assert_allclose(replay["lead_mse"], best["val"]["lead_mse"], rtol=2e-4)
+    return net
 
 
 def score_tests():
     from material_axis_eval import evaluate as assess
 
-    check(D == "cpu", "run this replay with CUDA_VISIBLE_DEVICES=''")
-    raw, rows, sub, meta = preflight()
-    net, data = verified_model(raw, rows, meta)
+    check(D == "cpu", "use CUDA_VISIBLE_DEVICES='' for replay")
+    rows, meta, data, mu, sd, _, val = preflight()
+    net = verified_model(meta, data, mu, sd, val)
     path = Path("data/ms.npy")
     check(hashlib.sha256(path.read_bytes()).hexdigest() == TIME_SHA, "timestamp hash")
     summary = assess(net, data, rows, np.load(path), OUT)
-    check(sum(v["windows"] for v in summary.values()) == 157689, "test coverage")
+    for key in ("positions", "tape"):
+        check(summary[key]["windows"] == COUNTS[key][2], "test coverage")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=("train", "check", "score"))
+    p.add_argument("action", choices=("check", "train", "score"))
     a = p.parse_args()
     if a.action == "train":
         train()
     elif a.action == "score":
         score_tests()
     else:
-        print(json.dumps(audit_previous(), indent=2))
+        print(json.dumps(preflight()[1], indent=2))
