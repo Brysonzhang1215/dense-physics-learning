@@ -27,3 +27,6 @@ axis_results/*/ready
 
 axis50_results/*/ready
 !axis50_results/models/*.npz
+
+video_results/queue/
+!video_results/*/selected.npz
