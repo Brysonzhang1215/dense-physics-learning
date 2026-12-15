@@ -1,0 +1,7 @@
+{
+  "step": 1664,
+  "val_mse": 0.0432853533074457,
+  "stopped": 2304,
+  "reason": "patience",
+  "seconds": 438.41263404197525
+}

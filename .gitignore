@@ -30,3 +30,5 @@ axis50_results/*/ready
 
 video_results/queue/
 !video_results/*/selected.npz
+
+!regularized_results/seed_*/selected.npz
