@@ -36,3 +36,6 @@ video_results/queue/
 !transfer_results/*/selected.npz
 
 !grasp_results/*/selected.npz
+
+!width_results/*/selected.npz
+!width_results/*/final.npz

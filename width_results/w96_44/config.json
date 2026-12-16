@@ -1,0 +1,258 @@
+{
+  "source_manifest": "6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac",
+  "wood_split_sha256": "26259ab997df5aa6021551cd43ec71a290f803c9ef6c32cfdb2fb2eb1e2fe043",
+  "roles_sha256": "87d20d405a3ed0639bd52658a077d70dc4f1c729b406a23a0181098a7690788c",
+  "counts": {
+    "train": {
+      "trials": 2435,
+      "frames": 510668,
+      "windows": 318303,
+      "xy_groups": 160,
+      "by_object": {
+        "brush": 480,
+        "cokeCan": 320,
+        "pringlesCan": 660,
+        "woodBarPaper": 390,
+        "woodBar": 585
+      }
+    },
+    "val": {
+      "trials": 110,
+      "frames": 23104,
+      "windows": 14414,
+      "xy_groups": 8,
+      "by_object": {
+        "brush": 20,
+        "cokeCan": 10,
+        "pringlesCan": 30,
+        "woodBarPaper": 20,
+        "woodBar": 30
+      }
+    },
+    "positions": {
+      "trials": 340,
+      "frames": 71106,
+      "windows": 44246,
+      "xy_groups": 14,
+      "by_object": {
+        "brush": 10,
+        "cokeCan": 10,
+        "pringlesCan": 20,
+        "woodBarPaper": 120,
+        "woodBar": 180
+      }
+    },
+    "tape": {
+      "trials": 390,
+      "frames": 81637,
+      "windows": 50827,
+      "xy_groups": 35,
+      "by_object": {
+        "woodBarTape": 390
+      }
+    },
+    "exclude_tape": {
+      "trials": 140,
+      "frames": 29351,
+      "windows": 18291,
+      "xy_groups": 12,
+      "by_object": {
+        "woodBarTape": 140
+      }
+    },
+    "exclude_metal": {
+      "trials": 340,
+      "frames": 71082,
+      "windows": 44222,
+      "xy_groups": 28,
+      "by_object": {
+        "metalBar": 340
+      }
+    }
+  },
+  "held_xy": [
+    [
+      "brush",
+      135,
+      15
+    ],
+    [
+      "cokeCan",
+      90,
+      15
+    ],
+    [
+      "pringlesCan",
+      225,
+      45
+    ],
+    [
+      "pringlesCan",
+      240,
+      45
+    ],
+    [
+      "wood",
+      0,
+      30
+    ],
+    [
+      "wood",
+      30,
+      0
+    ],
+    [
+      "wood",
+      50,
+      5
+    ],
+    [
+      "wood",
+      55,
+      30
+    ],
+    [
+      "wood",
+      75,
+      30
+    ],
+    [
+      "wood",
+      90,
+      30
+    ],
+    [
+      "wood",
+      100,
+      0
+    ],
+    [
+      "wood",
+      120,
+      0
+    ],
+    [
+      "wood",
+      145,
+      20
+    ],
+    [
+      "wood",
+      150,
+      30
+    ]
+  ],
+  "validation_xy": [
+    [
+      "brush",
+      0,
+      45
+    ],
+    [
+      "brush",
+      0,
+      60
+    ],
+    [
+      "cokeCan",
+      0,
+      0
+    ],
+    [
+      "pringlesCan",
+      0,
+      15
+    ],
+    [
+      "pringlesCan",
+      0,
+      30
+    ],
+    [
+      "pringlesCan",
+      0,
+      45
+    ],
+    [
+      "wood",
+      0,
+      0
+    ],
+    [
+      "wood",
+      0,
+      15
+    ]
+  ],
+  "seed": 44,
+  "kind": "robust",
+  "params": 132060,
+  "width": 96,
+  "i": 30,
+  "h": 50,
+  "epochs": 6,
+  "patience": null,
+  "optimizer": "AdamW",
+  "batch": 256,
+  "lr": 0.001,
+  "weight_decay": 0.02,
+  "clip": 1.0,
+  "tolerance_sd": 0.05,
+  "validation_every": 256,
+  "patience_unit": "validation checks",
+  "validation_groups": [
+    [
+      "brush",
+      0,
+      45
+    ],
+    [
+      "brush",
+      0,
+      60
+    ],
+    [
+      "cokeCan",
+      0,
+      0
+    ],
+    [
+      "pringlesCan",
+      0,
+      15
+    ],
+    [
+      "pringlesCan",
+      0,
+      30
+    ],
+    [
+      "pringlesCan",
+      0,
+      45
+    ],
+    [
+      "wood",
+      0,
+      0
+    ],
+    [
+      "wood",
+      0,
+      15
+    ]
+  ],
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu128",
+  "precision": "float32",
+  "reference_tolerance_sd": 0.1,
+  "checkpoint_epoch_unit": "optimizer step",
+  "warmup_steps": 96,
+  "decay": "cosine to 0.1x",
+  "level_jitter_sd": 0.08,
+  "loss": "MSE + 0.12 * smooth L1 (beta 0.04)",
+  "selection": "mean of validation ratios to persistence for standardized MSE, raw MSE and macro XY MSE",
+  "physics": true,
+  "lag_scales": null,
+  "experiment": "w96_44"
+}

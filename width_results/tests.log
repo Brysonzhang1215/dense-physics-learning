@@ -1,0 +1,18 @@
+test_branch_scales_and_lead_alignment (test_transfer_channel.ChannelTests.test_branch_scales_and_lead_alignment) ... ok
+test_local_and_global_context (test_transfer_channel.ChannelTests.test_local_and_global_context) ... ok
+test_shape_and_persistence (test_transfer_channel.ChannelTests.test_shape_and_persistence) ... ok
+test_taxel_permutation_and_dropout (test_transfer_channel.ChannelTests.test_taxel_permutation_and_dropout) ... ok
+test_anchored_difference (test_grasp_context.GraspTests.test_anchored_difference) ... ok
+test_context_and_gradients (test_grasp_context.GraspTests.test_context_and_gradients) ... ok
+test_coordinates (test_grasp_context.GraspTests.test_coordinates) ... ok
+test_index (test_grasp_context.GraspTests.test_index) ... ok
+test_replay (test_grasp_context.GraspTests.test_replay) ... ok
+test_constraints (test_width.TestWidth.test_constraints) ... ok
+test_widths (test_width.TestWidth.test_widths) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.086s
+
+OK
+888b7860db95ca6da8d6c98e43a75be521706b5a45969df90adf39d45567faa9  data/raw.npy
+6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac  results/manifest.json

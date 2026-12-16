@@ -110,8 +110,20 @@ def predict(net, x, idx, context):
     return net(x) if context is None else net(x, context[idx])
 
 
-def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=None):
+def fit(
+    kind,
+    seed,
+    prepared,
+    baseline,
+    *,
+    context=None,
+    scales=None,
+    output=None,
+    width=48,
+    early_stop=True,
+):
     budget()
+    check(context is not None or width == 48, "width sweep requires grasp context")
     rows, meta, data, mu, sd, train, val = prepared
     keys, masks = validation_masks(rows, data.device)
     out = folder(kind, seed) if output is None else output
@@ -120,7 +132,7 @@ def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=Non
     if context is not None:
         from transfer_channel import ChannelTransformer
 
-        net = ChannelTransformer(physics=True).to(data.device)
+        net = ChannelTransformer(physics=True, width=width).to(data.device)
     else:
         net = build(kind).to(data.device)
     shuffle = torch.Generator(device=data.device).manual_seed(seed)
@@ -137,11 +149,11 @@ def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=Non
         kind=kind,
         seed=seed,
         params=sum(p.numel() for p in net.parameters()),
-        width=48,
+        width=width,
         epochs=PASSES,
         batch=BATCH,
         validation_every=EVERY,
-        patience=PATIENCE,
+        patience=PATIENCE if early_stop else None,
         patience_unit="validation checks",
         validation_groups=keys,
         device=torch.cuda.get_device_name(),
@@ -246,9 +258,9 @@ def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=Non
             opt.step()
             if step % EVERY == 0 or step == total:
                 measure()
-                if stale == PATIENCE:
+                if early_stop and stale == PATIENCE:
                     break
-        if stale == PATIENCE:
+        if early_stop and stale == PATIENCE:
             break
     result = dict(
         kind=kind,
@@ -262,6 +274,7 @@ def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=Non
     )
     write(out / "selection.json", result)
     print("COMPLETE", kind, seed, best["step"], round(best["score"], 5), flush=True)
+    return net.eval()
 
 
 def main():

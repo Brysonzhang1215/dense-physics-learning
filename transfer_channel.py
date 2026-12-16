@@ -11,37 +11,40 @@ class ChannelTransformer(nn.Module):
     width = 48
     dropout = 0.10
 
-    def __init__(self, *, physics=False):
+    def __init__(self, *, physics=False, width=48):
         super().__init__()
-        self.embed = nn.Linear(31, 48)
-        self.axis = nn.Parameter(torch.randn(1, 1, 3, 48) * 0.02)
+        if type(width) is not int or width < 3 or width % 3:
+            raise ValueError("Width must be a positive multiple of three heads")
+        self.width = width
+        self.embed = nn.Linear(31, width)
+        self.axis = nn.Parameter(torch.randn(1, 1, 3, width) * 0.02)
         self.local = nn.Sequential(
-            nn.LayerNorm(48),
+            nn.LayerNorm(width),
             nn.Flatten(start_dim=2),
-            nn.Linear(144, 48),
+            nn.Linear(3 * width, width),
             nn.GELU(),
-            nn.Linear(48, 48),
+            nn.Linear(width, width),
             nn.Dropout(self.dropout),
         )
-        self.norm = nn.LayerNorm(48)
-        self.qkv = nn.Linear(48, 144)
-        self.project = nn.Sequential(nn.Linear(48, 48), nn.Dropout(self.dropout))
+        self.norm = nn.LayerNorm(width)
+        self.qkv = nn.Linear(width, 3 * width)
+        self.project = nn.Sequential(nn.Linear(width, width), nn.Dropout(self.dropout))
         self.ff = nn.Sequential(
-            nn.LayerNorm(48),
-            nn.Linear(48, 96),
+            nn.LayerNorm(width),
+            nn.Linear(width, 2 * width),
             nn.GELU(),
-            nn.Linear(96, 48),
+            nn.Linear(2 * width, width),
             nn.Dropout(self.dropout),
         )
-        self.output = nn.Sequential(nn.LayerNorm(48), nn.Dropout(self.dropout))
-        self.readout = nn.Linear(48, 50)
+        self.output = nn.Sequential(nn.LayerNorm(width), nn.Dropout(self.dropout))
+        self.readout = nn.Linear(width, 50)
         self.linear = nn.Linear(29, 50, bias=False)
         nn.init.zeros_(self.linear.weight)
         nn.init.zeros_(self.readout.weight)
         nn.init.zeros_(self.readout.bias)
 
         self.physics = (
-            nn.Sequential(nn.Linear(8, 48), nn.GELU(), nn.Linear(48, 48))
+            nn.Sequential(nn.Linear(8, width), nn.GELU(), nn.Linear(width, width))
             if physics
             else None
         )
@@ -55,7 +58,7 @@ class ChannelTransformer(nn.Module):
         # Bound absolute state and compress the scale of the observed motion.
         state = (0.5 * x[:, -1].asinh()).tanh().unsqueeze(-1)
         features = torch.cat((diff / rms, state, 0.25 * rms.log()), dim=-1)
-        xyz = self.embed(features).reshape(b, 24, 3, 48) + self.axis
+        xyz = self.embed(features).reshape(b, 24, 3, self.width) + self.axis
         # Each channel keeps its token and gets shared context from its triplet.
         z = (xyz + self.local(xyz).unsqueeze(2)).flatten(1, 2)
         if self.physics is not None:
@@ -66,10 +69,10 @@ class ChannelTransformer(nn.Module):
             z = torch.cat((z, self.physics(context).unsqueeze(1)), dim=1)
         elif context is not None:
             raise ValueError("Enable physics to use grasp context")
-        qkv = self.qkv(self.norm(z)).reshape(b, z.size(1), 3, 3, 16)
+        qkv = self.qkv(self.norm(z)).reshape(b, z.size(1), 3, 3, self.width // 3)
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
         mixed = F.scaled_dot_product_attention(q[:, :, :72], k, v)
-        z = z[:, :72] + self.project(mixed.transpose(1, 2).reshape(b, 72, 48))
+        z = z[:, :72] + self.project(mixed.transpose(1, 2).reshape(b, 72, self.width))
         z = z + self.ff(z)
         change = self.linear(diff) + rms * self.readout(self.output(z))
         return x[:, -1:] + change.transpose(1, 2)
