@@ -11,7 +11,7 @@ class ChannelTransformer(nn.Module):
     width = 48
     dropout = 0.10
 
-    def __init__(self):
+    def __init__(self, *, physics=False):
         super().__init__()
         self.embed = nn.Linear(31, 48)
         self.axis = nn.Parameter(torch.randn(1, 1, 3, 48) * 0.02)
@@ -40,7 +40,13 @@ class ChannelTransformer(nn.Module):
         nn.init.zeros_(self.readout.weight)
         nn.init.zeros_(self.readout.bias)
 
-    def forward(self, x):
+        self.physics = (
+            nn.Sequential(nn.Linear(8, 48), nn.GELU(), nn.Linear(48, 48))
+            if physics
+            else None
+        )
+
+    def forward(self, x, context=None):
         if x.ndim != 3 or x.shape[1:] != (30, 72) or not len(x):
             raise ValueError("Expected [nonempty batch, 30, 72]")
         b = len(x)
@@ -52,10 +58,18 @@ class ChannelTransformer(nn.Module):
         xyz = self.embed(features).reshape(b, 24, 3, 48) + self.axis
         # Each channel keeps its token and gets shared context from its triplet.
         z = (xyz + self.local(xyz).unsqueeze(2)).flatten(1, 2)
-        qkv = self.qkv(self.norm(z)).reshape(b, 72, 3, 3, 16)
+        if self.physics is not None:
+            if context is None or context.shape != (b, 8):
+                raise ValueError(
+                    "Expected one [mass, H, L, W, x/L, y/H, sin, cos] per sample"
+                )
+            z = torch.cat((z, self.physics(context).unsqueeze(1)), dim=1)
+        elif context is not None:
+            raise ValueError("Enable physics to use grasp context")
+        qkv = self.qkv(self.norm(z)).reshape(b, z.size(1), 3, 3, 16)
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
-        mixed = F.scaled_dot_product_attention(q, k, v)
-        z = z + self.project(mixed.transpose(1, 2).reshape(b, 72, 48))
+        mixed = F.scaled_dot_product_attention(q[:, :, :72], k, v)
+        z = z[:, :72] + self.project(mixed.transpose(1, 2).reshape(b, 72, 48))
         z = z + self.ff(z)
         change = self.linear(diff) + rms * self.readout(self.output(z))
         return x[:, -1:] + change.transpose(1, 2)

@@ -48,14 +48,14 @@ def validation_masks(rows, device):
 
 
 @torch.inference_mode()
-def metrics(net, data, ids, sd, masks=None):
+def metrics(net, data, ids, sd, masks=None, *, context=None):
     if net is not None:
         net.eval()
     all_leads = []
     channels = []
     for idx in ids.split(BATCH):
         x, y = batch(data, idx, 30, 50)
-        pred = persistence(x, 50) if net is None else net(x)
+        pred = persistence(x, 50) if net is None else predict(net, x, idx, context)
         err = (pred - y).double().square()
         all_leads.append(err.sum((0, 2)))
         channels.append(err.mean(1))
@@ -106,14 +106,23 @@ def budget():
         raise TimeoutError("Runpod compute cutoff")
 
 
-def fit(kind, seed, prepared, baseline):
+def predict(net, x, idx, context):
+    return net(x) if context is None else net(x, context[idx])
+
+
+def fit(kind, seed, prepared, baseline, *, context=None, scales=None, output=None):
     budget()
     rows, meta, data, mu, sd, train, val = prepared
     keys, masks = validation_masks(rows, data.device)
-    out = folder(kind, seed)
+    out = folder(kind, seed) if output is None else output
     out.mkdir(parents=True, exist_ok=False)
     torch.manual_seed(seed)
-    net = build(kind).to(data.device)
+    if context is not None:
+        from transfer_channel import ChannelTransformer
+
+        net = ChannelTransformer(physics=True).to(data.device)
+    else:
+        net = build(kind).to(data.device)
     shuffle = torch.Generator(device=data.device).manual_seed(seed)
     jitter = torch.Generator(device=data.device).manual_seed(9000 + seed)
     probe = train[
@@ -146,11 +155,20 @@ def fit(kind, seed, prepared, baseline):
         warmup_steps=96,
         decay="cosine to 0.1x",
         level_jitter_sd=0.08 if kind in ("depth", "robust") else 0,
-        loss="MSE + 0.12 * smooth L1 (beta 0.04)"
-        if kind in ("depth", "robust")
-        else "MSE",
+        loss=(
+            "MSE + 0.12 * smooth L1 (beta 0.04)"
+            if kind in ("depth", "robust")
+            else "MSE"
+        ),
         selection="mean of validation ratios to persistence for standardized MSE, raw MSE and macro XY MSE",
     )
+    if output is not None:
+        from grasp_context import LAGS, WEIGHTS
+
+        cfg.update(physics=context is not None, lag_scales=scales, experiment=out.name)
+        if scales is not None:
+            cfg.update(lags=LAGS, lag_weights=WEIGHTS)
+            cfg["loss"] += " + scaled multi-lag change MSE"
     write(out / "config.json", cfg)
     opt = torch.optim.AdamW(net.parameters(), lr=0.001, weight_decay=0.02)
     step = seen = stale = 0
@@ -158,13 +176,16 @@ def fit(kind, seed, prepared, baseline):
     best = None
     with torch.no_grad():
         x, _ = batch(data, train[:3], 30, 50)
-        check(torch.equal(net.eval()(x), persistence(x, 50)), "initial output")
+        check(
+            torch.equal(predict(net.eval(), x, train[:3], context), persistence(x, 50)),
+            "initial output",
+        )
 
     def measure():
         nonlocal best, stale
         budget()
-        v = metrics(net, data, val, sd, masks)
-        t = metrics(net, data, probe, sd)
+        v = metrics(net, data, val, sd, masks, context=context)
+        t = metrics(net, data, probe, sd, context=context)
         score = criterion(v, baseline)
         record = dict(
             step=step,
@@ -212,8 +233,12 @@ def fit(kind, seed, prepared, baseline):
             seen += len(idx)
             opt.param_groups[0]["lr"] = rate(step, total)
             opt.zero_grad(set_to_none=True)
-            err = net(x) - y
+            err = predict(net, x, idx, context) - y
             loss = loss_for(kind, err)
+            if scales is not None:
+                from grasp_context import lag_loss
+
+                loss = loss + lag_loss(err, scales)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(
                 net.parameters(), 1.0, error_if_nonfinite=True
