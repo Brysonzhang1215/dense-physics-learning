@@ -1,0 +1,47 @@
+[
+  {
+    "id": "T01",
+    "condition": "train",
+    "group": "low",
+    "trial": "/woodBar/Pose_90_15_90/NoSlip/Exp8",
+    "start": 783544,
+    "start_in_trial": 106,
+    "taxel": 9,
+    "object": "woodBar",
+    "x": 90,
+    "y": 15,
+    "angle": 90,
+    "history_change_rms": 0.005481362018454733,
+    "history_percentile": 4.99996858329511
+  },
+  {
+    "id": "T02",
+    "condition": "train",
+    "group": "typical",
+    "trial": "/woodBarPaper/Pose_135_15_90/NoSlip/Exp0",
+    "start": 436803,
+    "start_in_trial": 54,
+    "taxel": 9,
+    "object": "woodBarPaper",
+    "x": 135,
+    "y": 15,
+    "angle": 90,
+    "history_change_rms": 0.02982286492928116,
+    "history_percentile": 50.0
+  },
+  {
+    "id": "T03",
+    "condition": "train",
+    "group": "high",
+    "trial": "/cokeCan/Pose_15_15_90/Slip_clock/Exp3",
+    "start": 117025,
+    "start_in_trial": 127,
+    "taxel": 6,
+    "object": "cokeCan",
+    "x": 15,
+    "y": 15,
+    "angle": 90,
+    "history_change_rms": 0.07165283831120195,
+    "history_percentile": 95.00003141670489
+  }
+]

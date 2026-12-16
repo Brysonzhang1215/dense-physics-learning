@@ -45,3 +45,6 @@ video_results/queue/
 
 !five_results/*/selected.npz
 !five_results/*/final.npz
+
+!twenty_results/*/selected.npz
+!twenty_results/*/final.npz

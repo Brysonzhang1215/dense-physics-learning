@@ -9,13 +9,14 @@ from million_summary import channel_metrics
 from width_summary import FIT, TRANSFER, run_row, summary, table
 
 
-def collect(root, prior):
+def collect(root, prior, *, additional=()):
     references, records, means = {}, [], []
     split = read(prior / "frozen.json")["split"]
     expected = None
     for size, folder, width, recipe in (
         (1, prior, 264, "control"),
         (5, root, 576, "scale"),
+        *additional,
     ):
         frozen = read(folder / "frozen.json")
         if frozen["selected_recipe"] != recipe or frozen["split"] != split:
@@ -107,7 +108,10 @@ def main(root, prior):
                 )
             )
     write_csv(root / "paired.csv", paired)
+    write_tables(root, means, "1M and 5M")
 
+
+def write_tables(root, means, title):
     display = [dict(r, width=r["model"]) for r in means]
 
     def render(fields, role=None):
@@ -116,7 +120,7 @@ def main(root, prior):
         return lines
 
     lines = [
-        "# 1M and 5M Channel Transformers",
+        f"# {title} Channel Transformers",
         "",
         "Mean ± sample SD over the same three seeds. Lower error is better. "
         "[Per seed](metrics.csv) · [Full precision](summary.csv) · [Paired changes](paired.csv)",
