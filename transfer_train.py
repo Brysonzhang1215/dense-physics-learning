@@ -49,18 +49,23 @@ def validation_masks(rows, device):
 
 
 @torch.inference_mode()
-def metrics(net, data, ids, sd, masks=None, *, context=None):
+def metrics(net, data, ids, sd, masks=None, *, context=None, keep=None):
     if net is not None:
         net.eval()
+    if keep is not None:
+        sd = sd.index_select(0, keep)
     all_leads = []
     channels = []
     for idx in ids.split(BATCH):
         x, y = batch(data, idx, 30, 50)
         pred = persistence(x, 50) if net is None else predict(net, x, idx, context)
-        err = (pred - y).double().square()
+        err = pred - y
+        if keep is not None:
+            err = err.index_select(-1, keep)
+        err = err.double().square()
         all_leads.append(err.sum((0, 2)))
         channels.append(err.mean(1))
-    lead = torch.stack(all_leads).sum(0) / (len(ids) * 72)
+    lead = torch.stack(all_leads).sum(0) / (len(ids) * len(sd))
     check(torch.isfinite(lead).all(), "nonfinite MSE")
     per = torch.cat(channels)
     result = dict(
@@ -151,11 +156,12 @@ def fit(
     out.mkdir(parents=True, exist_ok=False)
     torch.manual_seed(seed)
     if context is not None:
-        from transfer_channel import ChannelTransformer
+        from transfer_channel import ChannelTransformer, without_y12
 
         net = ChannelTransformer(
             physics=True, width=width, **options.get("model", {})
         ).to(data.device)
+        check(net.channels == data.size(-1), "channel count mismatch")
     else:
         check(recipe is None, "training recipe requires grasp context")
         net = build(kind).to(data.device)
@@ -270,6 +276,9 @@ def fit(
                 shift = cfg["level_jitter_sd"] * torch.randn(
                     (len(x), 1, 72), device=x.device, generator=jitter
                 )
+                if x.size(-1) == 71:
+                    # Preserve the exact augmentation stream on retained axes.
+                    shift = without_y12(shift)
                 x, y = x + shift, y + shift
             step += 1
             seen += len(idx)

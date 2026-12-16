@@ -1,0 +1,48 @@
+{
+  "base_commit": "3df9894633c2870269181d76803379363ee61e2a",
+  "provider": "Runpod",
+  "cloud": "SECURE",
+  "data_center": "EUR-NO-1",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "stock": "LOW",
+  "official_template": "runpod-torch-v280",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "gpu_usd_hour": 1.39,
+  "disk_gb": 30,
+  "disk_usd_month": 3,
+  "network_storage_gb": 10,
+  "network_storage_usd_month": 0.9,
+  "mount": "/workspace",
+  "pod_request_utc": "2026-12-16T16:24:41.000Z",
+  "volume_request_utc": "2026-12-16T16:24:35.000Z",
+  "training_cutoff_utc": "2026-12-16T16:56:11.000Z",
+  "pod_deleted_and_verified_utc": "2026-12-16T16:46:10.000Z",
+  "volume_deleted_and_verified_utc": "2026-12-16T16:46:14.000Z",
+  "pod_verified_http": 404,
+  "volume_verified_http": 404,
+  "unused_storage": [
+    {
+      "region": "EU-RO-1",
+      "requested_utc": "2026-12-16T16:22:18.000Z",
+      "deleted_and_verified_utc": "2026-12-16T16:24:57.000Z",
+      "verified_http": 404,
+      "size_gb": 10
+    }
+  ],
+  "estimate_usd": 0.4996953703703703,
+  "billing_checked_utc": "2026-12-16T16:46:19.000Z",
+  "pod_billing": {
+    "cpuAmount": 0,
+    "diskAmount": 0,
+    "gpuAmount": 0,
+    "totalAmount": 0
+  },
+  "network_volume_billing": {
+    "highPerformanceAmount": 0,
+    "standardAmount": 0,
+    "totalAmount": 0
+  },
+  "verified_runpod_files": 47,
+  "archive_sha256": "48427d5e070011475b60f1e2a98352337f64baf80af11404d2c32c9b9804324a",
+  "note": "Upper estimate uses request through verified removal times, with 720 hours per month. Posted charges can lag. Zero at the last check does not imply a free rental. Includes the temporary storage in both regions. The archive covers the logs, scores and SHA-256 manifest. All six checkpoints were transferred separately and verified against that manifest."
+}

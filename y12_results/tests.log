@@ -1,0 +1,26 @@
+test_branch_scales_and_lead_alignment (test_transfer_channel.ChannelTests.test_branch_scales_and_lead_alignment) ... ok
+test_local_and_global_context (test_transfer_channel.ChannelTests.test_local_and_global_context) ... ok
+test_shape_and_persistence (test_transfer_channel.ChannelTests.test_shape_and_persistence) ... ok
+test_taxel_permutation_and_dropout (test_transfer_channel.ChannelTests.test_taxel_permutation_and_dropout) ... ok
+test_anchored_difference (test_grasp_context.GraspTests.test_anchored_difference) ... ok
+test_context_and_gradients (test_grasp_context.GraspTests.test_context_and_gradients) ... ok
+test_coordinates (test_grasp_context.GraspTests.test_coordinates) ... ok
+test_index (test_grasp_context.GraspTests.test_index) ... ok
+test_replay (test_grasp_context.GraspTests.test_replay) ... ok
+test_guard (test_twenty.TwentyTests.test_guard) ... ok
+test_model (test_twenty.TwentyTests.test_model) ... ok
+test_channels (test_y12.RemovalTests.test_channels) ... ok
+test_common_scoring (test_y12.RemovalTests.test_common_scoring) ... ok
+test_guard (test_y12.RemovalTests.test_guard) ... ok
+test_local_xz (test_y12.RemovalTests.test_local_xz) ... ok
+test_model (test_y12.RemovalTests.test_model) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.607s
+
+OK
+888b7860db95ca6da8d6c98e43a75be521706b5a45969df90adf39d45567faa9  data/raw.npy
+6b3c95924d169f41ce0767e3d0dbc848c744e88f0c6a321ab5374617d6789dac  results/manifest.json
+1616570b80d2baa7abfa4257449182b587b1e72579c381cdbccd20bc6ce8a323  twenty_results/scale_42/selected.npz
+d1f33a9e1c1c2394678c580b07bfaa8be3a0cc51d6d7ba1cc4467a1318716ecc  twenty_results/scale_43/selected.npz
+d039ed47ab6a4bf08c0be3a40f6c0dc3ed4d838be7eb3aa1c1d838f2b1660d49  twenty_results/scale_44/selected.npz

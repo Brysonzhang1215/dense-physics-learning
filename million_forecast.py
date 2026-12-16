@@ -48,18 +48,20 @@ def load_forecaster(study, seed):
     )
     net = model(ck, "cpu")
     mu, sd = ck["mean"], ck["sd"]
+    channels = net.channels
+    check(mu.shape == sd.shape == (channels,), "checkpoint channel count")
 
     @torch.inference_mode()
     def predict(observed, grasp):
         x = torch.as_tensor(observed, dtype=torch.float32, device="cpu")
         check(
             x.ndim in (2, 3)
-            and x.shape[-2:] == (30, 72)
+            and x.shape[-2:] == (30, channels)
             and x.numel()
             and torch.isfinite(x).all(),
-            "expected finite [30,72] or [batch,30,72] readings",
+            f"expected finite [30,{channels}] or [batch,30,{channels}] readings",
         )
-        z = ((x - mu.float()) / sd.float()).reshape(-1, 30, 72)
+        z = ((x - mu.float()) / sd.float()).reshape(-1, 30, channels)
         rows = [grasp] if isinstance(grasp, Mapping) else list(grasp)
         check(len(rows) == len(z), "need one grasp per window")
         try:

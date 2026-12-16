@@ -24,6 +24,9 @@ class CapacityStudy:
     params: int
     recipes: dict
 
+    def prepare(self):
+        return preflight()
+
     def folder(self, recipe, seed):
         return self.root / f"{recipe}_{seed}"
 
@@ -58,7 +61,7 @@ class CapacityStudy:
             "Runpod GPU required",
         )
         budget()
-        prepared = preflight()
+        prepared = self.prepare()
         rows, meta, data, mu, sd, ids, val = prepared
         _, masks = validation_masks(rows, data.device)
         base = metrics(None, data, val, sd, masks)
@@ -119,7 +122,7 @@ class CapacityStudy:
 
     @torch.inference_mode()
     def score(self):
-        rows, meta, data, mu, sd, _, val = preflight()
+        rows, meta, data, mu, sd, _, val = self.prepare()
         saved, record = self.lock(meta, mu, sd, create=True)
         print(
             "Frozen",

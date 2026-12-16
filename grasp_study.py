@@ -78,12 +78,14 @@ def verify(out, name, seed):
 
 
 @torch.inference_mode()
-def evaluate(net, data, ids, contexts):
+def evaluate(net, data, ids, contexts, *, keep=None):
     # Pool over all windows and channels. Compare late motion against zero change.
     totals = torch.zeros(7, device=data.device, dtype=torch.float64)
     for idx in ids.split(BATCH):
         x, y = batch(data, idx, 30, 50)
         p = net(x, contexts[idx] if contexts is not None else None)
+        if keep is not None:
+            x, y, p = (a.index_select(-1, keep) for a in (x, y, p))
         err = (p - y).double()
         dp = differences(p[:, 9:].double(), 1)
         dy = differences(y[:, 9:].double(), 1)
@@ -100,7 +102,7 @@ def evaluate(net, data, ids, contexts):
         )
     check(torch.isfinite(totals).all(), "nonfinite score")
     err, final, base, p2, y2, dot, delta = totals.tolist()
-    n = len(ids) * 72
+    n = len(ids) * (data.size(-1) if keep is None else len(keep))
     return dict(
         windows=len(ids),
         mse=err / (50 * n),

@@ -48,3 +48,6 @@ video_results/queue/
 
 !twenty_results/*/selected.npz
 !twenty_results/*/final.npz
+
+!y12_results/*/selected.npz
+!y12_results/*/final.npz
