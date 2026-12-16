@@ -34,3 +34,5 @@ video_results/queue/
 !regularized_results/seed_*/selected.npz
 
 !transfer_results/*/selected.npz
+
+!grasp_results/*/selected.npz

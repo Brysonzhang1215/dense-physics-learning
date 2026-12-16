@@ -1,16 +1,26 @@
 """Matched ablations. Train on Runpod, then replay locked checkpoints separately."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from axis_weights import load_selection
 from grasp_context import context_table, differences, lag_scales
 from run import batch, check, starts, write
 from transfer_channel import ChannelTransformer
-from transfer_train import BATCH, budget, fit, metrics, read, validation_masks
+from transfer_train import (
+    BATCH,
+    budget,
+    criterion,
+    fit,
+    metrics,
+    read,
+    validation_masks,
+)
 from video_train import SEEDS, preflight, sha
 
 ROOT = Path("grasp_results")
@@ -103,13 +113,51 @@ def evaluate(net, data, ids, contexts):
     )
 
 
+def freeze(arms, meta, mu, sd):
+    """Verify each validation minimum and pin the exact selections before testing."""
+    saved, runs = {}, {}
+    for arm in arms:
+        for seed in SEEDS:
+            out = ROOT / f"{arm}_{seed}"
+            ck = verify(out, arm, seed)
+            cfg = ck["config"]
+            check(cfg == read(out / "config.json"), "config mismatch")
+            check(cfg["roles_sha256"] == meta["roles_sha256"], "split mismatch")
+            torch.testing.assert_close(ck["mean"], mu.cpu())
+            torch.testing.assert_close(ck["sd"], sd.cpu())
+            curve = [
+                json.loads(s) for s in (out / "curve.jsonl").read_text().splitlines()
+            ]
+            check(curve[0]["step"] == 0, "missing persistence validation")
+            for row in curve:
+                np.testing.assert_allclose(
+                    criterion(row["val"], curve[0]["val"]), row["score"], rtol=1e-9
+                )
+            best = min(curve, key=lambda row: row["score"])
+            info = read(out / "selection.json")
+            check(
+                info["step"] == ck["epoch"] == best["step"]
+                and info["score"] == best["score"]
+                and info["validation_mse"] == best["val"]["mse"]
+                and info["stopped"] == curve[-1]["step"],
+                "validation selection mismatch",
+            )
+            runs[out.name] = info
+            saved[arm, seed] = ck
+    suffix = "" if set(arms) == set(ARMS) else "_" + "_".join(sorted(arms))
+    path = ROOT / f"frozen{suffix}.json"
+    lock = dict(roles_sha256=meta["roles_sha256"], runs=runs)
+    if path.exists():
+        check(read(path) == lock, "frozen selections changed")
+    else:
+        write(path, lock)
+    return saved
+
+
 def score(arms):
-    saved = {(a, s): verify(ROOT / f"{a}_{s}", a, s) for a in arms for s in SEEDS}
     rows, meta, data, mu, sd, _, _ = preflight()
-    for ck in saved.values():
-        check(ck["config"]["roles_sha256"] == meta["roles_sha256"], "split mismatch")
-        torch.testing.assert_close(ck["mean"], mu.cpu())
-        torch.testing.assert_close(ck["sd"], sd.cpu())
+    saved = freeze(arms, meta, mu, sd)
+    print(f"Frozen {len(saved)} validation selections", flush=True)
     for role in ("positions", "tape"):
         ids = starts(rows, [role], 30, 50)
         ctx = context_table(rows, data, {role})
