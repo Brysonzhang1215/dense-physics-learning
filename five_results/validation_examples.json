@@ -1,0 +1,47 @@
+[
+  {
+    "id": "V01",
+    "condition": "val",
+    "group": "low",
+    "trial": "/pringlesCan/Pose_0_15_90/Slip_clock/Exp9",
+    "start": 252092,
+    "start_in_trial": 87,
+    "taxel": 10,
+    "object": "pringlesCan",
+    "x": 0,
+    "y": 15,
+    "angle": 90,
+    "history_change_rms": 0.004080732750814613,
+    "history_percentile": 5.002428363283147
+  },
+  {
+    "id": "V02",
+    "condition": "val",
+    "group": "typical",
+    "trial": "/brush/Pose_0_60_90/Slip_clock/Exp5",
+    "start": 3310,
+    "start_in_trial": 134,
+    "taxel": 23,
+    "object": "brush",
+    "x": 0,
+    "y": 60,
+    "angle": 90,
+    "history_change_rms": 0.02367514377439736,
+    "history_percentile": 49.996530909595506
+  },
+  {
+    "id": "V03",
+    "condition": "val",
+    "group": "high",
+    "trial": "/pringlesCan/Pose_0_45_90/Slip_clock/Exp5",
+    "start": 255461,
+    "start_in_trial": 59,
+    "taxel": 12,
+    "object": "pringlesCan",
+    "x": 0,
+    "y": 45,
+    "angle": 90,
+    "history_change_rms": 0.06550523553773852,
+    "history_percentile": 94.99757163671686
+  }
+]

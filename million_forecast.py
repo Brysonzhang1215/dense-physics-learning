@@ -7,12 +7,12 @@ import torch
 
 from axis_weights import load_selection
 from grasp_context import features
-from million_study import PARAMS, RECIPES, WIDTH, model
+from million_study import STUDY, model
 from run import check
 from transfer_train import read
 from video_train import SEEDS, sha
 
-ROOT = Path(__file__).resolve().parent / "million_results"
+ROOT = Path(__file__).resolve().parent / STUDY.root
 
 
 def forecaster(seed=42):
@@ -21,12 +21,17 @@ def forecaster(seed=42):
     A grasp is a dictionary with object, x, y and angle. Supply a list of
     dictionaries for a batch. Inputs and outputs use raw sensor counts.
     """
+    return load_forecaster(STUDY, seed)
+
+
+def load_forecaster(study, seed):
+    root = Path(__file__).resolve().parent / study.root
     check(seed in SEEDS, "use seed 42, 43 or 44")
-    record = read(ROOT / "frozen.json")
+    record = read(root / "frozen.json")
     recipe = record["selected_recipe"]
-    check(recipe in RECIPES, "unknown recipe")
+    check(recipe in study.recipes, "unknown recipe")
     name = f"{recipe}_{seed}"
-    path = ROOT / name / "selected.npz"
+    path = root / name / "selected.npz"
     expected = record["runs"][name]
     check(sha(path) == expected["sha256"], "selected checkpoint digest")
     ck = load_selection(path)
@@ -34,11 +39,11 @@ def forecaster(seed=42):
     check(
         ck["epoch"] == expected["step"]
         and cfg["experiment"] == name
-        and cfg["recipe"] == RECIPES[recipe]
+        and cfg["recipe"] == study.recipes[recipe]
         and cfg["seed"] == seed
         and cfg["roles_sha256"] == record["split"]
         and (cfg["params"], cfg["width"], cfg["i"], cfg["h"])
-        == (PARAMS, WIDTH, 30, 50),
+        == (study.params, study.width, 30, 50),
         "unexpected selected checkpoint",
     )
     net = model(ck, "cpu")
