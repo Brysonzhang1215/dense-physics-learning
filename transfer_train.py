@@ -1,6 +1,7 @@
 """Runpod only. Train and lock all 30→50 candidates before opening the test roles."""
 
 import argparse
+import copy
 import json
 import math
 import os
@@ -110,6 +111,21 @@ def predict(net, x, idx, context):
     return net(x) if context is None else net(x, context[idx])
 
 
+def vary_gain(x, y, sigma, generator):
+    """Use a single log gain per taxel for its full XYZ history and future."""
+    noise = torch.randn((len(x), 1, 24), device=x.device, generator=generator)
+    gain = (sigma * noise.clamp(-2, 2)).exp().repeat_interleave(3, dim=-1)
+    origin = x[:, -1:]
+    return origin + gain * (x - origin), origin + gain * (y - origin)
+
+
+@torch.no_grad()
+def update_average(target, source, decay, step):
+    # Use an arithmetic mean until the exponential average has enough samples.
+    weight = max(1 / step, 1 - decay)
+    torch._foreach_lerp_(list(target.parameters()), list(source.parameters()), weight)
+
+
 def fit(
     kind,
     seed,
@@ -121,9 +137,14 @@ def fit(
     output=None,
     width=48,
     early_stop=True,
+    recipe=None,
 ):
     budget()
     check(context is not None or width == 48, "width sweep requires grasp context")
+    options = recipe or {}
+    peak = options.get("peak_lr", 0.001)
+    decay = options.get("ema_decay", 0)
+    gain_sd = options.get("gain_sd", 0)
     rows, meta, data, mu, sd, train, val = prepared
     keys, masks = validation_masks(rows, data.device)
     out = folder(kind, seed) if output is None else output
@@ -132,9 +153,14 @@ def fit(
     if context is not None:
         from transfer_channel import ChannelTransformer
 
-        net = ChannelTransformer(physics=True, width=width).to(data.device)
+        net = ChannelTransformer(
+            physics=True, width=width, **options.get("model", {})
+        ).to(data.device)
     else:
+        check(recipe is None, "training recipe requires grasp context")
         net = build(kind).to(data.device)
+    predictor = copy.deepcopy(net).requires_grad_(False).eval() if decay else net
+    gains = torch.Generator(device=data.device).manual_seed(19000 + seed)
     shuffle = torch.Generator(device=data.device).manual_seed(seed)
     jitter = torch.Generator(device=data.device).manual_seed(9000 + seed)
     probe = train[
@@ -158,7 +184,7 @@ def fit(
         validation_groups=keys,
         device=torch.cuda.get_device_name(),
         torch=str(torch.__version__),
-        lr=0.001,
+        lr=peak,
         weight_decay=0.02,
         precision="float32",
         tolerance_sd=0.05,
@@ -181,8 +207,10 @@ def fit(
         if scales is not None:
             cfg.update(lags=LAGS, lag_weights=WEIGHTS)
             cfg["loss"] += " + scaled multi-lag change MSE"
+    if recipe is not None:
+        cfg["recipe"] = recipe
     write(out / "config.json", cfg)
-    opt = torch.optim.AdamW(net.parameters(), lr=0.001, weight_decay=0.02)
+    opt = torch.optim.AdamW(net.parameters(), lr=peak, weight_decay=0.02)
     step = seen = stale = 0
     start = time.monotonic()
     best = None
@@ -196,8 +224,8 @@ def fit(
     def measure():
         nonlocal best, stale
         budget()
-        v = metrics(net, data, val, sd, masks, context=context)
-        t = metrics(net, data, probe, sd, context=context)
+        v = metrics(predictor, data, val, sd, masks, context=context)
+        t = metrics(predictor, data, probe, sd, context=context)
         score = criterion(v, baseline)
         record = dict(
             step=step,
@@ -211,7 +239,7 @@ def fit(
         if best is None or score < best["score"]:
             best = record
             stale = 0
-            save(out / "selected.npz", net, cfg, step, mu, sd)
+            save(out / "selected.npz", predictor, cfg, step, mu, sd)
         else:
             stale += 1
         with (out / "curve.jsonl").open("a") as f:
@@ -236,6 +264,8 @@ def fit(
             if step % 100 == 0:
                 budget()
             x, y = batch(data, idx, 30, 50)
+            if gain_sd:
+                x, y = vary_gain(x, y, gain_sd, gains)
             if cfg["level_jitter_sd"]:
                 shift = cfg["level_jitter_sd"] * torch.randn(
                     (len(x), 1, 72), device=x.device, generator=jitter
@@ -243,7 +273,7 @@ def fit(
                 x, y = x + shift, y + shift
             step += 1
             seen += len(idx)
-            opt.param_groups[0]["lr"] = rate(step, total)
+            opt.param_groups[0]["lr"] = rate(step, total) * (peak / 0.001)
             opt.zero_grad(set_to_none=True)
             err = predict(net, x, idx, context) - y
             loss = loss_for(kind, err)
@@ -256,6 +286,8 @@ def fit(
                 net.parameters(), 1.0, error_if_nonfinite=True
             )
             opt.step()
+            if decay:
+                update_average(predictor, net, decay, step)
             if step % EVERY == 0 or step == total:
                 measure()
                 if early_stop and stale == PATIENCE:
@@ -274,7 +306,7 @@ def fit(
     )
     write(out / "selection.json", result)
     print("COMPLETE", kind, seed, best["step"], round(best["score"], 5), flush=True)
-    return net.eval()
+    return predictor.eval()
 
 
 def main():

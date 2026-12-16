@@ -1,0 +1,10 @@
+{
+  "kind": "robust",
+  "seed": 42,
+  "step": 2816,
+  "score": 0.5482529066185519,
+  "validation_mse": 0.03925253646697019,
+  "stopped": 7464,
+  "seconds": 80.63014837598894,
+  "sha256": "de9493386e6b8b5dd5904e83b033db4d1e8406705da01bef4548da915ab428f7"
+}

@@ -51,8 +51,9 @@ def checked_scores(folder, name, references):
     return scores
 
 
-def run_row(root, width, seed, references):
-    folder = root / f"w{width}_{seed}"
+def run_row(root, width, seed, references, *, folder=None):
+    if folder is None:
+        folder = root / f"w{width}_{seed}"
     config = read(folder / "config.json")
     choice = read(folder / "selection.json")
     if config["width"] != width or config["seed"] != seed or choice["seed"] != seed:

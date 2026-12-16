@@ -1,0 +1,47 @@
+[
+  {
+    "id": "P01",
+    "condition": "positions",
+    "group": "low",
+    "trial": "/brush/Pose_135_15_90/Slip_counterclock/Exp2",
+    "start": 32335,
+    "start_in_trial": 121,
+    "taxel": 6,
+    "object": "brush",
+    "x": 135,
+    "y": 15,
+    "angle": 90,
+    "history_change_rms": 0.010957444084961436,
+    "history_percentile": 4.999434964402758
+  },
+  {
+    "id": "P02",
+    "condition": "positions",
+    "group": "typical",
+    "trial": "/woodBar/Pose_100_0_125/NoSlip/Exp9",
+    "start": 636601,
+    "start_in_trial": 120,
+    "taxel": 7,
+    "object": "woodBar",
+    "x": 100,
+    "y": 0,
+    "angle": 125,
+    "history_change_rms": 0.037673130398240065,
+    "history_percentile": 50.00113007119449
+  },
+  {
+    "id": "P03",
+    "condition": "positions",
+    "group": "high",
+    "trial": "/woodBar/Pose_150_30_90/Slip_counterclock/Exp0",
+    "start": 696225,
+    "start_in_trial": 51,
+    "taxel": 12,
+    "object": "woodBar",
+    "x": 150,
+    "y": 30,
+    "angle": 90,
+    "history_change_rms": 0.09892603431816821,
+    "history_percentile": 95.00056503559725
+  }
+]

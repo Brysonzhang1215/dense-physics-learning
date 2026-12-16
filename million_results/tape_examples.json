@@ -1,0 +1,47 @@
+[
+  {
+    "id": "D01",
+    "condition": "tape",
+    "group": "low",
+    "trial": "/woodBarTape/Pose_10_30_125/Slip_clock/Exp7",
+    "start": 532287,
+    "start_in_trial": 23,
+    "taxel": 17,
+    "object": "woodBarTape",
+    "x": 10,
+    "y": 30,
+    "angle": 125,
+    "history_change_rms": 0.009656003480826677,
+    "history_percentile": 4.999409750914886
+  },
+  {
+    "id": "D02",
+    "condition": "tape",
+    "group": "typical",
+    "trial": "/woodBarTape/Pose_45_0_90/NoSlip/Exp8",
+    "start": 580909,
+    "start_in_trial": 134,
+    "taxel": 7,
+    "object": "woodBarTape",
+    "x": 45,
+    "y": 0,
+    "angle": 90,
+    "history_change_rms": 0.03239390145486472,
+    "history_percentile": 50.0
+  },
+  {
+    "id": "D03",
+    "condition": "tape",
+    "group": "high",
+    "trial": "/woodBarTape/Pose_90_0_90/NoSlip/Exp2",
+    "start": 615190,
+    "start_in_trial": 26,
+    "taxel": 7,
+    "object": "woodBarTape",
+    "x": 90,
+    "y": 0,
+    "angle": 90,
+    "history_change_rms": 0.08294373067363957,
+    "history_percentile": 95.0005902490851
+  }
+]

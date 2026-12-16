@@ -78,8 +78,8 @@ def train():
             del net
 
 
-def verify(width, seed, meta, mu, sd, base):
-    out = folder(width, seed)
+def verify(width, seed, meta, mu, sd, base, *, out=None, recipe=None):
+    out = folder(width, seed) if out is None else out
     ck = load_selection(out / "selected.npz")
     cfg = ck["config"]
     selection = read(out / "selection.json")
@@ -88,6 +88,7 @@ def verify(width, seed, meta, mu, sd, base):
         and cfg["experiment"] == out.name
         and cfg["seed"] == seed
         and cfg["width"] == width
+        and cfg.get("recipe") == recipe
         and cfg["physics"]
         and cfg["kind"] == "robust"
         and cfg["lag_scales"] is None
@@ -145,7 +146,8 @@ def lock(meta, mu, sd, *, create=False):
 
 def model(ck, device):
     width = ck["config"]["width"]
-    net = ChannelTransformer(physics=True, width=width)
+    options = ck["config"].get("recipe", {}).get("model", {})
+    net = ChannelTransformer(physics=True, width=width, **options)
     net.load_state_dict(ck["model"])
     check(sum(p.numel() for p in net.parameters()) == ck["config"]["params"], "size")
     return net.eval().to(device)
@@ -162,6 +164,11 @@ def score():
         record["selected_width"],
         flush=True,
     )
+    evaluate_saved(rows, data, val, sd, saved, record, folder)
+
+
+@torch.inference_mode()
+def evaluate_saved(rows, data, val, sd, saved, record, folder):
     for role in ("train", "positions", "tape"):
         ids = starts(rows, [role], 30, 50)
         check(len(ids) == COUNTS[role][2], "split size")

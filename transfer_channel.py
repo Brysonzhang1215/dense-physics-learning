@@ -11,19 +11,32 @@ class ChannelTransformer(nn.Module):
     width = 48
     dropout = 0.10
 
-    def __init__(self, *, physics=False, width=48):
+    def __init__(
+        self,
+        *,
+        physics=False,
+        width=48,
+        local_hidden=None,
+        ff_hidden=None,
+        context_hidden=None,
+        dropout=0.10,
+    ):
         super().__init__()
         if type(width) is not int or width < 3 or width % 3:
             raise ValueError("Width must be a positive multiple of three heads")
         self.width = width
+        self.dropout = dropout
+        local_hidden = width if local_hidden is None else local_hidden
+        ff_hidden = 2 * width if ff_hidden is None else ff_hidden
+        context_hidden = width if context_hidden is None else context_hidden
         self.embed = nn.Linear(31, width)
         self.axis = nn.Parameter(torch.randn(1, 1, 3, width) * 0.02)
         self.local = nn.Sequential(
             nn.LayerNorm(width),
             nn.Flatten(start_dim=2),
-            nn.Linear(3 * width, width),
+            nn.Linear(3 * width, local_hidden),
             nn.GELU(),
-            nn.Linear(width, width),
+            nn.Linear(local_hidden, width),
             nn.Dropout(self.dropout),
         )
         self.norm = nn.LayerNorm(width)
@@ -31,9 +44,9 @@ class ChannelTransformer(nn.Module):
         self.project = nn.Sequential(nn.Linear(width, width), nn.Dropout(self.dropout))
         self.ff = nn.Sequential(
             nn.LayerNorm(width),
-            nn.Linear(width, 2 * width),
+            nn.Linear(width, ff_hidden),
             nn.GELU(),
-            nn.Linear(2 * width, width),
+            nn.Linear(ff_hidden, width),
             nn.Dropout(self.dropout),
         )
         self.output = nn.Sequential(nn.LayerNorm(width), nn.Dropout(self.dropout))
@@ -44,7 +57,11 @@ class ChannelTransformer(nn.Module):
         nn.init.zeros_(self.readout.bias)
 
         self.physics = (
-            nn.Sequential(nn.Linear(8, width), nn.GELU(), nn.Linear(width, width))
+            nn.Sequential(
+                nn.Linear(8, context_hidden),
+                nn.GELU(),
+                nn.Linear(context_hidden, width),
+            )
             if physics
             else None
         )
